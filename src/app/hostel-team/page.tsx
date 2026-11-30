@@ -3,11 +3,51 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useAuth } from "@/context/AuthContext";
-import committeeMembers from "@/data/committee.json";
-import hostelTeam from "@/data/hostelTeam.json";
+import rawCommitteeData from "@/data/committee.json";
+import rawHostelTeam from "@/data/hostelTeam.json";
+
+interface PersonCard {
+  name: string;
+  role: string;
+  initial?: string;
+  gradient?: string;
+  email?: string;
+  phone?: string;
+  tag?: string;
+  desc?: string;
+  jurisdiction?: string;
+}
+
+interface HostelTeamColumn {
+  column: number;
+  members: { name: string; role: string }[];
+}
+
+function getAvatarGradient(initial?: string, gradient?: string): string {
+  if (gradient) {
+    if (gradient.includes("#86efac")) return "linear-gradient(135deg, #86efac 0%, #4ade80 100%)";
+    if (gradient.includes("#fed7aa")) return "linear-gradient(135deg, #fed7aa 0%, #fb923c 100%)";
+    if (gradient.includes("#a5f3fc")) return "linear-gradient(135deg, #a5f3fc 0%, #2dd4bf 100%)";
+  }
+  return "linear-gradient(135deg, #a5f3fc 0%, #34d399 100%)";
+}
 
 export default function HostelTeamPage() {
   const { user, isAdmin } = useAuth();
+
+  const committee = rawCommitteeData as unknown as {
+    conveners?: PersonCard[];
+    organizers?: PersonCard[];
+    studentCoordinators?: PersonCard[];
+  };
+
+  const conveners: PersonCard[] = Array.isArray(rawCommitteeData)
+    ? (rawCommitteeData as unknown as PersonCard[])
+    : committee.conveners || [];
+
+  const organizers: PersonCard[] = committee.organizers || [];
+  const studentCoordinators: PersonCard[] = committee.studentCoordinators || [];
+  const hostelTeam: HostelTeamColumn[] = rawHostelTeam as HostelTeamColumn[];
 
   return (
     <div className="min-h-screen bg-[#050B14] relative text-white font-sans selection:bg-cyan-500/30 py-12 px-4 sm:px-6 lg:px-8 overflow-hidden">
@@ -93,97 +133,199 @@ export default function HostelTeamPage() {
             transition={{ duration: 0.4, delay: 0.1 }}
             className="text-slate-400 text-sm sm:text-base leading-relaxed"
           >
-            Meet the leadership, wardens, superintendents, and supervisors overseeing residential life and hackathon operations.
+            Meet the leadership, organizers, student coordinators, and residential staff overseeing operations.
           </motion.p>
         </div>
 
-        {/* ── TOP SECTION: DIRECTORATE (Janardhan, Felix, Velmathi) ── */}
+        {/* ── SECTION 1: CONVENER & CO-CONVENER (IMAGE 1) ── */}
         <div className="space-y-6">
           <div className="flex flex-col items-center sm:items-start">
-            <span className="text-[11px] font-mono font-bold text-cyan-400 uppercase tracking-widest">
-              Directorate Leadership
-            </span>
             <h2
               style={{ fontFamily: "'Outfit', sans-serif" }}
               className="text-2xl sm:text-3xl font-black text-slate-100 tracking-tight"
             >
-              Directors &amp; Deputy Directors
+              Convener &amp; Co-Convener
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {committeeMembers.map((leader, idx) => (
+            {conveners.map((convener, idx) => (
               <motion.div
-                key={leader.name}
+                key={convener.name}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.1 + idx * 0.08, ease: "easeOut" }}
-                className="glass-card card-pop rounded-2xl overflow-hidden flex flex-col bg-[#090f1d]/80 border border-white/10 hover:border-cyan-500/30 transition-all duration-300"
+                transition={{ duration: 0.4, delay: 0.1 + idx * 0.08, ease: "easeOut" }}
+                className="rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center text-center bg-[#070c16]/80 border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-300 min-h-[200px]"
               >
-                <div className="w-full h-56 overflow-hidden relative bg-[#0b1329]">
-                  <img
-                    className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                    src={leader.img}
-                    alt={leader.name}
-                  />
-                  <div
-                    className="absolute top-3 right-3 px-2.5 py-1 rounded-md"
-                    style={{
-                      fontFamily: "'JetBrains Mono', monospace",
-                      fontSize: 10,
-                      fontWeight: 700,
-                      background: "rgba(0,0,0,0.65)",
-                      backdropFilter: "blur(8px)",
-                      color: "#38bdf8",
-                      border: "1px solid rgba(255,255,255,0.08)",
-                    }}
-                  >
-                    {leader.tag}
-                  </div>
+                {/* Circle Initial Avatar */}
+                <div
+                  className="w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center font-bold text-xl sm:text-2xl text-slate-950 shadow-md mb-4 shrink-0"
+                  style={{
+                    background: getAvatarGradient(convener.initial, convener.gradient),
+                    boxShadow: "0 4px 20px rgba(0, 0, 0, 0.3)",
+                  }}
+                >
+                  {convener.initial || convener.name.charAt(0)}
                 </div>
 
-                <div className="p-5 sm:p-6 flex flex-col gap-2 flex-1">
-                  <h3
-                    style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-                    className="font-bold text-lg text-slate-100"
-                  >
-                    {leader.name}
-                  </h3>
-                  <span
-                    style={{ fontFamily: "'JetBrains Mono', monospace" }}
-                    className="text-xs font-semibold text-cyan-400"
-                  >
-                    {leader.role}
-                  </span>
-                  <p
-                    style={{ fontFamily: "'Inter', sans-serif" }}
-                    className="text-sm text-slate-400 leading-relaxed flex-1 mt-1"
-                  >
-                    {leader.desc}
-                  </p>
+                {/* Name */}
+                <h3
+                  style={{ fontFamily: "'Outfit', sans-serif" }}
+                  className="font-bold text-base sm:text-lg text-white tracking-tight"
+                >
+                  {convener.name}
+                </h3>
 
-                  <div
-                    className="mt-4 pt-4 border-t border-white/[0.06] flex flex-col gap-1 text-xs font-mono"
-                    style={{ color: "#64748b" }}
-                  >
-                    <span className="text-slate-300">{leader.jurisdiction}</span>
-                    <span className="text-cyan-400/80">{leader.email}</span>
-                  </div>
-                </div>
+                {/* Role */}
+                <span
+                  style={{ fontFamily: "'JetBrains Mono', monospace" }}
+                  className="text-[11px] sm:text-xs font-semibold text-[#6ee7b7] tracking-wider uppercase mt-1.5 whitespace-pre-line leading-relaxed"
+                >
+                  {convener.role}
+                </span>
               </motion.div>
             ))}
           </div>
         </div>
 
-        {/* ── SIMULTANEOUS ANIMATING HOSTEL TEAM SECTION ── */}
+        {/* ── SECTION 2: ORGANIZERS (IMAGE 2) ── */}
+        {organizers.length > 0 && (
+          <div className="space-y-6 pt-4">
+            <div className="flex flex-col items-center sm:items-start">
+              <h2
+                style={{ fontFamily: "'Outfit', sans-serif" }}
+                className="text-2xl sm:text-3xl font-black text-slate-100 tracking-tight"
+              >
+                Organizers
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {organizers.map((organizer, idx) => (
+                <motion.div
+                  key={organizer.name}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: 0.1 + idx * 0.06, ease: "easeOut" }}
+                  className="rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center text-center bg-[#070c16]/80 border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-300 min-h-[200px]"
+                >
+                  {/* Circle Initial Avatar */}
+                  <div
+                    className="w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center font-bold text-xl sm:text-2xl text-slate-950 shadow-md mb-4 shrink-0"
+                    style={{
+                      background: getAvatarGradient(organizer.initial, organizer.gradient),
+                      boxShadow: "0 4px 20px rgba(0, 0, 0, 0.3)",
+                    }}
+                  >
+                    {organizer.initial || organizer.name.charAt(0)}
+                  </div>
+
+                  {/* Name */}
+                  <h3
+                    style={{ fontFamily: "'Outfit', sans-serif" }}
+                    className="font-bold text-base sm:text-lg text-white tracking-tight"
+                  >
+                    {organizer.name}
+                  </h3>
+
+                  {/* Role */}
+                  <span
+                    style={{ fontFamily: "'JetBrains Mono', monospace" }}
+                    className="text-[11px] sm:text-xs font-semibold text-[#6ee7b7] tracking-wider uppercase mt-1.5"
+                  >
+                    {organizer.role}
+                  </span>
+
+                  {/* Email */}
+                  {organizer.email && (
+                    <a
+                      href={`mailto:${organizer.email}`}
+                      className="mt-3.5 inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-white font-mono transition-colors group"
+                    >
+                      <span className="material-symbols-outlined text-sm text-[#6ee7b7] group-hover:scale-110 transition-transform">
+                        mail
+                      </span>
+                      <span>{organizer.email}</span>
+                    </a>
+                  )}
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* ── SECTION 3: STUDENT COORDINATORS (IMAGE 3) ── */}
+        {studentCoordinators.length > 0 && (
+          <div className="space-y-6 pt-4">
+            <div className="flex flex-col items-center sm:items-start">
+              <h2
+                style={{ fontFamily: "'Outfit', sans-serif" }}
+                className="text-2xl sm:text-3xl font-black text-slate-100 tracking-tight"
+              >
+                Student Coordinators
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {studentCoordinators.map((student, idx) => (
+                <motion.div
+                  key={student.name + idx}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: 0.1 + idx * 0.05, ease: "easeOut" }}
+                  className="rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center text-center bg-[#070c16]/80 border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-300 min-h-[200px]"
+                >
+                  {/* Circle Initial Avatar */}
+                  <div
+                    className="w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center font-bold text-xl sm:text-2xl text-slate-950 shadow-md mb-4 shrink-0"
+                    style={{
+                      background: getAvatarGradient(student.initial, student.gradient),
+                      boxShadow: "0 4px 20px rgba(0, 0, 0, 0.3)",
+                    }}
+                  >
+                    {student.initial || student.name.charAt(0)}
+                  </div>
+
+                  {/* Name */}
+                  <h3
+                    style={{ fontFamily: "'Outfit', sans-serif" }}
+                    className="font-bold text-base sm:text-lg text-white tracking-tight"
+                  >
+                    {student.name}
+                  </h3>
+
+                  {/* Role */}
+                  <span
+                    style={{ fontFamily: "'JetBrains Mono', monospace" }}
+                    className="text-[11px] sm:text-xs font-semibold text-[#6ee7b7] tracking-wider uppercase mt-1.5"
+                  >
+                    {student.role}
+                  </span>
+
+                  {/* Phone */}
+                  {student.phone && (
+                    <a
+                      href={`tel:${student.phone.replace(/[^0-9+]/g, "")}`}
+                      className="mt-3.5 inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-white font-mono transition-colors group"
+                    >
+                      <span className="material-symbols-outlined text-sm text-[#6ee7b7] group-hover:scale-110 transition-transform">
+                        call
+                      </span>
+                      <span>{student.phone}</span>
+                    </a>
+                  )}
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* ── SECTION 4: HOSTEL TEAM (IMAGE 4) ── */}
         <div className="space-y-8 pt-6 border-t border-white/10">
           <div className="flex flex-col items-center sm:items-start gap-1">
-            <span className="text-[11px] font-mono font-bold text-cyan-400 uppercase tracking-widest">
-              Residential Administration
-            </span>
             <h2
               style={{ fontFamily: "'Outfit', sans-serif" }}
-              className="text-2xl sm:text-4xl font-black text-slate-100 tracking-tight"
+              className="text-2xl sm:text-3xl font-black text-slate-100 tracking-tight"
             >
               Hostel Team
             </h2>
@@ -194,12 +336,12 @@ export default function HostelTeamPage() {
               <div key={colIdx} className="flex flex-col">
                 {colGroup.members.map((member, idx) => (
                   <motion.div
-                    key={member.name}
+                    key={member.name + member.role}
                     initial={{ opacity: 0, y: 15 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{
                       duration: 0.35,
-                      delay: 0.15 + idx * 0.045, // Identical delay per row across both columns for simultaneous entry!
+                      delay: 0.15 + idx * 0.04,
                       ease: "easeOut",
                     }}
                     className="flex items-center justify-between py-3.5 sm:py-4 border-b border-white/[0.04] hover:bg-white/[0.03] px-3 rounded-lg transition-colors gap-4"

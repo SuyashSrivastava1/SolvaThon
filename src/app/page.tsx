@@ -947,7 +947,7 @@ export default function Home() {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto w-full">
-                {committeeMembers.map(p => (
+                {(Array.isArray(committeeMembers) ? committeeMembers : (committeeMembers.conveners || [])).map(p => (
                   <motion.div variants={popCard} key={p.name} className="glass-card card-pop rounded-2xl overflow-hidden flex flex-col">
                     <div className="w-full h-48 overflow-hidden relative" style={{ background: '#0f172a' }}>
                       <img className="w-full h-full object-cover" src={p.img} alt={p.name} />

@@ -22,6 +22,7 @@ export const chiefGuest = chiefGuestData;
 export const prizes = prizesData;
 export const eventConfig = eventConfigData;
 export const hostelTeam = hostelTeamData;
+export const hostleTeam = hostelTeamData;
 export const faqs = faqsData;
 
 export { themes, allProblemStatements, getThemeBySlug, getProblemStatementById } from "./themes";

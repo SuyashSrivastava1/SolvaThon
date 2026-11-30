@@ -3,525 +3,713 @@
     "id": "PS-001",
     "psNumber": 1,
     "themeId": "theme-1",
-    "themeTitle": "Integrated Smart Hostel Monitoring & Information Management System",
+    "themeTitle": "SMART ASSET TRACKING, LOGISTICS AND MOBILITY",
     "themeNumber": 1,
-    "title": "Smart & Respectful Screening at Hostel Entry Points",
-    "track": "Smart Screening",
-    "icon": "verified_user",
+    "title": "Hostel Luggage Deposit, Storage and Retrieval System",
+    "track": "Software + Hardware",
+    "icon": "luggage",
     "color": "#38bdf8",
     "tags": [
-      "Non-Invasive Sensing",
-      "Digital Gate Pass",
-      "Privacy First"
+      "Luggage Tracking",
+      "QR / RFID Identification",
+      "Secure Retrieval",
+      "Storage Allocation"
     ],
     "mode": "both",
-    "description": "Quick, practical, and respectful solution to identify concealed prohibited items at entry points while respecting student privacy and dignity.",
-    "detailedDescription": "Hostel authorities have observed that some students sneak prohibited items — such as outside food and alcohol — into premises by concealing them inside everyday objects like steel water bottles and opaque containers. Security checks currently rely on visual inspection, which makes detection difficult and manual checking uncomfortable. Participants can build either a smart non-invasive hardware inspection device or a digital entry check-in and screening tracking system.",
+    "description": "Register students’ luggage, allocate temporary storage, verify ownership and make deposit and retrieval faster and more secure.",
+    "detailedDescription": "Students staying in VIT Chennai hostels may need to temporarily store their luggage and personal belongings during semester breaks, vacations or room changes. Manual identification, token-based systems and unorganized storage can result in misplaced luggage, difficulty identifying ownership, delays during retrieval and inconvenience when multiple students collect their belongings simultaneously.\n\nA smart luggage management solution is required to simplify luggage identification, provide secure storage tracking and enable students to retrieve their belongings quickly without confusion.",
     "challenges": [
-      "Security checks currently rely mainly on manual visual inspection",
-      "Hidden items inside opaque containers are difficult to detect without intrusion",
-      "Strict manual checking can lead to student privacy concerns and discomfort",
-      "Need to balance discipline with student dignity and transparency"
+      "Design and develop a smart luggage deposit and retrieval system that enables students to register their belongings, receive a unique identification token and identify their assigned storage location. The solution should make the deposit and retrieval process faster, more secure and convenient for both students and hostel staff."
     ],
     "requirements": [
-      "Helps hostel staff identify concealed prohibited items quickly and respectfully",
-      "Minimizes physical or manual invasive inspection",
-      "Respects student privacy and dignity at entry gates",
-      "Cost-effective and feasible for high-traffic hostel gates without expensive lab equipment",
-      "Can be deployed without complex or high-end infrastructure"
+      "QR-code or RFID-based luggage identification and tracking.",
+      "Digital tokens linked to student identification.",
+      "Automated storage-slot allocation based on luggage size and availability.",
+      "Mobile or web application for checking luggage deposit and retrieval status.",
+      "OTP-based or student-ID-based ownership verification.",
+      "Optional biometric verification for additional security.",
+      "Smart locker prototypes with electronic locking mechanisms.",
+      "Notifications when luggage is ready for collection.",
+      "A dashboard displaying occupied and available storage spaces.",
+      "Digital records of luggage deposits, collections and pending retrievals."
     ],
     "guidelines": [
-      "The solution should ensure fairness, transparency, and ease of use while maintaining a positive hostel environment."
-    ]
+      "Focus on luggage identification, temporary storage, ownership verification and retrieval. Teams may use software-based registration, QR/RFID identification, hardware-based storage systems or a combination of these approaches. The prototype should demonstrate the complete deposit and retrieval process without requiring integration with actual VIT administrative systems."
+    ],
+    "expectedOutputs": []
   },
   {
     "id": "PS-002",
     "psNumber": 2,
     "themeId": "theme-1",
-    "themeTitle": "Integrated Smart Hostel Monitoring & Information Management System",
+    "themeTitle": "SMART ASSET TRACKING, LOGISTICS AND MOBILITY",
     "themeNumber": 1,
-    "title": "Smart Hostel Information & Management Portal",
-    "track": "Hostel ERP & Operations",
-    "icon": "dashboard_customize",
+    "title": "FindX: AI-Powered Smart Asset Discovery and Recovery System for Hostels",
+    "track": "Software + Hardware (AI/ML and IoT Optional)",
+    "icon": "search",
     "color": "#06b6d4",
     "tags": [
-      "Full-Stack Portal",
-      "Room Allocation",
-      "Role-Based Access"
+      "Lost and Found",
+      "Computer Vision",
+      "Intelligent Matching",
+      "Ownership Verification"
     ],
-    "mode": "software",
-    "description": "Centralized hostel management solution for student records, automated room allocation, complaint ticketing, and warden operational visibility.",
-    "detailedDescription": "Hostel administration manages student records, room allocations, maintenance requests, and late-entry logs across disparate manual spreadsheets or disconnected physical logbooks. This results in slow record retrieval, poor tracking of maintenance complaints, and communication delays between students and hostel offices. This challenge demands a comprehensive, intuitive management platform for students and wardens.",
+    "mode": "both",
+    "description": "Use intelligent item identification and contextual matching to connect lost belongings with recovered items and verify rightful ownership.",
+    "detailedDescription": "In large residential campuses such as VIT Chennai, students frequently use shared facilities such as libraries, study areas, cafeterias, sports facilities, recreational spaces, laundry areas and hostel common rooms. During their daily activities, students may accidentally leave behind personal belongings such as laptops, chargers, identity-card holders, water bottles, umbrellas, headphones, calculators, books and other frequently used items.\n\nIdentifying the rightful owners of recovered belongings, locating misplaced items and coordinating their safe return can become challenging, particularly when items are reported or deposited at different locations across the campus. Conventional lost-and-found registers and basic reporting mechanisms largely depend on manual descriptions and human verification, which may result in delayed identification, incorrect matching, duplicate claims and difficulties in tracking the movement of recovered belongings.\n\nAn intelligent lost-and-found asset management solution is required to automate item identification, facilitate accurate matching between lost and recovered belongings, verify ownership securely and streamline the recovery process.\n\nThe proposed solution should leverage emerging technologies such as Artificial Intelligence (AI), Machine Learning (ML), Computer Vision and suitable identification technologies to provide an efficient, secure and transparent lost-and-found management mechanism for residential campuses.",
     "challenges": [
-      "Difficulty in retrieving student historical records and contact information quickly",
-      "Poor tracking and delayed resolution of hostel maintenance requests and complaints",
-      "Limited visibility of real-time hostel wing occupancy for administrators",
-      "Inefficient communication channels between students and hostel offices"
+      "Design and develop an AI-powered smart asset discovery and recovery system that enables students to report lost belongings, register recovered items, identify potential matches and securely retrieve their belongings.",
+      "The proposed system should demonstrate how intelligent image processing, object-feature identification, contextual matching and secure ownership verification can be integrated to improve the accuracy and efficiency of the recovery process.",
+      "The solution should minimise manual intervention, prevent unauthorised claims and provide a systematic mechanism for tracking recovered belongings from the point of discovery to their successful return to the rightful owner."
     ],
     "requirements": [
-      "Maintain verified student records and digital room allocation details",
-      "Track hostel maintenance complaints and late-entry activity logs in real time",
-      "Provide administrative dashboard for wardens to monitor block operations",
-      "Enable students to easily access verified notices and submit service requests",
-      "Incorporate role-based access control and strict data privacy"
+      "Students may explore the following approaches:",
+      "AI-based visual identification: Develop computer-vision mechanisms to identify and classify recovered belongings using uploaded photographs.",
+      "Intelligent lost-and-found matching: Implement AI/ML-based matching techniques that compare item descriptions, visual characteristics, categories and other available information.",
+      "Distinctive object identification: Explore visual fingerprints, object attributes, QR codes, RFID, NFC or other suitable identification technologies.",
+      "Smart item registration: Provide a digital platform for registering lost and recovered belongings with relevant descriptions, photographs, timestamps and discovery locations.",
+      "Location-aware identification: Record the location where an item was reported lost or recovered to improve matching accuracy.",
+      "Context-aware matching: Develop an intelligent mechanism that ranks potential matches using item characteristics, location, time and other relevant parameters.",
+      "Secure ownership verification: Implement OTP-based, student-credential-based or multi-factor authentication mechanisms before releasing recovered belongings.",
+      "Fraudulent claim prevention: Develop mechanisms to identify duplicate, suspicious or conflicting ownership claims.",
+      "Digital chain-of-custody management: Maintain secure records of item collection, transfer, storage and handover to ensure accountability.",
+      "Smart recovery kiosks: Develop a prototype kiosk or collection station that facilitates item registration, identification and secure temporary storage.",
+      "Automated notifications: Notify students when a potentially matching recovered item is identified.",
+      "Centralised monitoring dashboard: Provide a dashboard for authorised hostel or campus personnel to monitor lost, recovered, claimed and unclaimed belongings.",
+      "Analytics and reporting: Generate reports on frequently misplaced items, commonly affected locations, recovery rates and average recovery time."
     ],
     "guidelines": [
-      "The solution should ensure data privacy, role-based access control, and ease of use for both students and administrators."
-    ]
+      "The proposed solution should focus on intelligent identification, matching, ownership verification, location recording and recovery of misplaced personal belongings within hostel and common-campus facilities.",
+      "Teams may develop software-based solutions, AI/ML models, computer-vision systems, hardware-based identification mechanisms, smart recovery kiosks or integrated hardware-software solutions.",
+      "The prototype should demonstrate the complete workflow, including:",
+      "Registration of a lost belonging.",
+      "Registration or identification of a recovered belonging.",
+      "Intelligent matching of lost and recovered items.",
+      "Notification of potential matches.",
+      "Verification of rightful ownership.",
+      "Secure handover and confirmation of successful recovery.",
+      "Teams may use simulated student records, sample images, synthetic datasets, miniature collection stations and simulated campus locations. Actual integration with VIT Chennai administrative systems is not mandatory.",
+      "The solution must ensure appropriate data privacy, access control and protection of student information. Sensitive student details must not be publicly exposed. The system must not release recovered belongings without appropriate ownership verification."
+    ],
+    "expectedOutputs": []
   },
   {
     "id": "PS-003",
     "psNumber": 3,
     "themeId": "theme-1",
-    "themeTitle": "Integrated Smart Hostel Monitoring & Information Management System",
+    "themeTitle": "SMART ASSET TRACKING, LOGISTICS AND MOBILITY",
     "themeNumber": 1,
-    "title": "AI-Based Intrusion & Activity Monitoring System",
-    "track": "Edge Intrusion Detection",
-    "icon": "visibility",
+    "title": "Smart Ambulance Drop-Off and Medical Transport Coordination System",
+    "track": "Software + IoT (Optional)",
+    "icon": "local_hospital",
     "color": "#818cf8",
     "tags": [
-      "PIR Sensor Array",
-      "Edge Anomaly Detection",
-      "Privacy Safeguards"
+      "Ambulance Coordination",
+      "Hostel Drop-Off Mapping",
+      "Mobility Assistance",
+      "Arrival Notifications"
     ],
-    "mode": "hardware",
-    "description": "Privacy-preserving edge hardware module to detect animal intrusions and abnormal late-night movements in common areas without facial recognition.",
-    "detailedDescription": "Maintaining safety and monitoring unusual occurrences in common hostel areas currently relies on sporadic human guards and passive CCTV. Incidents like stray animal intrusion or unusual gatherings in isolated corridors go unnoticed until reported. Teams must construct an edge hardware unit combining motion/PIR sensors or low-power optical anomaly detection that sends immediate alerts to security without recording biometric identities.",
+    "mode": "both",
+    "description": "Coordinate medical transport drop-offs near students’ hostel blocks and communicate assistance requirements among the medical centre, ambulance personnel and hostel wardens.",
+    "detailedDescription": "Students returning from medical treatment or hospital visits through the hostel ambulance service may be dropped at locations that require them to walk back to their hostels, even when their medical condition or temporary mobility difficulties make walking inconvenient or difficult.\n\nIn some situations, ambulance personnel may not have clear information about the student's hostel block or specific drop-off requirements. Communication gaps between the medical centre, ambulance personnel and hostel wardens may also delay the arrangement of appropriate assistance.\n\nA coordinated solution is required to ensure that students requiring medical transport support are dropped at suitable locations near their respective hostel blocks and receive appropriate assistance when necessary.",
     "challenges": [
-      "No automated detection for animal intrusion (dogs/monkeys) entering premises",
-      "No intelligent mechanism to identify abnormal gatherings during late-night hours",
-      "No structured data to analyze patterns of recurring incidents across hostel wings",
-      "Delayed security responses due to manual patrolling limitations"
+      "Design and develop a smart ambulance drop-off and medical transport coordination system that helps coordinate transportation requirements based on a student's hostel location and mobility needs.",
+      "The solution should establish an effective communication mechanism between the medical centre, ambulance personnel and hostel wardens, enabling appropriate drop-off arrangements and tracking of assistance requests."
     ],
     "requirements": [
-      "Detect animal intrusion or unusual movement using PIR sensors or edge optical anomaly logic",
-      "Implement abnormal activity detection logic without using facial recognition or invasive surveillance",
-      "Real-time alert dispatch to hostel security or wardens upon anomaly detection",
-      "Generate incident heatmaps highlighting frequent alert zones",
-      "Ensure complete compliance with student privacy standards"
+      "Digital ambulance request and drop-off coordination platform.",
+      "Hostel-block-wise drop-off location mapping.",
+      "A mechanism to identify students who require assistance with mobility.",
+      "Communication system between the medical centre, ambulance personnel and hostel wardens.",
+      "Digital notification of a student's expected arrival and designated drop-off location.",
+      "Tracking of ambulance drop-off requests and their completion status.",
+      "Location-based guidance for ambulance personnel to identify suitable hostel drop-off points.",
+      "Mechanism for hostel staff or designated personnel to acknowledge and confirm assistance arrangements.",
+      "Dashboard displaying active requests, assigned assistance personnel and completed drop-offs.",
+      "Optional GPS-based location sharing for coordination.",
+      "Digital records of transport requests and their completion status."
     ],
     "guidelines": [
-      "The solution should be practical, privacy-conscious, and easy to implement without complex server infrastructure."
-    ]
+      "Focus on coordinating medical transport requests, appropriate hostel-block drop-off locations and assistance arrangements for students with mobility difficulties.",
+      "The prototype should demonstrate the coordination and communication workflow using sample data or simulated locations. Access to actual medical records or integration with institutional ambulance systems is not mandatory.",
+      "The system must protect student medical and mobility information through appropriate access restrictions. It is not expected to control actual ambulance operations, make medical decisions or replace emergency medical procedures."
+    ],
+    "expectedOutputs": []
   },
   {
     "id": "PS-004",
-    "psNumber": 1,
+    "psNumber": 4,
     "themeId": "theme-2",
-    "themeTitle": "Unified Water Intelligence & Sustainability",
+    "themeTitle": "INTELLIGENT INFRASTRUCTURE, FACILITY MANAGEMENT AND EMERGENCY PREPAREDNESS",
     "themeNumber": 2,
-    "title": "Smart Water Monitoring & Leakage Detection for Hostel Facilities",
-    "track": "Water Automation",
-    "icon": "water",
+    "title": "AI-Powered Smart Hostel Infrastructure Inspection, Maintenance Monitoring and Management System",
+    "track": "Software + Artificial Intelligence / Computer Vision (Hardware Optional)",
+    "icon": "fact_check",
     "color": "#22d3ee",
     "tags": [
-      "Ultrasonic Sensors",
-      "Auto Pump Cutoff",
-      "Leak Detection"
+      "Computer Vision",
+      "Infrastructure Defect Detection",
+      "Maintenance Workflow",
+      "Resolution Verification"
     ],
-    "mode": "hardware",
-    "description": "Simple, cost-effective hardware solution to automate tank level monitoring, control pumps to prevent dry-run/overflow, and detect pipeline leaks.",
-    "detailedDescription": "Hostel blocks rely on multi-stage overhead and ground water reservoirs. Currently, tank levels are checked manually, pumps are operated on guesswork leading to dry running or massive overflows, and buried pipeline leaks go unnoticed for weeks, wasting thousands of liters of clean water and electricity. Teams must construct an automated microcontroller sensing setup with relays and flow monitoring.",
+    "mode": "software",
+    "description": "Combine AI-based detection of visible hostel infrastructure defects with complaint tracking, maintenance assignment, progress monitoring and verified resolution.",
+    "detailedDescription": "Hostel buildings comprise frequently used infrastructure, including staircases, steps, corridors, rooms, restrooms, balconies, flooring and other common facilities. Continuous usage, ageing and environmental conditions can result in cracks, fractures, damaged tiles, chipped surfaces, wall defects and other forms of physical deterioration. Identifying, documenting and addressing these issues through manual inspections and conventional complaint-management processes can be time-consuming, and minor defects may remain unnoticed until they develop into more serious maintenance concerns.\n\nAlthough students can report maintenance complaints through the existing VHelp platform using QR codes placed at hostel locations, an integrated mechanism is required to proactively identify infrastructure defects, monitor reported issues, assign maintenance responsibilities, track repair progress and verify successful resolution.\n\nA unified AI-powered solution is therefore required to combine computer-vision-based infrastructure inspection with centralized hostel maintenance monitoring and management. The proposed system should enable users to capture or upload photographs of hostel infrastructure, automatically detect and classify visible cracks and surface defects, identify the affected locations, categorize defects based on their severity and generate digital inspection reports. These identified defects, along with student-reported complaints, should be converted into actionable maintenance requests that can be assigned to appropriate maintenance personnel.\n\nThe system should provide hostel authorities with a centralized dashboard to monitor identified defects and maintenance complaints, notify responsible personnel, track maintenance activities, receive completion evidence, verify the resolution of reported issues and generate analytical reports. It should also support historical inspection records, recurring-defect monitoring and escalation of delayed or unresolved maintenance requests.\n\nThe overall objective is to develop an intelligent, integrated and proactive hostel infrastructure inspection and maintenance management solution that improves infrastructure monitoring, facilitates timely maintenance, supports preventive maintenance planning and contributes to a safer and more comfortable hostel environment.",
     "challenges": [
-      "Water tank levels are checked manually by maintenance staff",
-      "Pumps are operated without proper sensors, leading to dry runs or tank overflow",
-      "Pipeline leaks in hostel walls and shafts go unnoticed for extended periods",
-      "Water quality parameters like salinity or turbidity are rarely verified continuously"
+      "Develop a working prototype that integrates AI-based infrastructure defect detection with a centralized hostel maintenance monitoring and management system.",
+      "The prototype should demonstrate the complete workflow, starting from infrastructure inspection or complaint registration through defect identification, classification, maintenance assignment, progress monitoring and verified resolution."
     ],
     "requirements": [
-      "Monitor water tank levels automatically with ultrasonic or hydrostatic transducers",
-      "Control pump actuation relays to prevent overflow and pump burnouts from dry running",
-      "Detect abnormal flow rates and latent pipeline pressure drops indicative of leaks",
-      "Measure basic water parameters (salinity, turbidity) and notify hostel maintenance",
-      "Low power, affordable, and durable for humid utility shafts"
+      "Develop an AI-powered mobile application or web platform for hostel infrastructure inspection and maintenance management.",
+      "Use computer-vision and image-processing techniques to detect visible cracks, fractures, damaged tiles, chipped surfaces, wall defects and other infrastructure abnormalities.",
+      "Allow users to capture or upload photographs and video footage of hostel infrastructure using mobile phones or cameras.",
+      "Explore AI-based object detection, image classification and image segmentation techniques to identify and highlight damaged areas.",
+      "Classify detected defects according to their type and optionally categorize their severity as Low, Medium or High.",
+      "Record the hostel block, floor, room number or specific infrastructure location associated with each identified defect or maintenance complaint.",
+      "Generate digital inspection reports containing photographs, defect categories, location details, detection dates and inspection information.",
+      "Integrate AI-identified defects and student-reported complaints into a centralized maintenance management dashboard.",
+      "Categorize maintenance requests based on issue type, location and priority, and assign them to appropriate maintenance personnel or teams.",
+      "Notify assigned personnel and provide an interface to acknowledge tasks and update their status, such as Assigned, In Progress, On Hold and Resolved.",
+      "Allow maintenance personnel to upload before-and-after photographs and completion details as evidence of the work performed.",
+      "Enable hostel authorities or designated personnel to verify completed maintenance activities before closing requests.",
+      "Provide an option for students to confirm whether reported maintenance issues have been resolved satisfactorily.",
+      "Implement escalation mechanisms for delayed, unattended or unsatisfactory maintenance requests.",
+      "Develop dashboards and analytical reports covering identified defects, pending maintenance requests, resolution time, recurring infrastructure problems and maintenance performance.",
+      "Maintain historical inspection and maintenance records to monitor recurring defects and changes in infrastructure conditions.",
+      "Explore optional mobile-camera-based periodic inspections, image comparisons, sensor-based monitoring and automated alerts for newly identified or worsening defects."
     ],
     "guidelines": [
-      "The solution should be practical, affordable, and easy to maintain in a residential hostel environment."
-    ]
+      "The proposed solution should combine AI-based identification of visible infrastructure defects with maintenance complaint tracking, task assignment, progress monitoring and resolution verification.",
+      "The solution should complement the existing VHelp complaint-registration facility rather than duplicate it.",
+      "Actual VHelp API access or integration with university administration systems is not mandatory. Simulated complaint data and sample workflows are acceptable.",
+      "Students may use publicly available datasets, sample hostel photographs, simulated images or a suitable miniature infrastructure model to demonstrate defect detection.",
+      "Teams may develop AI/ML models, image-processing solutions, mobile applications, web-based dashboards or combinations of these technologies.",
+      "Hardware integration and physical sensors are optional.",
+      "The prototype should demonstrate an end-to-end workflow from defect identification or complaint registration to verified maintenance resolution.",
+      "AI-generated defect classifications and severity levels should be treated as preliminary inspection assistance. Final safety assessments and maintenance decisions must be verified by authorized facilities or technical personnel."
+    ],
+    "expectedOutputs": []
   },
   {
     "id": "PS-005",
-    "psNumber": 2,
+    "psNumber": 5,
     "themeId": "theme-2",
-    "themeTitle": "Unified Water Intelligence & Sustainability",
+    "themeTitle": "INTELLIGENT INFRASTRUCTURE, FACILITY MANAGEMENT AND EMERGENCY PREPAREDNESS",
     "themeNumber": 2,
-    "title": "Smart Drinking Water Quality Monitoring for Hostel RO Systems",
-    "track": "Drinking Water Quality",
-    "icon": "local_drink",
+    "title": "Hostel Cleanliness, Water Conservation and Shared-Facility Management System",
+    "track": "Hardware + Software",
+    "icon": "cleaning_services",
     "color": "#38bdf8",
     "tags": [
-      "pH & Turbidity Probes",
-      "TDS Sensing",
-      "Filter Health"
+      "Cleanliness Monitoring",
+      "Water Wastage Detection",
+      "Smart Sensors",
+      "Housekeeping Alerts"
     ],
     "mode": "both",
-    "description": "Smart and reliable monitoring of hostel RO purification systems to track water safety, pH, turbidity, and send maintenance alerts.",
-    "detailedDescription": "Hostels provide drinking water through reverse osmosis (RO) plants on every floor. However, filter health and water purity are checked infrequently. Membrane failure or mineral imbalances can expose students to impure water without anyone noticing. Teams can choose either a hardware sensor probe unit retrofitted onto RO dispensers or a software analytics platform tracking maintenance schedules, cartridge lifecycle, and water safety alerts.",
+    "description": "Identify cleanliness problems and water wastage in shared hostel facilities, notify responsible staff and verify that corrective action has been completed.",
+    "detailedDescription": "Maintaining cleanliness and preventing water wastage in shared hostel facilities such as washrooms, drinking-water areas, corridors, common rooms and dining areas are important challenges. Issues such as overflowing dustbins, delayed cleaning, wet floors, taps left open, faulty taps, leaking pipelines and toilet flush systems that continue running can affect hygiene, student convenience and water conservation.\n\nA system is required to monitor the condition of shared facilities, identify cleanliness and water-wastage issues, notify the responsible housekeeping or maintenance personnel and track whether the reported issues have been addressed.",
     "challenges": [
-      "Students have no real-time transparency into whether dispenser water is safe",
-      "Changes in pH, turbidity, TDS, or microbial contaminants may go unnoticed",
-      "Maintenance staff receive no automated alerts when RO filters degrade or clog",
-      "Inefficient backwashing and delayed membrane replacement waste significant water"
+      "Develop a prototype that demonstrates how cleanliness-related issues and water wastage in shared hostel facilities can be identified, reported or monitored. The system should notify the responsible housekeeping or maintenance staff, allow them to acknowledge and update the status of assigned tasks, and provide a mechanism to confirm that the issue has been resolved."
     ],
     "requirements": [
-      "Continuously monitor water quality parameters (pH, TDS, turbidity)",
-      "Detect unsafe water conditions and immediately trigger alerts",
-      "Track water flow volumes through the filtration unit to estimate filter degradation",
-      "Provide simple visual indicators for students and a centralized maintenance dashboard",
-      "Reliable, low-cost installation suitable for existing hostel RO units"
+      "Develop a digital platform to monitor the cleanliness status of shared hostel facilities.",
+      "Use QR codes, manual inspections, student reports or image-processing techniques to identify cleanliness-related issues.",
+      "Explore smart-bin mechanisms using fill-level sensors to identify overflowing dustbins.",
+      "Use water-flow sensors or simulated readings to identify taps left open, faulty taps and leaking pipelines.",
+      "Explore mechanisms to identify toilet flush systems that continue running and cause unnecessary water wastage.",
+      "Use moisture sensors or image processing to identify wet floors and other potentially unsafe conditions.",
+      "Generate alerts when a cleanliness or water-wastage issue is identified.",
+      "Notify the responsible housekeeping or maintenance staff with the issue type, location and priority.",
+      "Provide a staff interface to acknowledge assigned tasks and update their progress.",
+      "Allow staff to upload completion photographs or enter work-completion details.",
+      "Enable designated hostel authorities or users to verify whether the cleanliness issue has been addressed or the water wastage has stopped.",
+      "Maintain issue history and generate reports on recurring cleanliness problems, water wastage and response time.",
+      "Explore optional automatic controls, such as water-flow shutoff mechanisms, where technically feasible."
     ],
     "guidelines": [
-      "The solution should be low-cost, reliable, and suitable for real hostel RO installations."
-    ]
+      "Focus on shared-facility cleanliness, water conservation, detection of common washroom faults and timely identification of cleaning requirements.",
+      "Teams may develop manual reporting, software-based monitoring, sensor-based detection or a combination of these approaches.",
+      "The prototype should demonstrate the proposed solution using a miniature washroom model, simulated environment, sample data or suitable hardware components.",
+      "This problem focuses on cleanliness monitoring and water-wastage detection in shared facilities.",
+      "Any automated water-control mechanism should be demonstrated safely using a low-voltage or miniature setup."
+    ],
+    "expectedOutputs": []
   },
   {
     "id": "PS-006",
-    "psNumber": 3,
+    "psNumber": 6,
     "themeId": "theme-2",
-    "themeTitle": "Unified Water Intelligence & Sustainability",
+    "themeTitle": "INTELLIGENT INFRASTRUCTURE, FACILITY MANAGEMENT AND EMERGENCY PREPAREDNESS",
     "themeNumber": 2,
-    "title": "Hostel Water Conservation & Demand Forecasting Engine",
-    "track": "Resource Analytics",
-    "icon": "analytics",
+    "title": "Smart Hostel Drainage Inspection and Monsoon Preparedness Management System",
+    "track": "Software + Hardware + IoT (Optional)",
+    "icon": "water_damage",
     "color": "#0284c7",
     "tags": [
-      "Predictive Analytics",
-      "Demand Forecasting",
-      "Conservation Portal"
+      "Drainage Inspection",
+      "Water Stagnation Risk",
+      "Monsoon Preparedness",
+      "Maintenance Tracking"
     ],
-    "mode": "software",
-    "description": "Software analytics platform predicting hostel block water demand patterns, identifying consumption anomalies, and optimizing supply schedules.",
-    "detailedDescription": "Hostel blocks experience extreme water demand spikes during morning rush hours and nocturnal lulls. Without predictive forecasting, reservoir refills are mistimed, causing low water pressure during peak hours and unnecessary pumping during peak tariff hours. This software platform ingests historical usage data to forecast block requirements, identify abnormal branch spikes, and help facilities optimize supply cycles.",
+    "mode": "both",
+    "description": "Record drainage inspections, identify locations at risk of water stagnation, prioritize maintenance and track preventive work before and during monsoon conditions.",
+    "detailedDescription": "During the rainy season, blocked drainage systems and inadequate preventive maintenance can cause water stagnation, localized flooding and inconvenience to hostel residents.\n\nHostel authorities and maintenance teams need to inspect drainage systems across all blocks, identify vulnerable locations, clear existing blockages and track pending maintenance activities. However, managing inspection records, prioritizing urgent issues and monitoring the completion of maintenance work can be challenging when information is maintained manually.\n\nA centralized solution is required to support drainage inspection, identify potential water-stagnation risks and improve monsoon preparedness across hostel blocks.",
     "challenges": [
-      "Unpredictable demand spikes during morning schedules strain water pressure",
-      "No data-driven scheduling for refilling overhead tanks from central campus borewells",
-      "Difficulty in detecting which hostel wings exhibit abnormally high water loss",
-      "Lack of student visibility and incentives for residential water conservation"
+      "Develop a smart system that helps hostel authorities and maintenance teams inspect drainage conditions, identify locations at risk of water stagnation, prioritize maintenance activities and track the completion of preventive work before and during the monsoon season.",
+      "The solution should provide a systematic mechanism for recording inspections, identifying drainage-related issues and monitoring corrective actions."
     ],
     "requirements": [
-      "Model hourly consumption patterns per hostel block using predictive algorithms",
-      "Generate automated optimal pump scheduling recommendations based on demand curves",
-      "Flag sudden consumption anomalies that suggest open taps or fixture leaks",
-      "Provide interactive student dashboards encouraging conservation and efficiency",
-      "Integrate with campus facility scheduling tools via clean APIs"
+      "Block-wise digital drainage inspection and maintenance tracking system.",
+      "Manual inspection checklists for recording drainage conditions.",
+      "Prototype using water-level sensors to identify abnormal water accumulation.",
+      "Drainage blockage reporting and tracking mechanism.",
+      "QR-code-based identification of specific drainage inspection locations.",
+      "Risk-identification dashboard using inspection records and reported issues.",
+      "Risk prioritization based on previous water-stagnation locations and inspection history.",
+      "Optional use of rainfall-related observations to identify vulnerable locations.",
+      "Monsoon preparedness checklist covering drainage, water stagnation and other related infrastructure concerns.",
+      "Alerts for urgent drainage issues and overdue maintenance activities.",
+      "Reports showing inspected locations, pending work and completed maintenance.",
+      "Digital records of recurring drainage issues for preventive maintenance planning."
     ],
     "guidelines": [
-      "Focus on lightweight web architecture that facilities engineers can easily operate without training."
-    ]
+      "Focus on drainage inspection, identification of water-stagnation risks, maintenance prioritization and monsoon preparedness.",
+      "Students may use simulated hostel block layouts, sample inspection records, manual data entry, sensor readings or a miniature drainage model.",
+      "Actual campus drainage integration or physical modification of existing drainage infrastructure is not mandatory. The prototype should demonstrate inspection, prioritization and maintenance tracking rather than requiring physical modification of campus drainage systems."
+    ],
+    "expectedOutputs": []
   },
   {
     "id": "PS-007",
-    "psNumber": 1,
+    "psNumber": 7,
     "themeId": "theme-3",
-    "themeTitle": "Mess & Dining Optimization",
+    "themeTitle": "SUSTAINABLE RESOURCE, WATER AND WASTE MANAGEMENT",
     "themeNumber": 3,
-    "title": "Automated Dining Hall Queue Sensor & Turnstile Controller",
-    "track": "Queue Management",
-    "icon": "people_alt",
+    "title": "Energy Conservation and Electricity Wastage Reduction in Hostels",
+    "track": "Hardware + Software",
+    "icon": "bolt",
     "color": "#10b981",
     "tags": [
-      "Break-Beam Sensors",
-      "Occupancy Counter",
-      "Flow Regulation"
+      "Energy Monitoring",
+      "Occupancy-Based Control",
+      "Wastage Alerts",
+      "Power Conservation"
     ],
-    "mode": "hardware",
-    "description": "Physical crowd occupancy counter and entry regulator that streams live mess hall availability and eliminates physical stampedes.",
-    "detailedDescription": "With thousands of students dining simultaneously in limited meal slots, dining hall entrances experience dangerous bottlenecks and queue overcrowding. This hardware challenge requires engineering a non-intrusive bidirectional break-beam, ultrasonic, or thermal occupancy sensor module installed at dining hall gates that updates a live occupancy counter and prevents hall overcrowding.",
+    "mode": "both",
+    "description": "Monitor unnecessary electricity use in hostel rooms and shared facilities and help reduce wastage through monitoring, alerts and suitable automation.",
+    "detailedDescription": "Students staying in hostel rooms and using shared facilities may unintentionally waste electricity by leaving lights, fans and other electrical appliances switched on when they are not required. In common areas, corridors and shared spaces, electrical appliances may continue operating even when the areas are unoccupied.\n\nUnnecessary electricity consumption may increase energy costs and contribute to avoidable energy wastage. Without effective monitoring, students and hostel authorities may find it difficult to identify where and when electricity is being wasted.\n\nA smart solution is required to identify unnecessary electricity consumption and help students reduce energy wastage through intelligent monitoring, alerts and automation.",
     "challenges": [
-      "Severe physical bottlenecks during lunch and dinner entry rushes",
-      "Students waste 15-25 minutes in blind queues without knowing hall fullness",
-      "Manual crowd regulation by mess contractors is chaotic and inefficient",
-      "Lack of historical crowd density data to optimize meal timings"
+      "Design and develop a smart energy conservation solution that identifies unnecessary electricity usage in hostel rooms or shared facilities and encourages efficient energy consumption.",
+      "The solution should demonstrate how technology can help students and hostel authorities monitor energy usage, identify wastage and promote efficient electricity consumption without affecting student comfort or convenience."
     ],
     "requirements": [
-      "Construct accurate bidirectional people-counting hardware for entry/exit doors",
-      "Provide a bright, local digital status display showing real-time available seats",
-      "Broadcast occupancy status wirelessly to student dashboards with sub-second latency",
-      "Ruggedized, tamper-resistant enclosure suitable for high-traffic dining gates",
-      "Privacy-preserving design without facial identification or biometric storage"
+      "Motion-based automatic lighting control using occupancy sensors.",
+      "Smart switching systems for lights and fans.",
+      "Energy monitoring using smart plugs or current sensors.",
+      "Automated alerts when appliances are left running unnecessarily.",
+      "Intelligent room-occupancy-based energy management.",
+      "Manual or software-based recording and monitoring of electricity consumption.",
+      "Mobile or web applications displaying estimated electricity consumption.",
+      "Smart power-saving modes based on predefined schedules.",
+      "Identification of unusual or excessive electricity consumption patterns.",
+      "Comparison of electricity consumption across different rooms or shared facilities using available readings.",
+      "Gamification systems encouraging students to adopt energy-saving habits.",
+      "Centralized dashboards displaying energy consumption, wastage patterns and estimated savings."
     ],
     "guidelines": [
-      "The hardware setup must be resilient to high ambient dining hall noise and lighting fluctuations."
-    ]
+      "Focus on reducing unnecessary electricity consumption in hostel rooms and shared facilities. Teams may develop software-based monitoring, sensor-based automation or hybrid solutions.",
+      "A working prototype can use low-voltage circuits, smart plugs, simulated energy readings or sample consumption data. Actual modification of hostel electrical installations is not required. Any electrical switching must include appropriate safety measures."
+    ],
+    "expectedOutputs": []
   },
   {
     "id": "PS-008",
-    "psNumber": 2,
+    "psNumber": 8,
     "themeId": "theme-3",
-    "themeTitle": "Mess & Dining Optimization",
+    "themeTitle": "SUSTAINABLE RESOURCE, WATER AND WASTE MANAGEMENT",
     "themeNumber": 3,
-    "title": "Smart Mess Menu & Nutrition Information System",
-    "track": "Smart Dining ERP",
-    "icon": "menu_book",
+    "title": "Hostel Water Availability and Tank-Level Monitoring System",
+    "track": "Hardware + Software",
+    "icon": "water_drop",
     "color": "#34d399",
     "tags": [
-      "Digital Menu",
-      "Nutrition Analytics",
-      "Waste Reduction"
+      "Tank-Level Sensing",
+      "Water Availability",
+      "Low-Level Alerts",
+      "Overflow Prevention"
     ],
-    "mode": "software",
-    "description": "Digital mess menu platform providing macronutrient breakdowns, student rating feedback, and advance meal choice preferences to curb food wastage.",
-    "detailedDescription": "In hostel dining facilities, menus are posted on static noticeboards without nutritional data. Students cannot track calorie or protein intake, catering managers cannot forecast demand for specific dishes, and massive quantities of food are discarded due to unpredicted popularity swings. This software platform provides rich nutritional transparency, lets students choose regular or feast meals in advance, and provides demand analytics to mess managers.",
+    "mode": "both",
+    "description": "Monitor hostel storage-tank levels, identify potential shortages and overflows, and communicate water availability to students and maintenance personnel.",
+    "detailedDescription": "Students staying in hostel buildings may experience inconvenience when water is unavailable or when water supply is interrupted unexpectedly. Water storage tanks may become empty or overflow when their levels are not monitored effectively.\n\nStudents may not have timely information about water availability in their hostel blocks, making it difficult to plan their daily activities. Hostel authorities and maintenance personnel may also face difficulties monitoring multiple storage tanks and identifying potential water shortages or overflow situations.\n\nA smart solution is required to monitor water storage levels, identify potential shortages or overflow situations and provide timely information about water availability.",
     "challenges": [
-      "Students cannot track calories, protein, carbs, or allergen warnings in mess food",
-      "Mess management cannot predict daily student headcount or meal preferences",
-      "High volume of food wastage caused by over-preparation of unpopular dishes",
-      "Students with dietary preferences or fitness regimens have zero visibility"
+      "Design and develop a smart water-level monitoring and alert system that identifies the water level in hostel storage tanks and communicates water availability information to students or hostel maintenance personnel.",
+      "The solution should help minimize water wastage, support effective water supply management and reduce inconvenience caused by unexpected water shortages."
     ],
     "requirements": [
-      "Digitally display the daily mess menu with detailed macronutrient metrics",
-      "Allow students to rate dishes and submit actionable feedback to caterers",
-      "Enable students to indicate preferred meal choices in advance (Regular vs Feast Menu)",
-      "Provide caterers with predictive headcount analytics to calibrate cooking volumes",
-      "Simple, mobile-friendly interface accessible to thousands of concurrent hostellites"
+      "Ultrasonic or float-based water-level monitoring sensors.",
+      "IoT-enabled tank-level monitoring using microcontrollers.",
+      "Mobile or web dashboards displaying water availability.",
+      "Automatic alerts for low-water and overflow conditions.",
+      "Predictive estimation of remaining water availability based on consumption patterns.",
+      "Smart pump automation with appropriate safety mechanisms.",
+      "Monitoring multiple tanks through a centralized dashboard.",
+      "Water consumption estimation and shortage prediction.",
+      "Historical water-level monitoring and usage reports.",
+      "Manual recording of tank levels and water availability through a digital interface.",
+      "Identification of abnormal tank-level changes that may indicate leakage or supply issues.",
+      "Notifications to hostel authorities and maintenance personnel regarding potential water shortages."
     ],
     "guidelines": [
-      "The solution should be simple, accessible for students, and practical for hostel mess operations."
-    ]
+      "Focus on water storage tank-level monitoring, water availability alerts and prevention of overflow or shortages. Teams may use manual data entry, software-based monitoring, sensor-based detection or a combination of these approaches.",
+      "Students can demonstrate the system using a miniature water tank, sensors, sample data or simulated readings. Actual campus tank installation or institutional data integration is not required."
+    ],
+    "expectedOutputs": []
   },
   {
     "id": "PS-009",
-    "psNumber": 3,
+    "psNumber": 9,
     "themeId": "theme-3",
-    "themeTitle": "Mess & Dining Optimization",
+    "themeTitle": "SUSTAINABLE RESOURCE, WATER AND WASTE MANAGEMENT",
     "themeNumber": 3,
-    "title": "Food Wastage Tracking & Surplus Redistribution System",
-    "track": "Food Sustainability",
-    "icon": "compost",
+    "title": "Dog Shelter Food-Waste Monitoring and Disposal System",
+    "track": "Hardware + Software",
+    "icon": "scale",
     "color": "#059669",
     "tags": [
-      "Smart Waste Weighing",
-      "Surplus Logistics",
-      "Zero Waste"
+      "Food-Waste Measurement",
+      "Load Cells",
+      "Disposal Tracking",
+      "Waste Analytics"
     ],
     "mode": "both",
-    "description": "IoT plate waste weighing station or digital surplus food redistribution portal connecting kitchens with campus workers and food banks.",
-    "detailedDescription": "Kilograms of edible food are wasted daily at tray disposal points while campus support staff and community centers face meal insecurity. Teams can construct a smart waste tray drop-off station equipped with load cells and waste categorization cameras, or develop an end-to-end logistics platform that logs surplus batch quantities after meal hours and coordinates verified distribution before food spoils.",
+    "description": "Measure or record leftover food collected at a dog shelter, maintain disposal records and analyze wastage patterns to support better food management.",
+    "detailedDescription": "Dog shelters prepare or receive food in quantities based on the number of dogs and their feeding requirements. Uneaten food, excess preparation and food spoilage can lead to unnecessary wastage and disposal challenges.\n\nWithout systematic monitoring, shelter staff may find it difficult to estimate the quantity of food wasted, identify recurring wastage patterns and maintain records of food sent for disposal.\n\nA monitoring system is required to measure or record food waste, maintain disposal records and provide dashboard-based insights to improve food management and reduce unnecessary wastage at the shelter.",
     "challenges": [
-      "Lack of quantitative accountability for plate food discard volumes per meal",
-      "Surplus unserved food is routinely discarded rather than repurposed safely",
-      "Logistical barrier in packaging and transporting surplus meals under food safety timelines",
-      "No incentive or awareness mechanism for hostellites to minimize plate leftovers"
+      "Design and develop a food-waste monitoring solution for a dog shelter that measures or records the quantity of leftover food collected for disposal and maintains digital records of food wastage.",
+      "The solution should help shelter staff understand daily food wastage, identify patterns and make better decisions about food preparation and feeding quantities."
     ],
     "requirements": [
-      "Measure or log surplus food and plate waste volumes automatically per mess hall",
-      "Provide real-time alerts when surplus kitchen batches remain available after service hours",
-      "Coordinate verified collection routes for campus support staff or community NGOs",
-      "Track safety timestamps to ensure food quality and hygiene compliance",
-      "Display aggregate hostel waste metrics to foster peer consciousness"
+      "Smart waste-collection bin using load cells and a weighing module to measure the quantity of food waste.",
+      "Manual weight recording through a mobile or web application.",
+      "Suitable sensors to monitor the bin's fill level and identify when it is nearly full.",
+      "Microcontroller-based collection of sensor readings and transmission of data to a centralized dashboard.",
+      "Digital recording of the date, time, weight of food waste and disposal status for each collection or disposal event.",
+      "Alerts when the bin reaches its capacity or when waste remains uncollected beyond a configured period.",
+      "Daily and weekly food-waste statistics, trends and estimated wastage per dog using recorded feeding and dog-count data where available.",
+      "Separate tracking for uneaten food, spoiled food and other organic waste to support better waste segregation.",
+      "Simple interface for staff to confirm waste collection and disposal, with timestamps for accountability.",
+      "Dashboard displaying food prepared, food served, leftover food collected and food disposed of, wherever such data is available.",
+      "Historical analysis to identify recurring wastage patterns and support better food preparation planning."
     ],
     "guidelines": [
-      "Ensure food safety protocols, temperature logging considerations, and rapid logistics workflows."
-    ]
+      "Focus on measuring, tracking and reducing food wastage at a dog shelter, including monitoring the quantity of food waste sent for disposal.",
+      "Teams may develop manual data-entry systems, software-based dashboards, sensor-based weighing solutions or a combination of these approaches.",
+      "The prototype should demonstrate food-waste measurement or recording, data analysis and disposal tracking using sample data or a suitable model.",
+      "It should not attempt to automate dog feeding, diagnose animal health conditions or replace authorized waste-disposal procedures. Any recommendation to reuse leftover food must consider hygiene, freshness and animal safety."
+    ],
+    "expectedOutputs": []
   },
   {
     "id": "PS-010",
-    "psNumber": 1,
+    "psNumber": 10,
     "themeId": "theme-4",
-    "themeTitle": "Efficient Laundry Facility Coordination System",
+    "themeTitle": "HOSTEL SAFETY, COMPLIANCE AND INCIDENT INTELLIGENCE",
     "themeNumber": 4,
-    "title": "Smart Hostel Laundry Locker & Automated Drop-off Pod",
-    "track": "Smart Storage Pod",
-    "icon": "lock",
+    "title": "Hostel Fire Safety and Emergency Response Assistance System",
+    "track": "Hardware + Software",
+    "icon": "fire_extinguisher",
     "color": "#d97706",
     "tags": [
-      "Electronic Latches",
-      "RFID / OTP Access",
-      "Smart Lockers"
+      "Fire Detection",
+      "Emergency Alerts",
+      "Evacuation Guidance",
+      "Safety Mapping"
     ],
-    "mode": "hardware",
-    "description": "Physical smart laundry locker pod with electronic solenoid latches allowing 24/7 contactless clothes drop-off and pickup without queueing.",
-    "detailedDescription": "Students with irregular academic schedules often miss fixed laundry operational hours. This hardware challenge requires engineering a modular smart locker pod equipped with electronic solenoid locks, an RFID/OTP keypad reader, and load verification sensors that allow students to securely drop off dirty clothes and retrieve washed bundles 24/7 without queueing.",
+    "mode": "both",
+    "description": "Identify potential fire-related hazards, notify hostel occupants and provide clear emergency information and evacuation guidance.",
+    "detailedDescription": "Students staying in multi-storey hostel buildings may face difficulties responding quickly during emergencies such as fire outbreaks, smoke detection or electrical-related incidents. Students may not immediately know the safest evacuation route, the nearest emergency exit or the location of available fire safety equipment.\n\nIn emergency situations, delayed warnings and lack of clear evacuation information may create confusion and increase risks to hostel occupants.\n\nA solution is required to improve emergency awareness, provide timely alerts and help students identify safe evacuation routes during emergency situations.",
     "challenges": [
-      "Fixed laundry operating hours clash with students' lab and lecture timings",
-      "Unattended drop-offs on counters lead to misplaced bundles and clothing theft",
-      "Students stand in long lines during morning hours just to hand over laundry bags",
-      "Physical lockers currently require manual key administration"
+      "Design and develop a smart emergency assistance system that can identify potential fire-related hazards through suitable sensors or simulated inputs, notify hostel occupants and provide clear evacuation guidance.",
+      "The solution should help students and hostel authorities respond quickly and safely during emergency situations through timely alerts, emergency information and evacuation assistance."
     ],
     "requirements": [
-      "Build an electronic smart locker compartment with microcontroller-controlled locks",
-      "Enable contactless unlock via student RFID campus ID or dynamic 6-digit OTP",
-      "Integrate internal weight or break-beam sensor confirming bag placement",
-      "Send automated pickup codes to students once laundry operators reload cleaned clothes",
-      "Sturdy, durable construction suitable for hostel ground floor lobbies"
+      "Smoke and temperature sensor-based fire detection prototypes.",
+      "Manual emergency alert activation through mobile applications or physical alert buttons.",
+      "Real-time emergency alerts through mobile applications or connected displays.",
+      "Digital hostel floor maps showing emergency exits and evacuation routes.",
+      "Dynamic evacuation guidance based on the simulated location of a fire.",
+      "Identification of alternative evacuation routes when a particular exit is blocked.",
+      "Voice-based emergency instructions for students.",
+      "Smart emergency indicators near hostel corridors and exits.",
+      "Identification and digital mapping of nearby fire extinguishers and emergency equipment.",
+      "Emergency notification mechanisms for hostel occupants and designated authorities.",
+      "Centralized emergency monitoring dashboard displaying alerts and affected locations.",
+      "Simulation of fire detection and evacuation scenarios for different hostel floors."
     ],
     "guidelines": [
-      "The pod must function safely with battery backup in case of temporary power interruptions."
-    ]
+      "Focus on early warning, emergency communication and evacuation assistance. Students should demonstrate the solution using a prototype or simulated hostel floor plan.",
+      "The solution must not replace certified fire alarms, approved evacuation procedures or existing campus safety infrastructure. Any hardware-based demonstration should use safe, controlled inputs and must not involve actual fire or hazardous electrical conditions."
+    ],
+    "expectedOutputs": []
   },
   {
     "id": "PS-011",
-    "psNumber": 2,
+    "psNumber": 11,
     "themeId": "theme-4",
-    "themeTitle": "Efficient Laundry Facility Coordination System",
+    "themeTitle": "HOSTEL SAFETY, COMPLIANCE AND INCIDENT INTELLIGENCE",
     "themeNumber": 4,
-    "title": "Smart Laundry Coordination for Hostel Students",
-    "track": "Laundry Logistics Portal",
-    "icon": "checkroom",
+    "title": "Hostel Disciplinary Violation Tracking and Repeat-Offender Identification System",
+    "track": "Software",
+    "icon": "gavel",
     "color": "#f59e0b",
     "tags": [
-      "Schedule Workflow",
-      "Bag QR Tracking",
-      "Pickup Alerts"
+      "Digital Violation Records",
+      "Student-Wise History",
+      "Repeat Violations",
+      "Role-Based Access"
     ],
     "mode": "software",
-    "description": "Simple, low-cost coordination platform organizing drop-off schedules, tracking submitted laundry bags, and notifying students when clothes are ready.",
-    "detailedDescription": "In campus hostels, students depend on the local laundry service ('Chota Dhobi'). However, there is no clearly communicated drop-off schedule, no tracking system for submitted clothes, and no readiness notification mechanism. Students frequently make multiple frustrating, unnecessary trips just to check if their clothes are ready, leading to counter congestion, lost garments, and staff miscommunication.",
+    "description": "Digitize verified hostel disciplinary incidents, maintain student-wise histories and identify repeat violations according to the established hostel code of conduct.",
+    "detailedDescription": "Hostel students are expected to follow the established hostel code of conduct, which defines various misconduct categories and corresponding disciplinary actions. These include late coming after outings, unauthorized absence, room swapping, failure to provide night attendance, ID-card violations and disturbances to hostel tranquillity.\n\nCurrently, disciplinary incidents and actions may be maintained through physical registers and separate records. This makes it difficult for hostel authorities to identify repeat violations, track the disciplinary history of students and consistently determine the applicable action based on previous verified incidents.\n\nA centralized disciplinary monitoring system is required to digitize violation records, maintain student-wise disciplinary histories and identify repeat violations according to the established hostel code of conduct.",
     "challenges": [
-      "No clearly communicated hostel block drop-off schedule",
-      "No proper tracking system for submitted clothes bags",
-      "No automated notification mechanism for pickup readiness",
-      "Students make repeated unnecessary trips causing physical congestion"
+      "Design and develop an intelligent hostel disciplinary management system that records misconduct incidents, categorizes violations according to the hostel code of conduct and identifies repeated violations based on their historical records.",
+      "The system should help authorized hostel authorities review previous incidents, identify repeat violations and determine the applicable disciplinary action according to institutional rules."
     ],
     "requirements": [
-      "Organize and clearly communicate block-wise laundry drop-off and return schedules",
-      "Track submitted laundry bags digitally with unique identifiers or QR tags",
-      "Notify students automatically via WhatsApp, SMS, or app alerts when clothes are ready",
-      "Provide laundry staff with a dead-simple, 1-click update dashboard",
-      "Reduce unnecessary visits and eliminate administrative friction"
+      "Digital registration and categorization of hostel misconduct.",
+      "Student-wise disciplinary history management.",
+      "Automatic identification of first-time, second-time and repeated violations.",
+      "Configurable disciplinary rules based on the hostel code of conduct.",
+      "Automated identification of applicable actions for administrative review.",
+      "Dashboard showing violation categories, student histories and pending cases.",
+      "Alerts when a student reaches a predefined repeat-violation threshold.",
+      "Generation of student-wise and block-wise disciplinary reports.",
+      "Audit trail of disciplinary actions and administrative approvals.",
+      "Role-based access control for authorized hostel authorities.",
+      "Search and filtering of historical violation records.",
+      "Identification of recurring violation patterns through data analytics."
     ],
     "guidelines": [
-      "The solution should be practical, easy to implement in a hostel environment, and should not require complex technical infrastructure."
-    ]
+      "Focus on digitizing disciplinary records, identifying repeat violations and supporting consistent application of hostel rules.",
+      "The system must use verified incident records and disciplinary rules provided by the institution. Access to student disciplinary information must be restricted to authorized hostel personnel.",
+      "It must not independently determine guilt, impose fines or suspend students. All disciplinary decisions must remain with authorized hostel authorities"
+    ],
+    "expectedOutputs": []
   },
   {
     "id": "PS-012",
-    "psNumber": 3,
+    "psNumber": 12,
     "themeId": "theme-4",
-    "themeTitle": "Efficient Laundry Facility Coordination System",
+    "themeTitle": "HOSTEL SAFETY, COMPLIANCE AND INCIDENT INTELLIGENCE",
     "themeNumber": 4,
-    "title": "Laundry Cycle & Machine Utilization Optimizer",
-    "track": "Machine Utilization",
-    "icon": "sync_problem",
+    "title": "DisciplineX: AI-Powered Hostel Incident Intelligence and Preventive Analytics System",
+    "track": "Software + Hardware",
+    "icon": "analytics",
     "color": "#b45309",
     "tags": [
-      "Current Clamps",
-      "Virtual Queue",
-      "Turn-by-Turn Alerts"
+      "Aggregate Incident Analytics",
+      "Anomaly Detection",
+      "Trend Forecasting",
+      "Preventive Insights"
     ],
     "mode": "both",
-    "description": "IoT current/vibration sensor clamp or software virtual queue booking system for hostel shared washing machines.",
-    "detailedDescription": "Residential hostels with self-service washing machines suffer from machines being hogged, clothes left inside barrels for hours after cycles complete, and students waiting endlessly in corridors. Teams can build a non-invasive current/vibration clamp sensor detecting machine state in real time, or a software slot reservation and virtual queue management system with turn-by-turn alerts.",
+    "description": "Analyze verified historical hostel incident data to identify aggregate patterns, unusual changes and preventive insights without profiling individual students.",
+    "detailedDescription": "Hostel administrations handle various disciplinary incidents, such as late return after outings, unauthorised absence, disturbances, noise complaints, violations of hostel timings, and other breaches of hostel rules. Although these incidents are recorded, the information is often maintained across separate registers, spreadsheets, or digital systems.\n\nThe lack of consolidated analytical mechanisms makes it difficult for hostel administrators to identify recurring incident patterns, understand when and where violations occur more frequently, detect unusual changes in incident trends, and evaluate the effectiveness of preventive measures.\n\nDisciplineX aims to develop an AI-powered Hostel Incident Intelligence and Preventive Analytics System that analyses historical and verified hostel disciplinary incident data to identify aggregate patterns, detect emerging trends, highlight unusual incident variations, and generate actionable preventive insights for hostel administrators.\n\nThe system should help hostel authorities move beyond conventional incident recording towards data-driven preventive hostel management.",
     "challenges": [
-      "Students walk to washing rooms only to find every single machine occupied",
-      "Completed laundry sits abandoned in drums, preventing subsequent students from washing",
-      "No reservation or fairness mechanism for peak weekend laundry demand",
-      "Frequent machine overloads cause recurring maintenance breakdowns"
+      "Students are required to design and develop an intelligent system capable of:",
+      "Consolidating verified disciplinary incident records from different hostel blocks and categories.",
+      "Identifying frequently reported incident categories and their distribution across hostel blocks, floors, locations, and time periods.",
+      "Analysing temporal patterns, including daily, weekly, monthly, and time-of-day variations.",
+      "Detecting unusual increases or changes in incident frequency using statistical or machine learning techniques.",
+      "Identifying recurring aggregate incident patterns without predicting or labelling individual students as potential offenders.",
+      "Forecasting possible changes in incident trends using historical data.",
+      "Generating explainable analytical insights to help hostel administrators understand the factors contributing to observed patterns.",
+      "Suggesting preventive measures or awareness initiatives based on identified trends.",
+      "Evaluating whether implemented preventive measures have resulted in a reduction in reported incidents.",
+      "Providing interactive dashboards and analytical reports to support administrative decision-making."
     ],
     "requirements": [
-      "Detect or book washing machine operating cycles with live status updates",
-      "Send immediate automated notifications to students when their cycle completes",
-      "Implement fair-usage queue limits preventing individuals from monopolizing machines",
-      "Provide a live availability widget accessible on student phones",
-      "Zero modifications required to internal washing machine circuitry"
+      "Students may explore the following technical approaches:",
+      "Data Integration: Consolidation of verified incident records from CSV, Excel files, databases, or simulated data sources.",
+      "AI-Based Pattern Recognition: Identification of frequently occurring incident categories and recurring patterns across hostel blocks and time periods.",
+      "Temporal Analytics: Analysis of incident frequency based on dates, days of the week, time slots, and academic schedules.",
+      "Anomaly Detection: Application of Isolation Forest, statistical control limits, clustering, or other suitable techniques to identify unusual changes in incident patterns.",
+      "Predictive Analytics: Use of suitable time-series forecasting or machine learning models to estimate aggregate incident trends.",
+      "Explainable AI: Presentation of the reasons behind detected patterns and unusual variations using interpretable analytical methods.",
+      "Preventive Intelligence: Generation of data-supported suggestions such as targeted awareness campaigns, improved communication, or administrative monitoring of locations with recurring incidents.",
+      "Intervention Effectiveness Analysis: Comparison of incident trends before and after the implementation of preventive initiatives.",
+      "Visual Analytics: Interactive dashboards displaying incident distribution, trend analysis, anomaly alerts, forecasts, and intervention outcomes.",
+      "Students may use synthetic or simulated hostel incident datasets to demonstrate the complete workflow within the Solve-A-Thon timeframe."
     ],
     "guidelines": [
-      "Safety-first implementation ensuring non-invasive sensor clamps and electrical safety compliance."
+      "The proposed system must operate within the following boundaries:",
+      "The system shall analyse verified historical incident records and authorised datasets.",
+      "Its primary focus shall be aggregate-level incident intelligence and preventive analytics, rather than student-wise disciplinary tracking.",
+      "It shall not predict, label, rank, or assign risk scores to individual students as potential offenders.",
+      "It shall not independently determine whether a student is guilty of a violation.",
+      "It shall not recommend or impose individual disciplinary penalties, fines, suspension, or other punitive actions.",
+      "All administrative decisions and preventive actions shall remain under the authority of designated hostel officials.",
+      "The system shall incorporate appropriate data privacy, access control, transparency, and audit mechanisms.",
+      "Analytical findings must be presented as decision-support information, not as conclusive evidence of misconduct."
+    ],
+    "expectedOutputs": [
+      "Aggregate incident statistics and category-wise distribution.",
+      "Hostel block-wise, location-wise, and time-wise incident analysis.",
+      "Identification of recurring incident patterns.",
+      "Alerts highlighting unusual changes in incident frequency.",
+      "Forecasts of aggregate incident trends.",
+      "Explainable insights into detected patterns.",
+      "Suggested preventive initiatives for administrative consideration.",
+      "Reports comparing incident trends before and after preventive interventions."
     ]
   },
   {
     "id": "PS-013",
-    "psNumber": 1,
+    "psNumber": 13,
     "themeId": "theme-5",
-    "themeTitle": "Student Well-being & Counselling",
+    "themeTitle": "STUDENT ENGAGEMENT, WELLBEING AND DIGITAL HOSTEL EXPERIENCE",
     "themeNumber": 5,
-    "title": "Ambient Sensory Wellness & Bio-Feedback Pod",
-    "track": "Sensory Pod Hardware",
-    "icon": "spa",
+    "title": "Automated Student Birthday Wishes and Celebration Management System",
+    "track": "Software",
+    "icon": "cake",
     "color": "#ec4899",
     "tags": [
-      "Circadian Lighting",
-      "Acoustic Isolation",
-      "Physiological Relaxation"
+      "Birthday Automation",
+      "Personalized Greetings",
+      "Scheduled Notifications",
+      "Privacy Settings"
     ],
-    "mode": "hardware",
-    "description": "Physical relaxation and acoustic decompression station equipped with ambient circadian lighting and non-contact wellness biofeedback for residential common rooms.",
-    "detailedDescription": "Hostel life during exam periods and assignment deadlines induces high sensory fatigue and acute anxiety. This hardware challenge entails constructing an ergonomic de-stressing pod or micro-station for hostel study halls. The station incorporates dynamic circadian lighting, soundscapes, and non-contact physiological breathing/heart-rate biofeedback to guide students through 5-minute mental resets.",
+    "mode": "software",
+    "description": "Identify upcoming student birthdays, generate personalized greetings and schedule or deliver birthday notifications through a common hostel communication platform.",
+    "detailedDescription": "Creating a positive and welcoming hostel environment involves recognizing and celebrating students' special occasions. Birthdays are important personal occasions, and sending timely wishes can help students feel recognized, valued and connected to the hostel community.\n\nHowever, manually identifying students' birthdays and coordinating birthday wishes across different hostel blocks can be difficult, particularly when the student population is large.\n\nA digital solution is required to automate birthday reminders and personalized birthday greetings for hostel students. The system should help hostel authorities or designated student representatives manage birthday information, schedule greetings and ensure that students receive timely wishes through suitable communication channels.",
     "challenges": [
-      "Hostel rooms offer limited private, calm decompression space during peak exam weeks",
-      "Students experience cognitive overload and insomnia from prolonged screen exposure",
-      "No physical wellness intervention available within residential hostel blocks",
-      "High friction in visiting distant campus wellness centers during late-night study hours"
+      "Develop a prototype that demonstrates how birthday wishes can be automatically generated and delivered to hostel students on their birthdays.",
+      "The system should maintain student birthday information, identify upcoming birthdays, generate personalized greetings and automatically send notifications or display birthday wishes through a common hostel communication platform."
     ],
     "requirements": [
-      "Construct a compact, self-contained sensory wellness booth or tabletop module",
-      "Implement calibrated ambient lighting transitions and acoustic soundscapes",
-      "Integrate non-contact breathing or pulse bio-feedback guiding relaxation",
-      "Automated session timer (5 to 15 minutes) ensuring fair peer sharing",
-      "Safe, durable, and sanitizable materials suitable for public residential common rooms"
+      "Develop a centralized birthday management platform for hostel students.",
+      "Maintain student birthday details using sample data or authorized student records.",
+      "Provide options to organize students based on hostel blocks, floors, rooms or batches.",
+      "Automatically identify students whose birthdays fall on the current date.",
+      "Generate personalized birthday greetings using predefined templates or AI-based message generation.",
+      "Explore integration with email, SMS, WhatsApp APIs or application-based notifications.",
+      "Display daily birthday notifications on a hostel dashboard or common digital display.",
+      "Provide an option for hostel authorities or student representatives to schedule birthday wishes in advance.",
+      "Allow students to send birthday greetings, messages or reactions to their hostel friends.",
+      "Explore automated birthday posters or greeting cards with personalized names and messages.",
+      "Maintain a record of birthday notifications sent and delivery status.",
+      "Provide privacy settings that allow students to choose whether their birthdays are displayed publicly or shared privately."
     ],
     "guidelines": [
-      "Must focus on non-clinical relaxation and emotional comfort without medical claims."
-    ]
+      "Focus on automating birthday identification, personalized greeting generation, scheduling and notification delivery for hostel students.",
+      "Teams may develop a web application, mobile application or chatbot-based solution using sample student records and simulated notification services.",
+      "Actual integration with university student databases or paid messaging platforms is not mandatory. Simulated notifications and sample student profiles are acceptable.",
+      "The prototype should demonstrate automatic birthday identification, generation of personalized greetings and notification delivery.",
+      "Student privacy and consent must be considered while collecting and displaying birthday information."
+    ],
+    "expectedOutputs": []
   },
   {
     "id": "PS-014",
-    "psNumber": 2,
+    "psNumber": 14,
     "themeId": "theme-5",
-    "themeTitle": "Student Well-being & Counselling",
+    "themeTitle": "STUDENT ENGAGEMENT, WELLBEING AND DIGITAL HOSTEL EXPERIENCE",
     "themeNumber": 5,
-    "title": "Happiness Index, Stress Analytics & Counselling Management System",
-    "track": "Mental Wellness Platform",
-    "icon": "sentiment_satisfied_alt",
+    "title": "Smart Student Feedback and Hostel Activity Satisfaction Monitoring System",
+    "track": "Software + Data Analytics",
+    "icon": "rate_review",
     "color": "#f43f5e",
     "tags": [
-      "3-Second Pulse Check",
-      "Confidential Booking",
-      "Block Stress Heatmap"
+      "Student Feedback",
+      "Activity Satisfaction",
+      "Sentiment Analysis",
+      "Student Happiness Index"
     ],
     "mode": "software",
-    "description": "Privacy-first 3-second mood pulse slider, confidential counsellor booking, and anonymized block stress analytics for wardens without revealing identities.",
-    "detailedDescription": "Hostel students frequently face academic pressure and adjustment issues affecting mental health. Counsellors visit periodically, but students lack a simple way to express mood trends or book appointments privately, while wardens have zero visibility into which blocks are suffering high stress. This platform provides a 3-second mood slider, automated appointment scheduling, and an anonymized block stress heatmap for wardens.",
+    "description": "Collect structured feedback on hostel activities and provide aggregated satisfaction insights to help authorities improve student engagement and the Student Happiness Index.",
+    "detailedDescription": "Sports activities, cultural events, competitions, recreational programmes and other hostel activities play an important role in improving student engagement and creating a positive hostel environment.\n\nUnderstanding students' opinions about these activities is essential for hostel authorities to plan better events, improve participation and identify areas that require attention. However, collecting feedback regularly and analyzing responses from a large number of students can be challenging when feedback is collected informally or manually.\n\nA digital solution is required to provide a simple and convenient mechanism for collecting student feedback on hostel activities and generating meaningful insights into student satisfaction.",
     "challenges": [
-      "No simple system for students to track or express daily mood or stress levels",
-      "No organized, confidential method for scheduling counselling sessions",
-      "No structured way for wardens or management to identify blocks experiencing higher stress",
-      "Delayed identification of student mental health distress due to social stigma"
+      "Develop a prototype that demonstrates how hostel students can provide quick feedback on sports, cultural events, competitions and other hostel activities through a simple digital interface.",
+      "The system should allow students to submit feedback using predefined options such as Happy, Excellent and No Comments, along with optional suggestions or comments.",
+      "The solution should help hostel authorities monitor student satisfaction, identify popular activities, understand areas requiring improvement and use the collected feedback to enhance the overall Student Happiness Index."
     ],
     "requirements": [
-      "Quick Pulse Check: simple 3-second mood slider on student portal login",
-      "Enable students to easily book counselling slots when the counsellor visits",
-      "Automatically schedule counselling sessions and coordinate appointment logistics",
-      "Generate an anonymized analytics dashboard showing stress trends across hostel blocks",
-      "Implement an alert system flagging high aggregated stress to wardens without revealing identities"
+      "Develop a centralized digital feedback platform for hostel activities.",
+      "Provide a simple and user-friendly feedback interface accessible through mobile phones or web applications.",
+      "Use predefined feedback options such as:",
+      "😊 Happy",
+      "😍 Excellent",
+      "😐 No Comments",
+      "Provide separate feedback categories for sports, cultural events, recreational activities, competitions and other hostel programmes.",
+      "Generate QR codes for individual events so that students can submit feedback immediately after participating.",
+      "Allow students to provide optional comments, suggestions and improvement requests.",
+      "Enable hostel authorities to create feedback forms for different activities and events.",
+      "Generate event-wise, category-wise and date-wise feedback summaries.",
+      "Develop dashboards to display student satisfaction levels using charts and graphical representations.",
+      "Explore sentiment analysis or AI-based categorization of students' comments to identify common suggestions and concerns.",
+      "Identify activities receiving positive feedback and those requiring improvement.",
+      "Maintain historical feedback records to compare student satisfaction across different events and academic periods.",
+      "Generate reports to support hostel authorities in planning future sports, cultural and recreational activities.",
+      "Explore the development of an aggregate Student Happiness Index based on defined feedback parameters."
     ],
     "guidelines": [
-      "The solution should be privacy-focused, easy to implement in a hostel environment, and ensure absolute confidentiality of student data."
-    ]
+      "Focus on collecting, analyzing and presenting student feedback related to hostel sports, cultural events, recreational activities and other student engagement programmes.",
+      "Teams may develop a mobile application, web portal, QR-code-based feedback system or analytics dashboard.",
+      "The prototype should demonstrate feedback collection, response analysis and generation of meaningful reports using sample or simulated student feedback data.",
+      "Actual integration with university student databases or existing feedback platforms is not mandatory.",
+      "The system should present feedback in an aggregated manner and protect individual student privacy. The Student Happiness Index should be calculated using clearly defined parameters rather than arbitrary ratings."
+    ],
+    "expectedOutputs": []
   },
   {
     "id": "PS-015",
-    "psNumber": 3,
+    "psNumber": 15,
     "themeId": "theme-5",
-    "themeTitle": "Student Well-being & Counselling",
+    "themeTitle": "STUDENT ENGAGEMENT, WELLBEING AND DIGITAL HOSTEL EXPERIENCE",
     "themeNumber": 5,
-    "title": "Hospital Visit Authorization & Escalation System",
-    "track": "Emergency Healthcare Workflow",
-    "icon": "local_hospital",
+    "title": "Smart Hostel Events, Activities and Student Achievement Sharing Platform",
+    "track": "Software",
+    "icon": "event",
     "color": "#e11d48",
     "tags": [
-      "Online Approval Workflow",
-      "Emergency Escalation",
-      "Guard Escort Tracking"
+      "Club Activities",
+      "Event Announcements",
+      "Student Achievements",
+      "Community Engagement"
     ],
-    "mode": "both",
-    "description": "Emergency hospital request and approval workflow, warden guard assignment and real-time tracking, and automated escalation to parents and proctors.",
-    "detailedDescription": "Hostel students occasionally require urgent hospital visits for medical emergencies or consultations. The existing paper-based or unstructured phone authorization causes critical delays, communication gaps with parents, and difficulty in tracking assigned hostel guards. Teams can develop an emergency hardware SOS beacon / tracking tag or an end-to-end digital authorization and auto-escalation platform.",
+    "mode": "software",
+    "description": "Provide a common digital platform for hostel event announcements, club activities, student achievements, photographs and student experiences.",
+    "detailedDescription": "Hostel students participate in various technical clubs, cultural activities, sports events, competitions, workshops and other extracurricular programmes throughout the academic year.\n\nThese activities provide opportunities for students to develop their skills, showcase their talents, interact with fellow students and achieve recognition.\n\nHowever, information about club activities, event announcements, achievements, photographs and student experiences may be shared through different communication channels. As a result, students may miss important announcements, remain unaware of activities conducted by other clubs or have limited opportunities to showcase their achievements.\n\nA common digital platform is required to bring hostel-related club activities, event announcements, achievements and student experiences together in one place. The platform should encourage participation, improve communication and create a stronger sense of community among hostel students.",
     "challenges": [
-      "No proper online request and approval system for emergency hospital visits",
-      "No structured method to assign and track hostel guards accompanying students",
-      "No automated system to inform parents, proctors, or wardens during emergencies",
-      "No mechanism to record medical visit logs or post-consultation feedback"
+      "Develop a prototype that demonstrates how hostel students, club representatives and hostel authorities can share and access information about club activities, upcoming events, achievements, photographs and student experiences through a common digital platform.",
+      "The system should allow authorized users to publish event announcements, share activity updates, showcase student achievements and encourage other students to participate in various activities.",
+      "The solution should provide a common digital space that improves awareness, interaction and engagement among hostel students."
     ],
     "requirements": [
-      "Provide an online request and approval workflow for students requesting hospital visits",
-      "Enable wardens to approve requests digitally and assign hostel guards when required",
-      "Implement an auto-escalation mechanism alerting parents, proctors, or wardens if delayed",
-      "Track guard assignments and student hospital departures/returns in real time",
-      "Collect post-visit feedback and generate safety analytics for hostel management"
+      "Develop a centralized digital forum or mobile application for hostel club activities and student engagement.",
+      "Provide separate categories for technical clubs, cultural activities, sports, competitions, workshops and other extracurricular events.",
+      "Allow authorized club representatives to publish event announcements, schedules, posters and registration information.",
+      "Provide a common calendar displaying upcoming hostel events and club activities.",
+      "Enable students to view event details and register or express interest in participating.",
+      "Allow authorized users to share photographs, videos and highlights of completed events.",
+      "Provide a dedicated section to showcase student achievements, awards, competition results and individual or team accomplishments.",
+      "Enable students to share their experiences, activity highlights and success stories.",
+      "Provide options for students to like, react to or comment on approved posts.",
+      "Generate notifications and reminders for upcoming events and important announcements.",
+      "Provide search and filtering facilities to find activities based on clubs, event categories and dates.",
+      "Include an approval mechanism for hostel authorities or designated moderators before announcements and public posts are displayed.",
+      "Explore AI-based recommendations to suggest events and activities based on students' selected interests.",
+      "Develop dashboards showing event participation, registrations, popular activities and student engagement.",
+      "Maintain historical records of hostel events, club activities and student achievements."
     ],
     "guidelines": [
-      "The solution should be practical, ensuring student safety, speed of care, and transparent parent communication."
-    ]
+      "Focus on providing a common digital platform for sharing hostel club activities, event announcements, achievements, photographs and student experiences.",
+      "Teams may develop a mobile application, web-based forum or integrated hostel community platform using sample student profiles and simulated event information.",
+      "Actual integration with university club databases or existing student information systems is not mandatory.",
+      "The prototype should demonstrate event publishing, information sharing, student participation, notifications and content moderation.",
+      "Student photographs, personal information and achievements should be shared only with appropriate permission. The platform should include suitable moderation mechanisms to ensure that the shared content is appropriate for the hostel community."
+    ],
+    "expectedOutputs": []
   }
 ]

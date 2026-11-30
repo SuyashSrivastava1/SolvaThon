@@ -1,29 +1,132 @@
-[
-  {
-    "name": "Dr. Janardhan Reddy K",
-    "role": "Director, Hostels",
-    "desc": "Overseeing campus residential life and overall event logistics clearance.",
-    "tag": "DIRECTORATE",
-    "jurisdiction": "Central Campus",
-    "email": "dsw@vitstudent.ac.in",
-    "img": "https://lh3.googleusercontent.com/aida-public/AB6AXuAUdGnz3R9OB7qp_hGpHYYmMqu0KqgDWw2hsdC_-sBAGaKvzXPXWwzMt5BcvFftLPfNxAgnVSpp2Ht22eKhBAMxjfQu8ekSq5xvkaV2mRLDYeiZOsW3kcHUPDRaul689PTwdLfgVdU-jMYoh9K8zxGf0SVj7Z0F2KYghmSN9qsQuS2J2VYC168-FW7D1KFTPz2eruF97CI2iXHCIgCjj_LjgpZ16d97oYTbzljpIQs4VIxTJ5jjtc69"
-  },
-  {
-    "name": "Dr. Felix A",
-    "role": "Deputy Director, Men's Blocks",
-    "desc": "Hostel Blocks A–D nocturnal logistics, entry permissions and power grid sync.",
-    "tag": "WARDEN · MH",
-    "jurisdiction": "Men's Hostel (Blocks A, D, E, F)",
-    "email": "warden.mh@vit.ac.in",
-    "img": "https://lh3.googleusercontent.com/aida-public/AB6AXuCR1Psm8D6qvAeXUaQxiGZ7qiwAy6RlPSYWCw7mI0_T5xAGq2qpeM1EiXKp04mR6tz5JeSXGWkpC8rTp0rRaD_mMonEd6rTAS9UZesJ2L6iNBzsXI64WljzLJwreVbLv8OBJ7WrrIuLS-urURjLV6AkXaipMAqo-y5yfqyAlc2JDdQU6BVlz01VN7r4wsx50OfqFzomvl6-2Sw9S0zsor_ErFmU5KKb-WSbvUjvTVc6OdjnEiBhJ3iU"
-  },
-  {
-    "name": "Dr. Velmathi G",
-    "role": "Deputy Director, Women's Blocks",
-    "desc": "Hostel Block E logistics, transit coordination and safety protocols.",
-    "tag": "WARDEN · LH",
-    "jurisdiction": "Ladies' Hostel (Blocks B, C)",
-    "email": "warden.lh@vit.ac.in",
-    "img": "https://lh3.googleusercontent.com/aida-public/AB6AXuBe6yhOf-rEFb-98r6YVo1J1K1N7CijZF_fSiLgE_zhpO98QM9uP9EhCqoD4kPxqlt-35YKSfmyWMHyUMfWxS1Aa0fjk-HtJ4ODKA3HsbOZLj0uvJvB1KRTgtTM2HEBcAwz0ri8ntA2SwiaetyDnc_5wjSUTLLq6axtN1ZR6m18Z9UtVHm7fr70yVcDCCvYTGoWzGVsLUEk4GiNgxa6s87L1-Hz_5gt4vMllUTpVQn8hs-kDAZXIN2G"
-  }
-]
+{
+  "conveners": [
+    {
+      "name": "Dr. Janardhan Reddy K",
+      "role": "CONVENER, DIRECTOR - HOSTEL",
+      "category": "Convener & Co-Convener",
+      "initial": "J",
+      "gradient": "from-[#86efac] to-[#4ade80]",
+      "tag": "CONVENER",
+      "email": "dsw@vitstudent.ac.in",
+      "desc": "Overseeing campus residential life and overall event logistics clearance.",
+      "jurisdiction": "Central Campus",
+      "img": "https://lh3.googleusercontent.com/aida-public/AB6AXuAUdGnz3R9OB7qp_hGpHYYmMqu0KqgDWw2hsdC_-sBAGaKvzXPXWwzMt5BcvFftLPfNxAgnVSpp2Ht22eKhBAMxjfQu8ekSq5xvkaV2mRLDYeiZOsW3kcHUPDRaul689PTwdLfgVdU-jMYoh9K8zxGf0SVj7Z0F2KYghmSN9qsQuS2J2VYC168-FW7D1KFTPz2eruF97CI2iXHCIgCjj_LjgpZ16d97oYTbzljpIQs4VIxTJ5jjtc69"
+    },
+    {
+      "name": "Dr. Felix A",
+      "role": "CO-CONVENER, DEPUTY DIRECTOR - MEN'S HOSTEL",
+      "category": "Convener & Co-Convener",
+      "initial": "F",
+      "gradient": "from-[#fed7aa] to-[#fb923c]",
+      "tag": "CO-CONVENER",
+      "email": "warden.mh@vit.ac.in",
+      "desc": "Hostel Blocks A–D nocturnal logistics, entry permissions and power grid sync.",
+      "jurisdiction": "Men's Hostel (Blocks A, D, E, F)",
+      "img": "https://lh3.googleusercontent.com/aida-public/AB6AXuCR1Psm8D6qvAeXUaQxiGZ7qiwAy6RlPSYWCw7mI0_T5xAGq2qpeM1EiXKp04mR6tz5JeSXGWkpC8rTp0rRaD_mMonEd6rTAS9UZesJ2L6iNBzsXI64WljzLJwreVbLv8OBJ7WrrIuLS-urURjLV6AkXaipMAqo-y5yfqyAlc2JDdQU6BVlz01VN7r4wsx50OfqFzomvl6-2Sw9S0zsor_ErFmU5KKb-WSbvUjvTVc6OdjnEiBhJ3iU"
+    },
+    {
+      "name": "Dr. Velmathi G",
+      "role": "CO-CONVENER, DEPUTY DIRECTOR - LADIES' HOSTEL",
+      "category": "Convener & Co-Convener",
+      "initial": "V",
+      "gradient": "from-[#a5f3fc] to-[#2dd4bf]",
+      "tag": "CO-CONVENER",
+      "email": "warden.lh@vit.ac.in",
+      "desc": "Hostel Block E logistics, transit coordination and safety protocols.",
+      "jurisdiction": "Ladies' Hostel (Blocks B, C)",
+      "img": "https://lh3.googleusercontent.com/aida-public/AB6AXuBe6yhOf-rEFb-98r6YVo1J1K1N7CijZF_fSiLgE_zhpO98QM9uP9EhCqoD4kPxqlt-35YKSfmyWMHyUMfWxS1Aa0fjk-HtJ4ODKA3HsbOZLj0uvJvB1KRTgtTM2HEBcAwz0ri8ntA2SwiaetyDnc_5wjSUTLLq6axtN1ZR6m18Z9UtVHm7fr70yVcDCCvYTGoWzGVsLUEk4GiNgxa6s87L1-Hz_5gt4vMllUTpVQn8hs-kDAZXIN2G"
+    }
+  ],
+  "organizers": [
+    {
+      "name": "Dr. Trilok Nath Pandey",
+      "role": "EVENT COORDINATOR",
+      "category": "Organizers",
+      "initial": "T",
+      "gradient": "from-[#a5f3fc] to-[#2dd4bf]",
+      "email": "triloknath.pandey@vit.ac.in"
+    },
+    {
+      "name": "Dr. Mansoor Hussain D",
+      "role": "EVENT COORDINATOR",
+      "category": "Organizers",
+      "initial": "M",
+      "gradient": "from-[#86efac] to-[#4ade80]",
+      "email": "mansoorhussain.d@vit.ac.in"
+    },
+    {
+      "name": "Dr. Natarajan B",
+      "role": "EVENT COORDINATOR",
+      "category": "Organizers",
+      "initial": "N",
+      "gradient": "from-[#fed7aa] to-[#fb923c]",
+      "email": "natarajan.b@vit.ac.in"
+    },
+    {
+      "name": "Dr. Vijayalakshmi V",
+      "role": "EVENT COORDINATOR",
+      "category": "Organizers",
+      "initial": "V",
+      "gradient": "from-[#fed7aa] to-[#fb923c]",
+      "email": "vijayalakshmi.v@vit.ac.in"
+    },
+    {
+      "name": "Dr. Revathi M",
+      "role": "EVENT COORDINATOR",
+      "category": "Organizers",
+      "initial": "R",
+      "gradient": "from-[#86efac] to-[#4ade80]",
+      "email": "m.revathi@vit.ac.in"
+    }
+  ],
+  "studentCoordinators": [
+    {
+      "name": "Sparsh Karna",
+      "role": "STUDENT COORDINATOR",
+      "category": "Student Coordinators",
+      "initial": "S",
+      "gradient": "from-[#fed7aa] to-[#fb923c]",
+      "phone": "+91-9868782772"
+    },
+    {
+      "name": "Chandan",
+      "role": "STUDENT COORDINATOR",
+      "category": "Student Coordinators",
+      "initial": "C",
+      "gradient": "from-[#a5f3fc] to-[#2dd4bf]",
+      "phone": "+91-9792695075"
+    },
+    {
+      "name": "Praveen",
+      "role": "STUDENT COORDINATOR",
+      "category": "Student Coordinators",
+      "initial": "P",
+      "gradient": "from-[#fed7aa] to-[#fb923c]",
+      "phone": "+91-9363734906"
+    },
+    {
+      "name": "Avni Agrawal",
+      "role": "STUDENT COORDINATOR",
+      "category": "Student Coordinators",
+      "initial": "A",
+      "gradient": "from-[#86efac] to-[#4ade80]",
+      "phone": "+91-7376197523"
+    },
+    {
+      "name": "Harshitha K",
+      "role": "STUDENT COORDINATOR",
+      "category": "Student Coordinators",
+      "initial": "H",
+      "gradient": "from-[#fed7aa] to-[#fb923c]",
+      "phone": "+91-9344537811"
+    },
+    {
+      "name": "Aura Jain",
+      "role": "STUDENT COORDINATOR",
+      "category": "Student Coordinators",
+      "initial": "A",
+      "gradient": "from-[#a5f3fc] to-[#2dd4bf]",
+      "phone": "+91-9250980092"
+    }
+  ]
+}
