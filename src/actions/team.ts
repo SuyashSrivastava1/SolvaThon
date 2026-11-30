@@ -470,7 +470,7 @@ export async function getSystemSettings() {
       isPaused: pauseConfig?.value === "true",
     };
   } catch (error) {
-    console.error("getSystemSettings error:", error);
+    // Graceful fallback to eventConfig when database is offline or on restricted Wi-Fi
     return {
       success: true,
       submissionPhase: "IDEA" as const,

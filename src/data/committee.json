@@ -81,20 +81,20 @@
   ],
   "studentCoordinators": [
     {
-      "name": "Sparsh Karna",
+      "name": "Suyash Srivastava",
       "role": "STUDENT COORDINATOR",
       "category": "Student Coordinators",
       "initial": "S",
       "gradient": "from-[#fed7aa] to-[#fb923c]",
-      "phone": "+91-9868782772"
+      "phone": "+91-7351066433"
     },
     {
-      "name": "Chandan",
+      "name": "Atman Dash",
       "role": "STUDENT COORDINATOR",
       "category": "Student Coordinators",
-      "initial": "C",
+      "initial": "A",
       "gradient": "from-[#a5f3fc] to-[#2dd4bf]",
-      "phone": "+91-9792695075"
+      "phone": "+91-9437155144"
     },
     {
       "name": "Praveen",
@@ -103,30 +103,6 @@
       "initial": "P",
       "gradient": "from-[#fed7aa] to-[#fb923c]",
       "phone": "+91-9363734906"
-    },
-    {
-      "name": "Avni Agrawal",
-      "role": "STUDENT COORDINATOR",
-      "category": "Student Coordinators",
-      "initial": "A",
-      "gradient": "from-[#86efac] to-[#4ade80]",
-      "phone": "+91-7376197523"
-    },
-    {
-      "name": "Harshitha K",
-      "role": "STUDENT COORDINATOR",
-      "category": "Student Coordinators",
-      "initial": "H",
-      "gradient": "from-[#fed7aa] to-[#fb923c]",
-      "phone": "+91-9344537811"
-    },
-    {
-      "name": "Aura Jain",
-      "role": "STUDENT COORDINATOR",
-      "category": "Student Coordinators",
-      "initial": "A",
-      "gradient": "from-[#a5f3fc] to-[#2dd4bf]",
-      "phone": "+91-9250980092"
     }
   ]
 }

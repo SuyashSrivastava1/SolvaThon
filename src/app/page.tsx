@@ -14,6 +14,7 @@ import chiefGuest from '@/data/chiefGuest.json';
 import prizes from '@/data/prizes.json';
 import eventConfig from '@/data/eventConfig.json';
 import faqs from '@/data/faqs.json';
+import { getPosterUrl } from '@/lib/posters';
 
 
 
@@ -1253,7 +1254,7 @@ export default function Home() {
             {/* Top ambient aura */}
             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-28 bg-cyan-500/10 blur-3xl pointer-events-none" />
 
-            {/* Top Bar: Track Badge */}
+            {/* Top Bar: Track Badge + Download Poster Button */}
             <div className="flex items-center justify-between pb-4 border-b border-white/10 relative z-10 shrink-0">
               <div className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-cyan-950/60 border border-cyan-500/30">
                 <span className="material-symbols-outlined text-cyan-400 text-lg">{activeModalPS.icon}</span>
@@ -1261,6 +1262,18 @@ export default function Home() {
                   {activeModalPS.track}
                 </span>
               </div>
+
+              <a
+                href={getPosterUrl(activeModalPS.id)}
+                download={`Solve-A-Thon-2026-${activeModalPS.id}-Poster.${getPosterUrl(activeModalPS.id).split('.').pop()}`}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-mono text-xs font-bold transition-all shadow-md shadow-cyan-500/20 group cursor-pointer"
+                title="Download Infographic Poster"
+              >
+                <span className="material-symbols-outlined text-sm group-hover:translate-y-0.5 transition-transform">
+                  download
+                </span>
+                <span>Download Poster</span>
+              </a>
             </div>
 
             {/* Problem Statement Title at the Top */}

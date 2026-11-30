@@ -757,6 +757,13 @@ export default function AdminPortalPage() {
               <span className="material-symbols-outlined text-sm">table_view</span>
               Download Excel (.xlsx)
             </button>
+            <Link
+              href="/admin/posters"
+              className="px-4 py-2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold rounded-xl text-xs font-mono uppercase tracking-wider transition-all flex items-center gap-1.5 shadow-lg shadow-cyan-500/20"
+            >
+              <span className="material-symbols-outlined text-sm">photo_library</span>
+              Manage Posters
+            </Link>
             {isCurrentUserSuperAdmin && (
               <button
                 onClick={exportParticipantsCSV}
@@ -1418,6 +1425,14 @@ export default function AdminPortalPage() {
               <span className="material-symbols-outlined text-lg">analytics</span>
               Demographics &amp; Tracks Breakdown
             </button>
+
+            <Link
+              href="/admin/posters"
+              className="pb-3 font-semibold text-sm transition-all flex items-center gap-2 cursor-pointer border-b-2 border-transparent text-cyan-400 hover:text-cyan-300"
+            >
+              <span className="material-symbols-outlined text-lg">photo_library</span>
+              Problem Statement Posters
+            </Link>
           </div>
         )}
 

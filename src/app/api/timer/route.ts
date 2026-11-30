@@ -39,16 +39,13 @@ export async function GET() {
       }
     );
   } catch (error: any) {
-    console.error("GET /api/timer error:", error);
-    return NextResponse.json(
-      {
-        ...DEFAULT_TIMER_STATE,
-        currentRemainingSeconds: DEFAULT_TIMER_STATE.remainingSeconds,
-        isCompleted: false,
-        serverTime: Date.now(),
-        error: "Failed to fetch live timer data.",
-      },
-      { status: 500 }
-    );
+    // Graceful fallback when database is unreachable (e.g. campus firewall blocking port 6543/5432)
+    return NextResponse.json({
+      ...DEFAULT_TIMER_STATE,
+      currentRemainingSeconds: DEFAULT_TIMER_STATE.remainingSeconds,
+      isCompleted: false,
+      serverTime: Date.now(),
+      offlineFallback: true,
+    });
   }
 }

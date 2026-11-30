@@ -1,0 +1,167 @@
+[
+  {
+    "id": "PS-001",
+    "psNumber": 1,
+    "title": "Hostel Luggage Deposit, Storage and Retrieval System",
+    "themeId": "theme-1",
+    "themeTitle": "SMART ASSET TRACKING, LOGISTICS AND MOBILITY",
+    "posterUrl": "/posters/PS-001.jpg",
+    "fileName": "PS-001.jpg",
+    "isPlaceholder": false,
+    "updatedAt": "2026-11-30T17:58:35.644Z"
+  },
+  {
+    "id": "PS-002",
+    "psNumber": 2,
+    "title": "FindX: AI-Powered Smart Asset Discovery and Recovery System for Hostels",
+    "themeId": "theme-1",
+    "themeTitle": "SMART ASSET TRACKING, LOGISTICS AND MOBILITY",
+    "posterUrl": "/posters/PS-002.png",
+    "fileName": "PS-002.png",
+    "isPlaceholder": false,
+    "updatedAt": "2026-11-30T17:58:35.651Z"
+  },
+  {
+    "id": "PS-003",
+    "psNumber": 3,
+    "title": "Smart Ambulance Drop-Off and Medical Transport Coordination System",
+    "themeId": "theme-1",
+    "themeTitle": "SMART ASSET TRACKING, LOGISTICS AND MOBILITY",
+    "posterUrl": "/posters/PS-003.png",
+    "fileName": "PS-003.png",
+    "isPlaceholder": false,
+    "updatedAt": "2026-11-30T17:58:35.651Z"
+  },
+  {
+    "id": "PS-004",
+    "psNumber": 4,
+    "title": "AI-Powered Smart Hostel Infrastructure Inspection, Maintenance Monitoring and Management System",
+    "themeId": "theme-2",
+    "themeTitle": "INTELLIGENT INFRASTRUCTURE, FACILITY MANAGEMENT AND EMERGENCY PREPAREDNESS",
+    "posterUrl": "/posters/PS-004.png",
+    "fileName": "PS-004.png",
+    "isPlaceholder": false,
+    "updatedAt": "2026-11-30T17:58:35.651Z"
+  },
+  {
+    "id": "PS-005",
+    "psNumber": 5,
+    "title": "Hostel Cleanliness, Water Conservation and Shared-Facility Management System",
+    "themeId": "theme-2",
+    "themeTitle": "INTELLIGENT INFRASTRUCTURE, FACILITY MANAGEMENT AND EMERGENCY PREPAREDNESS",
+    "posterUrl": "/posters/PS-005.png",
+    "fileName": "PS-005.png",
+    "isPlaceholder": false,
+    "updatedAt": "2026-11-30T17:58:35.651Z"
+  },
+  {
+    "id": "PS-006",
+    "psNumber": 6,
+    "title": "Smart Hostel Drainage Inspection and Monsoon Preparedness Management System",
+    "themeId": "theme-2",
+    "themeTitle": "INTELLIGENT INFRASTRUCTURE, FACILITY MANAGEMENT AND EMERGENCY PREPAREDNESS",
+    "posterUrl": "/posters/PS-006.png",
+    "fileName": "PS-006.png",
+    "isPlaceholder": false,
+    "updatedAt": "2026-11-30T17:58:35.651Z"
+  },
+  {
+    "id": "PS-007",
+    "psNumber": 7,
+    "title": "Energy Conservation and Electricity Wastage Reduction in Hostels",
+    "themeId": "theme-3",
+    "themeTitle": "SUSTAINABLE RESOURCE, WATER AND WASTE MANAGEMENT",
+    "posterUrl": "/posters/PS-007.png",
+    "fileName": "PS-007.png",
+    "isPlaceholder": false,
+    "updatedAt": "2026-11-30T17:58:35.651Z"
+  },
+  {
+    "id": "PS-008",
+    "psNumber": 8,
+    "title": "Hostel Water Availability and Tank-Level Monitoring System",
+    "themeId": "theme-3",
+    "themeTitle": "SUSTAINABLE RESOURCE, WATER AND WASTE MANAGEMENT",
+    "posterUrl": "/posters/PS-008.png",
+    "fileName": "PS-008.png",
+    "isPlaceholder": false,
+    "updatedAt": "2026-11-30T17:58:35.651Z"
+  },
+  {
+    "id": "PS-009",
+    "psNumber": 9,
+    "title": "Dog Shelter Food-Waste Monitoring and Disposal System",
+    "themeId": "theme-3",
+    "themeTitle": "SUSTAINABLE RESOURCE, WATER AND WASTE MANAGEMENT",
+    "posterUrl": "/posters/PS-009.png",
+    "fileName": "PS-009.png",
+    "isPlaceholder": false,
+    "updatedAt": "2026-11-30T17:58:35.651Z"
+  },
+  {
+    "id": "PS-010",
+    "psNumber": 10,
+    "title": "Hostel Fire Safety and Emergency Response Assistance System",
+    "themeId": "theme-4",
+    "themeTitle": "HOSTEL SAFETY, COMPLIANCE AND INCIDENT INTELLIGENCE",
+    "posterUrl": "/posters/PS-010.png",
+    "fileName": "PS-010.png",
+    "isPlaceholder": false,
+    "updatedAt": "2026-11-30T17:58:35.651Z"
+  },
+  {
+    "id": "PS-011",
+    "psNumber": 11,
+    "title": "Hostel Disciplinary Violation Tracking and Repeat-Offender Identification System",
+    "themeId": "theme-4",
+    "themeTitle": "HOSTEL SAFETY, COMPLIANCE AND INCIDENT INTELLIGENCE",
+    "posterUrl": "/posters/PS-011.png",
+    "fileName": "PS-011.png",
+    "isPlaceholder": false,
+    "updatedAt": "2026-11-30T17:58:35.651Z"
+  },
+  {
+    "id": "PS-012",
+    "psNumber": 12,
+    "title": "DisciplineX: AI-Powered Hostel Incident Intelligence and Preventive Analytics System",
+    "themeId": "theme-4",
+    "themeTitle": "HOSTEL SAFETY, COMPLIANCE AND INCIDENT INTELLIGENCE",
+    "posterUrl": "/posters/PS-012.png",
+    "fileName": "PS-012.png",
+    "isPlaceholder": false,
+    "updatedAt": "2026-11-30T17:58:35.651Z"
+  },
+  {
+    "id": "PS-013",
+    "psNumber": 13,
+    "title": "Automated Student Birthday Wishes and Celebration Management System",
+    "themeId": "theme-5",
+    "themeTitle": "STUDENT ENGAGEMENT, WELLBEING AND DIGITAL HOSTEL EXPERIENCE",
+    "posterUrl": "/posters/PS-013.png",
+    "fileName": "PS-013.png",
+    "isPlaceholder": false,
+    "updatedAt": "2026-11-30T17:58:35.651Z"
+  },
+  {
+    "id": "PS-014",
+    "psNumber": 14,
+    "title": "Smart Student Feedback and Hostel Activity Satisfaction Monitoring System",
+    "themeId": "theme-5",
+    "themeTitle": "STUDENT ENGAGEMENT, WELLBEING AND DIGITAL HOSTEL EXPERIENCE",
+    "posterUrl": "/posters/PS-014.png",
+    "fileName": "PS-014.png",
+    "isPlaceholder": false,
+    "updatedAt": "2026-11-30T17:58:35.651Z"
+  },
+  {
+    "id": "PS-015",
+    "psNumber": 15,
+    "title": "Smart Hostel Events, Activities and Student Achievement Sharing Platform",
+    "themeId": "theme-5",
+    "themeTitle": "STUDENT ENGAGEMENT, WELLBEING AND DIGITAL HOSTEL EXPERIENCE",
+    "posterUrl": "/posters/PS-015.png",
+    "fileName": "PS-015.png",
+    "isPlaceholder": false,
+    "updatedAt": "2026-11-30T17:58:35.651Z"
+  }
+]
