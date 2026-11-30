@@ -951,7 +951,7 @@ export default function Home() {
                 {(Array.isArray(committeeMembers) ? committeeMembers : (committeeMembers.conveners || [])).map(p => (
                   <motion.div variants={popCard} key={p.name} className="glass-card card-pop rounded-2xl overflow-hidden flex flex-col">
                     <div className="w-full h-48 overflow-hidden relative" style={{ background: '#0f172a' }}>
-                      <img className="w-full h-full object-cover" src={p.img} alt={p.name} />
+                      <img className="w-full h-full object-cover object-top" src={p.img} alt={p.name} />
                       <div
                         className="absolute top-2 right-2 px-2 py-[3px] rounded-md"
                         style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 9, fontWeight: 700, background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(8px)', color: '#38bdf8', border: '1px solid rgba(255,255,255,0.06)' }}

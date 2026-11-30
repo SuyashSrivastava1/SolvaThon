@@ -16,6 +16,7 @@ interface PersonCard {
   tag?: string;
   desc?: string;
   jurisdiction?: string;
+  img?: string;
 }
 
 interface HostelTeamColumn {
@@ -157,15 +158,23 @@ export default function HostelTeamPage() {
                 transition={{ duration: 0.4, delay: 0.1 + idx * 0.08, ease: "easeOut" }}
                 className="rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center text-center bg-[#070c16]/80 border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-300 min-h-[200px]"
               >
-                {/* Circle Initial Avatar */}
+                {/* Circle Initial / Photo Avatar */}
                 <div
-                  className="w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center font-bold text-xl sm:text-2xl text-slate-950 shadow-md mb-4 shrink-0"
+                  className="w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center font-bold text-xl sm:text-2xl text-slate-950 shadow-md mb-4 shrink-0 overflow-hidden relative border border-white/10"
                   style={{
                     background: getAvatarGradient(convener.initial, convener.gradient),
                     boxShadow: "0 4px 20px rgba(0, 0, 0, 0.3)",
                   }}
                 >
-                  {convener.initial || convener.name.charAt(0)}
+                  {convener.img && !convener.img.includes("googleusercontent") ? (
+                    <img
+                      src={convener.img}
+                      alt={convener.name}
+                      className="w-full h-full object-cover object-top"
+                    />
+                  ) : (
+                    convener.initial || convener.name.charAt(0)
+                  )}
                 </div>
 
                 {/* Name */}
@@ -209,15 +218,23 @@ export default function HostelTeamPage() {
                   transition={{ duration: 0.4, delay: 0.1 + idx * 0.06, ease: "easeOut" }}
                   className="rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center text-center bg-[#070c16]/80 border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-300 min-h-[200px]"
                 >
-                  {/* Circle Initial Avatar */}
+                  {/* Circle Initial / Photo Avatar */}
                   <div
-                    className="w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center font-bold text-xl sm:text-2xl text-slate-950 shadow-md mb-4 shrink-0"
+                    className="w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center font-bold text-xl sm:text-2xl text-slate-950 shadow-md mb-4 shrink-0 overflow-hidden relative border border-white/10"
                     style={{
                       background: getAvatarGradient(organizer.initial, organizer.gradient),
                       boxShadow: "0 4px 20px rgba(0, 0, 0, 0.3)",
                     }}
                   >
-                    {organizer.initial || organizer.name.charAt(0)}
+                    {organizer.img && !organizer.img.includes("googleusercontent") ? (
+                      <img
+                        src={organizer.img}
+                        alt={organizer.name}
+                        className="w-full h-full object-cover object-top"
+                      />
+                    ) : (
+                      organizer.initial || organizer.name.charAt(0)
+                    )}
                   </div>
 
                   {/* Name */}
@@ -275,15 +292,23 @@ export default function HostelTeamPage() {
                   transition={{ duration: 0.4, delay: 0.1 + idx * 0.05, ease: "easeOut" }}
                   className="rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center text-center bg-[#070c16]/80 border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-300 min-h-[200px]"
                 >
-                  {/* Circle Initial Avatar */}
+                  {/* Circle Initial / Photo Avatar */}
                   <div
-                    className="w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center font-bold text-xl sm:text-2xl text-slate-950 shadow-md mb-4 shrink-0"
+                    className="w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center font-bold text-xl sm:text-2xl text-slate-950 shadow-md mb-4 shrink-0 overflow-hidden relative border border-white/10"
                     style={{
                       background: getAvatarGradient(student.initial, student.gradient),
                       boxShadow: "0 4px 20px rgba(0, 0, 0, 0.3)",
                     }}
                   >
-                    {student.initial || student.name.charAt(0)}
+                    {student.img && !student.img.includes("googleusercontent") ? (
+                      <img
+                        src={student.img}
+                        alt={student.name}
+                        className="w-full h-full object-cover object-top"
+                      />
+                    ) : (
+                      student.initial || student.name.charAt(0)
+                    )}
                   </div>
 
                   {/* Name */}
