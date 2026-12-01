@@ -34,3 +34,21 @@ export function calculateCurrentRemaining(state: HackathonTimerState): number {
   }
   return Math.max(0, state.remainingSeconds);
 }
+
+const globalForTimerFallback = globalThis as typeof globalThis & {
+  __solvathonTimerFallback?: HackathonTimerState;
+};
+
+/**
+ * Retrieves the in-memory fallback timer state when the database is unreachable.
+ */
+export function getFallbackTimerState(): HackathonTimerState {
+  return globalForTimerFallback.__solvathonTimerFallback || DEFAULT_TIMER_STATE;
+}
+
+/**
+ * Updates the in-memory fallback timer state.
+ */
+export function setFallbackTimerState(state: HackathonTimerState): void {
+  globalForTimerFallback.__solvathonTimerFallback = { ...state };
+}

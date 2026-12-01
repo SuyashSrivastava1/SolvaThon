@@ -760,7 +760,7 @@ export async function controlHackathonTimer(
   }
 
   try {
-    const { DEFAULT_TIMER_STATE, calculateCurrentRemaining } = await import("@/lib/timer");
+    const { DEFAULT_TIMER_STATE, calculateCurrentRemaining, setFallbackTimerState } = await import("@/lib/timer");
 
     const config = await prisma.systemConfig.findUnique({
       where: { key: "hackathon_timer" },
@@ -848,6 +848,8 @@ export async function controlHackathonTimer(
     state.updatedAt = now;
     if (payload.phaseLabel !== undefined) state.phaseLabel = payload.phaseLabel.trim();
     if (payload.title !== undefined) state.title = payload.title.trim();
+
+    setFallbackTimerState(state);
 
     await prisma.systemConfig.upsert({
       where: { key: "hackathon_timer" },

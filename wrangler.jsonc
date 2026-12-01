@@ -34,7 +34,8 @@
 		"NEXT_PUBLIC_SUPER_ADMIN_EMAILS": "atman.dash2025@vitstudent.ac.in,suyash.srivastava2025@vitstudent.ac.in",
 		"NEXT_PUBLIC_FIREBASE_API_KEY": "AIzaSyBQZ0xOLGXQ9MDc9BfAgI_MrZxnO7SOyxY",
 		"NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN": "solvathon-8d5e3.firebaseapp.com",
-		"NEXT_PUBLIC_FIREBASE_PROJECT_ID": "solvathon-8d5e3"
+		"NEXT_PUBLIC_FIREBASE_PROJECT_ID": "solvathon-8d5e3",
+		"TIMER_LAUNCH_KEY": "123456789123456789"
 	},
 	"assets": {
 		"directory": ".open-next/assets",

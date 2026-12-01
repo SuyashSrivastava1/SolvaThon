@@ -27,6 +27,33 @@ export default function HackathonTimerPage() {
   const localRemainingRef = useRef<number>(DEFAULT_TIMER_STATE.remainingSeconds);
   const serverOffsetRef = useRef<number>(0);
 
+  // Hydrate immediately from localStorage cache on mount for instant transition from /launch
+  useEffect(() => {
+    try {
+      const cachedRaw = localStorage.getItem("solvathon_timer_state_cache");
+      if (cachedRaw) {
+        const parsed = JSON.parse(cachedRaw);
+        if (parsed && typeof parsed.currentRemainingSeconds === "number") {
+          const offset = parsed.serverTime ? Date.now() - parsed.serverTime : 0;
+          const computedRemaining =
+            parsed.status === "RUNNING" && parsed.targetTimestamp
+              ? Math.max(0, Math.floor((parsed.targetTimestamp - (Date.now() - offset)) / 1000))
+              : parsed.currentRemainingSeconds;
+
+          setTimerData({ ...parsed, currentRemainingSeconds: computedRemaining });
+          localStatusRef.current = parsed.status;
+          localTargetRef.current = parsed.targetTimestamp;
+          localRemainingRef.current = computedRemaining;
+          if (parsed.serverTime) {
+            serverOffsetRef.current = offset;
+          }
+          setRemaining(computedRemaining);
+          setTimerReady(true);
+        }
+      }
+    } catch {}
+  }, []);
+
   // Fetch live state from server API (served via Cloudflare edge cache)
   const fetchTimerState = useCallback(async () => {
     try {
@@ -34,18 +61,44 @@ export default function HackathonTimerPage() {
 
       if (!res.ok) return;
 
-      const data: LiveTimerData = await res.json();
+      const data: LiveTimerData & { offlineFallback?: boolean } = await res.json();
+
+      // Prevent stale edge-cached STOPPED or offlineFallback data from overwriting a freshly launched state
+      let chosenData: LiveTimerData = data;
       try {
-        localStorage.setItem("solvathon_timer_state_cache", JSON.stringify(data));
+        const cachedRaw = localStorage.getItem("solvathon_timer_state_cache");
+        if (cachedRaw) {
+          const cached = JSON.parse(cachedRaw);
+          if (
+            cached &&
+            typeof cached.updatedAt === "number" &&
+            cached.updatedAt > (data.updatedAt || 0) &&
+            (Date.now() - cached.updatedAt < 10_000 || data.offlineFallback)
+          ) {
+            const offset = cached.serverTime ? Date.now() - cached.serverTime : serverOffsetRef.current;
+            const recomputedRemaining =
+              cached.status === "RUNNING" && cached.targetTimestamp
+                ? Math.max(0, Math.floor((cached.targetTimestamp - (Date.now() - offset)) / 1000))
+                : cached.currentRemainingSeconds ?? cached.remainingSeconds;
+            chosenData = {
+              ...cached,
+              currentRemainingSeconds: recomputedRemaining,
+            };
+          }
+        }
       } catch {}
-      setTimerData(data);
 
-      localStatusRef.current = data.status;
-      localTargetRef.current = data.targetTimestamp;
-      localRemainingRef.current = data.currentRemainingSeconds;
+      try {
+        localStorage.setItem("solvathon_timer_state_cache", JSON.stringify(chosenData));
+      } catch {}
+      setTimerData(chosenData);
 
-      if (data.serverTime) {
-        serverOffsetRef.current = Date.now() - data.serverTime;
+      localStatusRef.current = chosenData.status;
+      localTargetRef.current = chosenData.targetTimestamp;
+      localRemainingRef.current = chosenData.currentRemainingSeconds;
+
+      if (chosenData.serverTime) {
+        serverOffsetRef.current = Date.now() - chosenData.serverTime;
       }
 
       setTimerReady(true);

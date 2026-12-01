@@ -1,6 +1,12 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
-import { DEFAULT_TIMER_STATE, HackathonTimerState, calculateCurrentRemaining } from "@/lib/timer";
+import {
+  DEFAULT_TIMER_STATE,
+  HackathonTimerState,
+  calculateCurrentRemaining,
+  getFallbackTimerState,
+  setFallbackTimerState,
+} from "@/lib/timer";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 3;
@@ -21,6 +27,8 @@ export async function GET() {
       }
     }
 
+    setFallbackTimerState(state);
+
     const currentRemainingSeconds = calculateCurrentRemaining(state);
     const isCompleted = state.status === "RUNNING" && currentRemainingSeconds <= 0;
 
@@ -40,10 +48,14 @@ export async function GET() {
     );
   } catch (error: any) {
     // Graceful fallback when database is unreachable (e.g. campus firewall blocking port 6543/5432)
+    const fallback = getFallbackTimerState();
+    const currentRemainingSeconds = calculateCurrentRemaining(fallback);
+    const isCompleted = fallback.status === "RUNNING" && currentRemainingSeconds <= 0;
+
     return NextResponse.json({
-      ...DEFAULT_TIMER_STATE,
-      currentRemainingSeconds: DEFAULT_TIMER_STATE.remainingSeconds,
-      isCompleted: false,
+      ...fallback,
+      currentRemainingSeconds,
+      isCompleted,
       serverTime: Date.now(),
       offlineFallback: true,
     });
