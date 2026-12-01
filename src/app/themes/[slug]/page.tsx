@@ -5,7 +5,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getThemeBySlug, ProblemStatement } from "@/data/themes";
 import { getPosterByPsId, PosterInfo } from "@/lib/posters";
-import { generateExactThemeDoc } from "@/lib/themeDossierData";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -14,7 +13,6 @@ interface PageProps {
 export default function ThemePage({ params }: PageProps) {
   const { slug } = use(params);
   const theme = getThemeBySlug(slug);
-  const [downloading, setDownloading] = useState(false);
   const [previewPoster, setPreviewPoster] = useState<PosterInfo | null>(null);
   const [livePosters, setLivePosters] = useState<{ [psId: string]: PosterInfo }>({});
 
@@ -53,28 +51,6 @@ export default function ThemePage({ params }: PageProps) {
         updatedAt: null,
       }
     );
-  };
-
-  // Download the exact official theme dossier document matching user specification
-  const handleDownloadDocument = () => {
-    setDownloading(true);
-
-    try {
-      const docContent = generateExactThemeDoc(theme.number);
-      const blob = new Blob([docContent], { type: "application/msword;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `Solve-A-Thon-2026-Theme-${theme.number}-Dossier.doc`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    } catch (e) {
-      console.error("Error generating theme document:", e);
-    } finally {
-      setTimeout(() => setDownloading(false), 600);
-    }
   };
 
   return (
@@ -243,20 +219,14 @@ export default function ThemePage({ params }: PageProps) {
 
         {/* Download Full Official Theme Dossier Button at the Bottom */}
         <div className="pt-8 pb-14 flex flex-col items-center justify-center gap-3">
-          <button
-            onClick={handleDownloadDocument}
-            disabled={downloading}
-            className="px-8 py-4 bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 hover:from-cyan-400 hover:via-blue-500 hover:to-indigo-500 text-white font-mono text-xs font-bold uppercase tracking-wider rounded-2xl transition-all shadow-xl shadow-cyan-500/25 flex items-center gap-3 cursor-pointer disabled:opacity-50 hover:scale-[1.02] active:scale-[0.98]"
+          <a
+            href={`/docs/Theme_${theme.number}.docx`}
+            download={`Theme_${theme.number}.docx`}
+            className="px-8 py-4 bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 hover:from-cyan-400 hover:via-blue-500 hover:to-indigo-500 text-white font-mono text-xs font-bold uppercase tracking-wider rounded-2xl transition-all shadow-xl shadow-cyan-500/25 flex items-center gap-3 cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
           >
-            <span className="material-symbols-outlined text-lg">
-              {downloading ? "hourglass_empty" : "download"}
-            </span>
-            <span>
-              {downloading
-                ? "Generating Theme Dossier..."
-                : `Download Official Theme ${theme.number} Dossier (.doc)`}
-            </span>
-          </button>
+            <span className="material-symbols-outlined text-lg">download</span>
+            <span>{`Download Official Theme ${theme.number} Dossier (.docx)`}</span>
+          </a>
           <p className="text-[11px] font-mono text-slate-400">
             Includes Theme Rationale, Statement Index, and complete Problem Statement specifications in official format.
           </p>

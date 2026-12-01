@@ -54,6 +54,7 @@ next-env.d.ts
 stitch_ui/
 *.zip
 *.docx
+!public/docs/*.docx
 
 # Security / audit reports (sensitive — should not be in version control)
 security_audit_report.md
