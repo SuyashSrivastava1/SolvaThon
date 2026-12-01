@@ -5,12 +5,23 @@ export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const host = request.headers.get("host") || request.nextUrl.hostname || "";
   const isTimerSubdomain = host.startsWith("timer.") || host.startsWith("timer-");
+  const isButtonSubdomain = host.startsWith("button.") || host.startsWith("button-");
 
-  // 1. Subdomain Rewrite for timer.solvathon26.co.in
+  // 1. Subdomain Rewrite for timer.solvathon26.co.in & timer.solveathon27.online
   if (isTimerSubdomain) {
     if (pathname === "/" || pathname === "") {
-      const timerUrl = new URL("/timer", request.url);
+      const timerUrl = request.nextUrl.clone();
+      timerUrl.pathname = "/timer";
       return NextResponse.rewrite(timerUrl);
+    }
+  }
+
+  // 2. Subdomain Rewrite for button.solvathon26.co.in & button.solveathon27.online
+  if (isButtonSubdomain) {
+    if (pathname === "/" || pathname === "") {
+      const launchUrl = request.nextUrl.clone();
+      launchUrl.pathname = "/launch";
+      return NextResponse.rewrite(launchUrl);
     }
   }
 
