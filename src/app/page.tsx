@@ -950,10 +950,23 @@ export default function Home() {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto w-full">
                 {(Array.isArray(committeeMembers) ? committeeMembers : (committeeMembers.conveners || [])).map(p => (
                   <motion.div variants={popCard} key={p.name} className="glass-card card-pop rounded-2xl overflow-hidden flex flex-col">
-                    <div className="w-full h-48 overflow-hidden relative" style={{ background: '#0f172a' }}>
-                      <img className="w-full h-full object-cover object-top" src={p.img} alt={p.name} />
+                    <div
+                      className="w-full pt-8 pb-5 flex items-center justify-center relative border-b border-white/[0.06]"
+                      style={{ background: 'radial-gradient(circle at 50% 35%, rgba(56,189,248,0.14), rgba(15,23,42,0.92) 75%)' }}
+                    >
                       <div
-                        className="absolute top-2 right-2 px-2 py-[3px] rounded-md"
+                        className="w-36 h-36 overflow-hidden border-2 border-cyan-400/35 bg-slate-900 shrink-0"
+                        style={{ borderRadius: '50%', boxShadow: '0 8px 30px rgba(0,0,0,0.5), 0 0 24px rgba(56,189,248,0.16)' }}
+                      >
+                        <img
+                          className="w-full h-full object-cover"
+                          style={{ objectPosition: '50% 15%' }}
+                          src={p.img}
+                          alt={p.name}
+                        />
+                      </div>
+                      <div
+                        className="absolute top-3 right-3 px-2 py-[3px] rounded-md"
                         style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 9, fontWeight: 700, background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(8px)', color: '#38bdf8', border: '1px solid rgba(255,255,255,0.06)' }}
                       >
                         {p.tag}
