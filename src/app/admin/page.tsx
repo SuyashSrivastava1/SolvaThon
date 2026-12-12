@@ -569,51 +569,178 @@ export default function AdminPortalPage() {
     }
   };
 
-  const exportParticipantsCSV = () => {
+  const exportParticipantsAttendance = async () => {
     if (!data?.participants) return;
-    const headers = [
-      "Full Name",
-      "Email ID",
-      "Mobile Number",
-      "Gender",
-      "Hostel Block",
-      "Room Number",
-      "Mess Caterer",
-      "Mess Type",
-      "Ticket ID",
-      "Team Name",
-      "Team Code",
-      "Registration Time",
-    ];
 
-    const rows = data.participants.map((p: any) => [
-      `"${p.fullName}"`,
-      `"${p.emailId}"`,
-      `"${p.mobileNumber}"`,
-      `"${p.gender || "N/A"}"`,
-      `"${p.hostelBlock}"`,
-      `"${p.roomNumber}"`,
-      `"${p.messCaterer}"`,
-      `"${p.messType}"`,
-      `"${p.ticketId}"`,
-      `"${p.teamName}"`,
-      `"${p.teamCode}"`,
-      `"${p.registrationTime}"`,
-    ]);
+    try {
+      const workbook = new ExcelJS.Workbook();
+      workbook.creator = "VIT Chennai Hostel Solve-A-Thon";
+      workbook.created = new Date();
 
-    const csvContent =
-      "data:text/csv;charset=utf-8," +
-      [headers.join(","), ...rows.map((e: any[]) => e.join(","))].join("\n");
-    const encodedUri = encodeURI(csvContent);
-    const link = document.createElement("a");
-    link.setAttribute("href", encodedUri);
-    link.setAttribute(
-      "download",
-      `solvathon_participants_${new Date().toISOString().slice(0, 10)}.csv`
-    );
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+      const worksheet = workbook.addWorksheet("Participants Attendance", {
+        pageSetup: {
+          paperSize: 9, // A4
+          orientation: "landscape",
+          fitToPage: true,
+          fitToWidth: 1,
+          fitToHeight: 0,
+          horizontalCentered: true,
+          showGridLines: true,
+          printTitlesRow: "1:2",
+          margins: {
+            left: 0.25,
+            right: 0.25,
+            top: 0.35,
+            bottom: 0.4,
+            header: 0.15,
+            footer: 0.2,
+          },
+        },
+        headerFooter: {
+          oddFooter: "&LVIT Chennai Hostel Solve-A-Thon — Attendance Sheet&RPage &P of &N",
+        },
+        views: [{ state: "frozen", ySplit: 2 }],
+      });
+
+      // Set column keys & print-balanced widths without auto-generating row 1 headers
+      worksheet.columns = [
+        { key: "fullName", width: 20 },
+        { key: "email", width: 28 },
+        { key: "phone", width: 14 },
+        { key: "gender", width: 9 },
+        { key: "hostelBlock", width: 16 },
+        { key: "roomNumber", width: 10 },
+        { key: "messCaterer", width: 16 },
+        { key: "messType", width: 11 },
+        { key: "teamName", width: 18 },
+        { key: "signature", width: 22 },
+      ];
+
+      const thinBorder: Partial<ExcelJS.Borders> = {
+        top: { style: "thin", color: { argb: "FF94A3B8" } },
+        left: { style: "thin", color: { argb: "FF94A3B8" } },
+        bottom: { style: "thin", color: { argb: "FF94A3B8" } },
+        right: { style: "thin", color: { argb: "FF94A3B8" } },
+      };
+
+      // Row 1: Title Banner
+      worksheet.mergeCells("A1:J1");
+      const titleCell = worksheet.getCell("A1");
+      titleCell.value = `VIT Chennai Hostel Solve-A-Thon — Participant Attendance Sheet (${new Date().toISOString().slice(0, 10)})`;
+      titleCell.font = { name: "Calibri", size: 13, bold: true, color: { argb: "FF0F172A" } };
+      titleCell.alignment = { vertical: "middle", horizontal: "center" };
+      titleCell.fill = {
+        type: "pattern",
+        pattern: "solid",
+        fgColor: { argb: "FFE2E8F0" },
+      };
+      worksheet.getRow(1).height = 26;
+
+      // Row 2: Column Headers
+      const headerRow = worksheet.getRow(2);
+      headerRow.values = [
+        "Full Name",
+        "Email",
+        "Phone Number",
+        "Gender",
+        "Hostel Block",
+        "Room Number",
+        "Mess Caterer",
+        "Mess Type",
+        "Team Name",
+        "Signature",
+      ];
+      headerRow.height = 24;
+      headerRow.eachCell((cell) => {
+        cell.font = { name: "Calibri", size: 10, bold: true, color: { argb: "FFFFFFFF" } };
+        cell.alignment = { vertical: "middle", horizontal: "center", wrapText: true };
+        cell.fill = {
+          type: "pattern",
+          pattern: "solid",
+          fgColor: { argb: "FF1E293B" },
+        };
+        cell.border = {
+          top: { style: "thin", color: { argb: "FF1E293B" } },
+          left: { style: "thin", color: { argb: "FF475569" } },
+          bottom: { style: "medium", color: { argb: "FF0F172A" } },
+          right: { style: "thin", color: { argb: "FF475569" } },
+        };
+      });
+
+      // Sort by Team Name (putting "No Team" at the end), then by Full Name
+      const sortedParticipants = [...data.participants].sort((a: any, b: any) => {
+        const teamA = (a.teamName || "No Team").trim();
+        const teamB = (b.teamName || "No Team").trim();
+        const aNoTeam = teamA.toLowerCase() === "no team";
+        const bNoTeam = teamB.toLowerCase() === "no team";
+        if (aNoTeam !== bNoTeam) return aNoTeam ? 1 : -1;
+        const teamCmp = teamA.localeCompare(teamB, undefined, { sensitivity: "base" });
+        if (teamCmp !== 0) return teamCmp;
+        return (a.fullName || "").localeCompare(b.fullName || "", undefined, { sensitivity: "base" });
+      });
+
+      sortedParticipants.forEach((p: any, index: number) => {
+        const row = worksheet.addRow({
+          fullName: p.fullName || "",
+          email: p.emailId || "",
+          phone: p.mobileNumber ? String(p.mobileNumber).trim() : "",
+          gender: p.gender || "N/A",
+          hostelBlock: p.hostelBlock || "N/A",
+          roomNumber: p.roomNumber ? String(p.roomNumber).trim() : "N/A",
+          messCaterer: p.messCaterer || "N/A",
+          messType: p.messType || "N/A",
+          teamName: p.teamName || "No Team",
+          signature: "",
+        });
+
+        row.height = 28; // Generous vertical height for handwritten signatures
+
+        const isEven = index % 2 === 1;
+        row.eachCell({ includeEmpty: true }, (cell, colNumber) => {
+          cell.font = { name: "Calibri", size: 9.5, color: { argb: "FF0F172A" } };
+          cell.border = thinBorder;
+
+          if (isEven) {
+            cell.fill = {
+              type: "pattern",
+              pattern: "solid",
+              fgColor: { argb: "FFF8FAFC" },
+            };
+          }
+
+          // Text format for Phone Number (col 3) and Room Number (col 6) prevents scientific notation (e.g. 1.23E+09)
+          if (colNumber === 3 || colNumber === 6) {
+            cell.numFmt = "@";
+          }
+
+          const centeredCols = [3, 4, 6, 8, 10];
+          cell.alignment = {
+            vertical: "middle",
+            horizontal: centeredCols.includes(colNumber) ? "center" : "left",
+            wrapText: true,
+          };
+        });
+      });
+
+      // Set explicit print area covering all populated rows
+      const lastRow = Math.max(2, sortedParticipants.length + 2);
+      worksheet.pageSetup.printArea = `A1:J${lastRow}`;
+
+      const buffer = await workbook.xlsx.writeBuffer();
+      const blob = new Blob([buffer], {
+        type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Solve-A-Thon_Participants_Attendance_${new Date().toISOString().slice(0, 10)}.xlsx`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.URL.revokeObjectURL(url);
+    } catch (err) {
+      console.error("Failed to export participants attendance Excel file:", err);
+    }
   };
 
   if (errorMsg && !data) {
@@ -757,20 +884,14 @@ export default function AdminPortalPage() {
               <span className="material-symbols-outlined text-sm">table_view</span>
               Download Excel (.xlsx)
             </button>
-            <Link
-              href="/admin/posters"
-              className="px-4 py-2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold rounded-xl text-xs font-mono uppercase tracking-wider transition-all flex items-center gap-1.5 shadow-lg shadow-cyan-500/20"
-            >
-              <span className="material-symbols-outlined text-sm">photo_library</span>
-              Manage Posters
-            </Link>
             {isCurrentUserSuperAdmin && (
               <button
-                onClick={exportParticipantsCSV}
+                onClick={exportParticipantsAttendance}
                 className="px-3.5 py-2 bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/30 text-cyan-300 rounded-xl text-xs font-mono uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer"
+                title="Download print-ready participant attendance sheet (.xlsx)"
               >
                 <span className="material-symbols-outlined text-sm">download</span>
-                Participants CSV
+                Participants Sheet (.xlsx)
               </button>
             )}
             <button
