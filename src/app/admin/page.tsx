@@ -172,7 +172,7 @@ export default function AdminPortalPage() {
     if (authLoading) return;
 
     if (!user) {
-      router.replace("/login");
+      router.replace("/register");
       return;
     }
 

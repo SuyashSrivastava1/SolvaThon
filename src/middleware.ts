@@ -30,17 +30,17 @@ export function middleware(request: NextRequest) {
   // 2. Edge-Level Protected Route Verification (HIGH-02)
   if (pathname.startsWith("/admin")) {
     if (!authToken) {
-      const loginUrl = new URL("/login", request.url);
-      loginUrl.searchParams.set("redirect", pathname);
-      return NextResponse.redirect(loginUrl);
+      const registerUrl = new URL("/register", request.url);
+      registerUrl.searchParams.set("redirect", pathname);
+      return NextResponse.redirect(registerUrl);
     }
   }
 
   if (pathname.startsWith("/profile")) {
     if (!authToken) {
-      const loginUrl = new URL("/login", request.url);
-      loginUrl.searchParams.set("redirect", pathname);
-      return NextResponse.redirect(loginUrl);
+      const registerUrl = new URL("/register", request.url);
+      registerUrl.searchParams.set("redirect", pathname);
+      return NextResponse.redirect(registerUrl);
     }
   }
 

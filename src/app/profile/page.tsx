@@ -123,7 +123,7 @@ export default function ProfilePage() {
   useEffect(() => {
     if (isLoggingOut.current) return;
     if (!loading && !user) {
-      router.push("/login");
+      router.push("/register");
     } else if (user) {
       if (isAdmin) {
         router.replace("/admin");
