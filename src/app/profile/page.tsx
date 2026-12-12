@@ -420,7 +420,7 @@ export default function ProfilePage() {
               <div>
                 <h4 className="font-bold text-sm text-white">Stage 2: Final Project Submission Phase is Live!</h4>
                 <p className="text-xs text-white/70">
-                  Super Admin has activated Phase 2. Please submit your final documentation and repository code below.
+                  Phase 2 has been activated. Please submit your final documentation and repository code below.
                 </p>
               </div>
             </div>
@@ -744,7 +744,7 @@ export default function ProfilePage() {
                       </div>
                       <p className="text-[11px] text-amber-300/80 font-mono bg-amber-500/5 border border-amber-500/20 p-3 rounded-xl flex items-center gap-2">
                         <span className="material-symbols-outlined text-base text-amber-400">info</span>
-                        <span>Only a Super Admin can unlock your team&apos;s submission page if you require revisions. Please contact the hackathon administration to request an unlock.</span>
+                        <span>Your team&apos;s submission is locked and cannot be changed. Please contact the hackathon administration if you require assistance.</span>
                       </p>
                     </div>
                   )}
@@ -756,9 +756,9 @@ export default function ProfilePage() {
                           <span className="material-symbols-outlined text-2xl">lock_open</span>
                         </div>
                         <div>
-                          <span className="font-bold text-white text-sm block">🔓 Submission Unlocked by Super Admin</span>
+                          <span className="font-bold text-white text-sm block">🔓 Submission Unlocked</span>
                           <span className="text-cyan-200/80">
-                            A Super Admin has unlocked your submission page. You can now update your presentation link and abstract. Note: Submitting will lock your changes again.
+                            Your submission page has been unlocked. You can now update your presentation link and abstract. Note: Submitting will lock your changes again.
                           </span>
                         </div>
                       </div>
@@ -772,7 +772,7 @@ export default function ProfilePage() {
                     <div className="p-4 bg-cyan-500/10 border border-cyan-500/30 rounded-2xl flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-cyan-300">
                       <div className="flex items-center gap-2.5">
                         <span className="material-symbols-outlined text-xl">info</span>
-                        <span>Note: Once submitted, your presentation and abstract will be locked and cannot be changed unless unlocked by a Super Admin.</span>
+                        <span>Once submitted, your presentation and abstract will be locked and cannot be changed.</span>
                       </div>
                       <span className="uppercase font-bold tracking-wider px-2.5 py-0.5 bg-cyan-500/20 rounded">
                         SUBMISSION EDITABLE
@@ -868,7 +868,7 @@ export default function ProfilePage() {
                       {isPhase1Locked ? (
                         <div className="flex items-center gap-2 px-6 py-3.5 bg-white/5 border border-white/10 rounded-xl text-white/40 font-mono text-xs font-bold uppercase cursor-not-allowed">
                           <span className="material-symbols-outlined text-base">lock</span>
-                          <span>Submission Locked — Only Super Admin Can Unlock</span>
+                          <span>Submission Locked</span>
                         </div>
                       ) : (
                         <button

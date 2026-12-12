@@ -530,7 +530,7 @@ export default function TeamEvaluationPage({ params }: PageProps) {
               </h2>
               <p className="text-xs text-white/60">
                 {isCurrentUserSuperAdmin
-                  ? "Super Admin Governance Mode: Marking is conducted exclusively by evaluators. You may review submitted marks and toggle lock state."
+                  ? "Admin Governance Mode: Marking is conducted exclusively by evaluators. You may review submitted marks and toggle lock state."
                   : "Select an evaluation tier for each rubric. Total marks will compute automatically. Marks will be locked upon submission."}
               </p>
             </div>
@@ -554,7 +554,7 @@ export default function TeamEvaluationPage({ params }: PageProps) {
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
                     <span className="material-symbols-outlined text-amber-400 text-lg">admin_panel_settings</span>
-                    <span className="text-xs font-bold uppercase tracking-wider text-amber-300">Super Admin Lock Control</span>
+                    <span className="text-xs font-bold uppercase tracking-wider text-amber-300">Admin Lock Control</span>
                   </div>
                   <p className="text-xs text-white/70">
                     {isFrozen
@@ -608,7 +608,7 @@ export default function TeamEvaluationPage({ params }: PageProps) {
                     </span>
                   </div>
                   <p className="text-xs text-white/60">
-                    Once a team leader submits, their changes are locked permanently by default. As Super Admin, you can unlock their submission page so they can update their presentation or final deliverables.
+                    Once a team leader submits, their changes are locked permanently by default. As Admin, you can unlock their submission page so they can update their presentation or final deliverables.
                   </p>
                 </div>
 
@@ -723,7 +723,7 @@ export default function TeamEvaluationPage({ params }: PageProps) {
                 <div>
                   <h4 className="text-sm font-bold text-amber-300">Evaluation Locked</h4>
                   <p className="text-xs text-white/70">
-                    Marks for this team in {roundInfo.title} have been submitted and locked. Only Super Admin has permissions to unlock marks.
+                    Marks for this team in {roundInfo.title} have been submitted and locked. Only Admins have permissions to unlock marks.
                   </p>
                 </div>
               </div>

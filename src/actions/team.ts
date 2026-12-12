@@ -268,7 +268,7 @@ export async function selectProblemStatement(firebaseUid: string, problemStateme
     if (isLocked) {
       return {
         success: false,
-        error: "Problem Statement is locked because your team's submission has been finalized. Only a Super Admin can unlock it."
+        error: "Problem Statement is locked because your team's submission has been finalized."
       };
     }
 
@@ -330,7 +330,7 @@ export async function submitProject(
     if (isLocked) {
       return {
         success: false,
-        error: "Phase 1 submission is locked. Once submitted, changes cannot be undone unless unlocked by a Super Admin."
+        error: "Phase 1 submission is locked. Once submitted, changes cannot be undone."
       };
     }
 
@@ -412,7 +412,7 @@ export async function submitFinalProject(
     if (isFinalLocked) {
       return {
         success: false,
-        error: "Final project submission is locked. Once submitted, changes cannot be undone unless unlocked by a Super Admin."
+        error: "Final project submission is locked. Once submitted, changes cannot be undone."
       };
     }
 

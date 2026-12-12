@@ -273,7 +273,7 @@ export default function AdminPortalPage() {
     } = {}
   ) => {
     if (!isCurrentUserSuperAdmin) {
-      setTimerCtrlMsg("Access Denied: Only Super Admin can control the hackathon countdown timer.");
+      setTimerCtrlMsg("Access Denied: Only Admins can control the hackathon countdown timer.");
       return;
     }
     setTimerCtrlLoading(true);
@@ -313,7 +313,7 @@ export default function AdminPortalPage() {
   // Super Admin: Toggle Submission Phase
   const handleTogglePhase = async (targetPhase: "IDEA" | "FINAL") => {
     if (!isCurrentUserSuperAdmin) {
-      setPhaseMsg("Access Denied: Super Admin permissions required to toggle the submission phase.");
+      setPhaseMsg("Access Denied: Admin permissions required to toggle the submission phase.");
       return;
     }
     setPhaseUpdating(true);
@@ -337,7 +337,7 @@ export default function AdminPortalPage() {
   // Super Admin: Update Timer
   const handleUpdateTimer = async (newDateISO: string, isPaused?: boolean) => {
     if (!isCurrentUserSuperAdmin) {
-      setTimerMsg("Access Denied: Super Admin permissions required to adjust the hackathon timer.");
+      setTimerMsg("Access Denied: Admin permissions required to adjust the hackathon timer.");
       return;
     }
     setTimerUpdating(true);
@@ -378,7 +378,7 @@ export default function AdminPortalPage() {
   // Super Admin: Switch the active review round
   const handleSetActiveRound = async (roundNum: number) => {
     if (!isCurrentUserSuperAdmin) {
-      setRoundMsg("Access Denied: Super Admin permissions required to switch the active review round.");
+      setRoundMsg("Access Denied: Admin permissions required to switch the active review round.");
       return;
     }
     setRoundUpdating(true);
@@ -851,7 +851,7 @@ export default function AdminPortalPage() {
                 </span>
                 {isCurrentUserSuperAdmin ? (
                   <span className="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-purple-500/30 to-pink-500/30 border border-purple-500/40 text-purple-300 font-mono text-xs font-bold">
-                    SUPER ADMIN
+                    ADMIN
                   </span>
                 ) : (
                   <span className="px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300 font-mono text-xs font-bold">
@@ -915,10 +915,10 @@ export default function AdminPortalPage() {
               <div>
                 <div className="flex items-center gap-2">
                   <h2 className="text-lg font-bold text-white tracking-wide">
-                    Super Admin Master Controls
+                    Admin Master Controls
                   </h2>
                   <span className="px-2 py-0.5 bg-purple-500/20 border border-purple-500/30 text-purple-300 text-[10px] font-mono rounded uppercase font-bold">
-                    SUPER ADMIN EXCLUSIVE
+                    ADMIN EXCLUSIVE
                   </span>
                 </div>
                 <p className="text-xs text-white/50">
@@ -996,7 +996,7 @@ export default function AdminPortalPage() {
 
                   {!isCurrentUserSuperAdmin && (
                     <span className="text-[11px] font-mono text-amber-400/90 self-center">
-                      (Super Admin required)
+                      (Admin required)
                     </span>
                   )}
                 </div>

@@ -363,7 +363,7 @@ export async function toggleSubmissionPhase(adminEmailOrToken: string, phase: "I
   if (!caller?.isSuperAdmin) {
     return {
       success: false,
-      error: "Access Denied: Super Admin permissions required to switch the submission phase."
+      error: "Access Denied: Admin permissions required to switch the submission phase."
     };
   }
 
@@ -392,7 +392,7 @@ export async function updateHackathonTimer(
   if (!caller?.isSuperAdmin) {
     return {
       success: false,
-      error: "Access Denied: Super Admin permissions required to change the hackathon timer."
+      error: "Access Denied: Admin permissions required to change the hackathon timer."
     };
   }
 
@@ -426,7 +426,7 @@ export async function setActiveReviewRound(adminEmailOrToken: string, round: num
   if (!caller?.isSuperAdmin) {
     return {
       success: false,
-      error: "Access Denied: Super Admin permissions required to switch the active review round."
+      error: "Access Denied: Admin permissions required to switch the active review round."
     };
   }
   if (![1, 2, 3].includes(round)) {
@@ -459,7 +459,7 @@ export async function toggleTeamFreezeStatus(
   if (!caller?.isSuperAdmin) {
     return {
       success: false,
-      error: "Access Denied: Super Admin permissions required to freeze or unfreeze evaluation marks."
+      error: "Access Denied: Admin permissions required to freeze or unfreeze evaluation marks."
     };
   }
 
@@ -523,7 +523,7 @@ export async function saveTeamEvaluation(
   if (caller.isSuperAdmin && adminEmail !== "key_admin@solvathon.internal") {
     return {
       success: false,
-      error: "Super Admins cannot mark teams directly. Marking is strictly reserved for Evaluators. Super Admins can unfreeze teams to allow evaluators to edit."
+      error: "Admins cannot mark teams directly. Marking is strictly reserved for Evaluators. Admins can unfreeze teams to allow evaluators to edit."
     };
   }
 
@@ -556,7 +556,7 @@ export async function saveTeamEvaluation(
     if (round !== currentActiveRound) {
       return {
         success: false,
-        error: `Evaluation closed for Review ${round}. The active round selected by Super Admin is Review ${currentActiveRound}.`
+        error: `Evaluation closed for Review ${round}. The active round is Review ${currentActiveRound}.`
       };
     }
 
@@ -568,7 +568,7 @@ export async function saveTeamEvaluation(
     if (existing && existing.isFrozen) {
       return {
         success: false,
-        error: `Marks for Review ${round} are frozen. Only Super Admin can unfreeze them to permit changes.`
+        error: `Marks for Review ${round} are frozen. Only Admins can unfreeze them to permit changes.`
       };
     }
 
@@ -653,7 +653,7 @@ export async function toggleTeamSubmissionLock(
   if (!caller?.isSuperAdmin) {
     return {
       success: false,
-      error: "Access Denied: Super Admin permissions required to unlock or lock team submissions."
+      error: "Access Denied: Admin permissions required to unlock or lock team submissions."
     };
   }
 
@@ -755,7 +755,7 @@ export async function controlHackathonTimer(
   if (!caller?.isSuperAdmin) {
     return {
       success: false,
-      error: "Access Denied: Only Super Admin can control the hackathon countdown timer.",
+      error: "Access Denied: Only Admins can control the hackathon countdown timer.",
     };
   }
 
