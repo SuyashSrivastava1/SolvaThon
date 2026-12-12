@@ -1546,14 +1546,6 @@ export default function AdminPortalPage() {
               <span className="material-symbols-outlined text-lg">analytics</span>
               Demographics &amp; Tracks Breakdown
             </button>
-
-            <Link
-              href="/admin/posters"
-              className="pb-3 font-semibold text-sm transition-all flex items-center gap-2 cursor-pointer border-b-2 border-transparent text-cyan-400 hover:text-cyan-300"
-            >
-              <span className="material-symbols-outlined text-lg">photo_library</span>
-              Problem Statement Posters
-            </Link>
           </div>
         )}
 

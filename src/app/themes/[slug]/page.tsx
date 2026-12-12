@@ -1,6 +1,6 @@
 "use client";
 
-import { use, useState, useEffect } from "react";
+import { use, useState } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getThemeBySlug, ProblemStatement } from "@/data/themes";
@@ -14,23 +14,6 @@ export default function ThemePage({ params }: PageProps) {
   const { slug } = use(params);
   const theme = getThemeBySlug(slug);
   const [previewPoster, setPreviewPoster] = useState<PosterInfo | null>(null);
-  const [livePosters, setLivePosters] = useState<{ [psId: string]: PosterInfo }>({});
-
-  // Fetch live poster data from /api/posters in case new posters were uploaded in admin
-  useEffect(() => {
-    fetch("/api/posters")
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.success && Array.isArray(data.posters)) {
-          const map: { [psId: string]: PosterInfo } = {};
-          data.posters.forEach((p: PosterInfo) => {
-            map[p.id.toUpperCase()] = p;
-          });
-          setLivePosters(map);
-        }
-      })
-      .catch(() => {});
-  }, []);
 
   if (!theme) {
     notFound();
@@ -38,7 +21,6 @@ export default function ThemePage({ params }: PageProps) {
 
   const getPoster = (psId: string): PosterInfo => {
     return (
-      livePosters[psId.toUpperCase()] ||
       getPosterByPsId(psId) || {
         id: psId,
         psNumber: 0,
