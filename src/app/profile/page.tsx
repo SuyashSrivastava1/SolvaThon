@@ -772,18 +772,6 @@ export default function ProfilePage() {
                     </div>
                   )}
 
-                  {!isPhase1Submitted && (
-                    <div className="p-4 bg-cyan-500/10 border border-cyan-500/30 rounded-2xl flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-cyan-300">
-                      <div className="flex items-center gap-2.5">
-                        <span className="material-symbols-outlined text-xl">info</span>
-                        <span>Once submitted, your presentation and abstract will be locked and cannot be changed.</span>
-                      </div>
-                      <span className="uppercase font-bold tracking-wider px-2.5 py-0.5 bg-cyan-500/20 rounded">
-                        SUBMISSION EDITABLE
-                      </span>
-                    </div>
-                  )}
-
                   <form onSubmit={handleSubmitProject} className="space-y-5">
                     {/* Implementation Type Selection */}
                     <div className="space-y-2">
@@ -868,7 +856,14 @@ export default function ProfilePage() {
                       />
                     </div>
 
-                    <div className="pt-2 flex justify-end">
+                    <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      {!isPhase1Submitted ? (
+                        <p className="text-[11px] font-mono text-white/50">
+                          Once submitted, your presentation and abstract will be locked and cannot be changed.
+                        </p>
+                      ) : (
+                        <div />
+                      )}
                       {isPhase1Locked ? (
                         <div className="flex items-center gap-2 px-6 py-3.5 bg-white/5 border border-white/10 rounded-xl text-white/40 font-mono text-xs font-bold uppercase cursor-not-allowed">
                           <span className="material-symbols-outlined text-base">lock</span>
