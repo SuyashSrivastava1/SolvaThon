@@ -85,9 +85,9 @@ export default function RulesPage() {
                   <span className="text-xs text-white/40">•</span>
                   <span className="text-xs text-blue-400 font-semibold uppercase">TEAM FORMATION</span>
                 </div>
-                <h2 className="text-xl font-bold">2 to 4 Members Cap per Team</h2>
+                <h2 className="text-xl font-bold">2 to 5 Members Cap per Team</h2>
                 <p className="text-white/70 text-sm leading-relaxed">
-                  Teams must consist of at least 2 member and no more than 4 members. Inter-block teams across Men&apos;s and Ladies&apos; blocks are permitted for collaborative development, but overnight lodging remains strictly confined to the allotted hackathon venue and respective hostel rooms.
+                  Teams must consist of at least 2 member and no more than 5 members. Inter-block teams across Men&apos;s and Ladies&apos; blocks are permitted for collaborative development, but overnight lodging remains strictly confined to the allotted hackathon venue and respective hostel rooms.
                 </p>
               </div>
             </div>

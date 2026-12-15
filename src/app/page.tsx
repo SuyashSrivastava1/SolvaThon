@@ -538,7 +538,7 @@ export default function Home() {
                     { icon: 'groups', val: `${Math.max(100, participantCount)}+`, label: 'Registered' },
                     { icon: 'timer', val: '24h', label: 'Hackathon' },
                     { icon: 'apartment', val: 'VIT', label: 'Chennai' },
-                    { icon: 'payments', val: '₹1L', label: 'Prizes' },
+                    { icon: 'payments', val: '₹1L+', label: 'Prizes' },
                   ].map((s) => (
                     <motion.div
                       variants={popCard}
@@ -586,7 +586,7 @@ export default function Home() {
                   <span>5 OFFICIAL TRACKS</span>
                 </div>
                 <motion.h2 variants={fadeItem} style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 900, fontSize: 'clamp(2.2rem, 5vw, 3.8rem)', color: '#f1f5f9', letterSpacing: '-0.03em' }}>
-                  Themes &amp; Problem Statements
+                  <Link href="/themes" className="text-inherit no-underline">Themes</Link> &amp; Problem Statements
                 </motion.h2>
                 <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, color: '#94a3b8', maxWidth: 640 }} className="mt-1">
                   Hover to preview each theme, and click through to inspect its dedicated problem statements, technical requirements, and official dossier.

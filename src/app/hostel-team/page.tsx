@@ -107,35 +107,16 @@ export default function HostelTeamPage() {
         </div>
 
         {/* Page Title */}
-        <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-mono uppercase tracking-widest"
-          >
-            <span className="material-symbols-outlined text-sm">apartment</span>
-            VIT Chennai Hostel Administration
-          </motion.div>
-
+        <div className="text-center max-w-3xl mx-auto">
           <motion.h1
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.05 }}
+            transition={{ duration: 0.4 }}
             style={{ fontFamily: "'Outfit', sans-serif" }}
             className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-white uppercase"
           >
-            Hostel Directorate &amp; Team
+            VIT Chennai Hostel Team
           </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.1 }}
-            className="text-slate-400 text-sm sm:text-base leading-relaxed"
-          >
-            Meet the leadership, organizers, student coordinators, and residential staff overseeing operations.
-          </motion.p>
         </div>
 
         {/* ── SECTION 1: CONVENER & CO-CONVENER (IMAGE 1) ── */}
