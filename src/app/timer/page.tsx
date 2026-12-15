@@ -175,6 +175,7 @@ export default function HackathonTimerPage() {
       setIsFullscreen(isFs);
     };
 
+    handleFsChange();
     document.addEventListener("fullscreenchange", handleFsChange);
     document.addEventListener("webkitfullscreenchange", handleFsChange);
     document.addEventListener("mozfullscreenchange", handleFsChange);
@@ -224,15 +225,8 @@ export default function HackathonTimerPage() {
         className="relative z-10 flex flex-col items-center justify-center text-center"
         style={{ opacity: timerReady ? 1 : 0, transition: 'opacity 0.4s ease-in-out' }}
       >
-        {/* Two lines of text just above the timer */}
-        <div className="mb-6 sm:mb-8 md:mb-12 flex flex-col items-center gap-3 sm:gap-4">
-          {/* Line 1: Pill badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-950/50 border border-cyan-500/30 text-cyan-300 font-mono text-xs sm:text-sm font-bold tracking-widest uppercase shadow-lg shadow-cyan-500/10">
-            <span className="material-symbols-outlined text-base">timer</span>
-            <span>{timerData.phaseLabel || "OFFICIAL 24-HOUR HACKATHON CLOCK"}</span>
-          </div>
-
-          {/* Line 2: Title */}
+        {/* Title just above the timer */}
+        <div className="mb-6 sm:mb-8 md:mb-12 flex flex-col items-center">
           <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight text-white uppercase drop-shadow-md">
             {timerData.title || "SOLVE-A-THON 2026"}
           </h1>

@@ -13,6 +13,45 @@ export default function TimerLaunchPage() {
   const [authError, setAuthError] = useState("");
   const [launching, setLaunching] = useState(false);
   const [launchError, setLaunchError] = useState("");
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  const enterFullscreen = () => {
+    if (!document.fullscreenElement) {
+      const el = document.documentElement as any;
+      if (el.requestFullscreen) {
+        el.requestFullscreen().catch(() => {});
+      } else if (el.webkitRequestFullscreen) {
+        el.webkitRequestFullscreen();
+      } else if (el.msRequestFullscreen) {
+        el.msRequestFullscreen();
+      }
+    }
+  };
+
+  useEffect(() => {
+    const handleFsChange = () => {
+      const isFs = Boolean(
+        document.fullscreenElement ||
+        (document as any).webkitFullscreenElement ||
+        (document as any).mozFullScreenElement ||
+        (document as any).msFullscreenElement
+      );
+      setIsFullscreen(isFs);
+    };
+
+    handleFsChange();
+    document.addEventListener("fullscreenchange", handleFsChange);
+    document.addEventListener("webkitfullscreenchange", handleFsChange);
+    document.addEventListener("mozfullscreenchange", handleFsChange);
+    document.addEventListener("MSFullscreenChange", handleFsChange);
+
+    return () => {
+      document.removeEventListener("fullscreenchange", handleFsChange);
+      document.removeEventListener("webkitfullscreenchange", handleFsChange);
+      document.removeEventListener("mozfullscreenchange", handleFsChange);
+      document.removeEventListener("MSFullscreenChange", handleFsChange);
+    };
+  }, []);
 
   useEffect(() => {
     const verifyUrlKey = async () => {
@@ -136,7 +175,19 @@ export default function TimerLaunchPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#07090E] flex flex-col items-center justify-center p-6 overflow-hidden select-none">
+    <div className="min-h-screen bg-[#07090E] relative flex flex-col items-center justify-center p-6 overflow-hidden select-none">
+      <button
+        type="button"
+        onClick={enterFullscreen}
+        aria-label="Enter Fullscreen"
+        title="Enter Fullscreen"
+        className={`fixed top-6 right-6 z-50 p-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-white/70 hover:text-white transition-opacity duration-500 cursor-pointer flex items-center justify-center backdrop-blur-md shadow-lg ${
+          isFullscreen ? "opacity-0 pointer-events-none" : "opacity-100"
+        }`}
+      >
+        <span className="material-symbols-outlined text-2xl">fullscreen</span>
+      </button>
+
       <button
         type="button"
         onClick={handleLaunch}
