@@ -696,6 +696,10 @@ export default function ProfilePage() {
                       </div>
                     )}
                   </form>
+
+                  <p className="text-[10px] text-white/45 leading-relaxed pt-1">
+                    A reimbursement of actual project-related hardware expenses, subject to a maximum cap of ₹5,000 per team, will be provided to the three selected teams upon submission of valid purchase bills and approval by the organizing committee.
+                  </p>
                 </div>
 
                 {/* Phase 1: Presentation & Abstract Submission Form */}
