@@ -1243,7 +1243,7 @@ export default function Home() {
               </p>
             </div>
             <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10, color: '#334155' }}>
-              © 2026 SOLVE-A-THON. ALL RIGHTS RESERVED.
+              © 2027 SOLVE-A-THON. ALL RIGHTS RESERVED.
             </p>
           </div>
         </div>
