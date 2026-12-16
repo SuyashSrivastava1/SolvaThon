@@ -8,7 +8,6 @@
       "gradient": "from-[#86efac] to-[#4ade80]",
       "tag": "CONVENER",
       "email": "dsw@vitstudent.ac.in",
-      "desc": "Overseeing campus residential life and overall event logistics clearance.",
       "jurisdiction": "Central Campus",
       "img": "/team/dr-janardhan-reddy-k.jpg"
     },
@@ -20,7 +19,6 @@
       "gradient": "from-[#fed7aa] to-[#fb923c]",
       "tag": "CO-CONVENER",
       "email": "warden.mh@vit.ac.in",
-      "desc": "Hostel Blocks A–D nocturnal logistics, entry permissions and power grid sync.",
       "jurisdiction": "Men's Hostel (Blocks A, D, E, F)",
       "img": "/team/dr-felix-a.jpg"
     },
@@ -32,7 +30,6 @@
       "gradient": "from-[#a5f3fc] to-[#2dd4bf]",
       "tag": "CO-CONVENER",
       "email": "warden.lh@vit.ac.in",
-      "desc": "Hostel Block E logistics, transit coordination and safety protocols.",
       "jurisdiction": "Ladies' Hostel (Blocks B, C)",
       "img": "/team/dr-velmathi-g.jpg"
     }
@@ -44,7 +41,8 @@
       "category": "Organizers",
       "initial": "T",
       "gradient": "from-[#a5f3fc] to-[#2dd4bf]",
-      "email": "triloknath.pandey@vit.ac.in"
+      "email": "triloknath.pandey@vit.ac.in",
+      "img": "/team/dr-trilok-nath-pandey.jpg"
     },
     {
       "name": "Dr. Mansoor Hussain D",
@@ -52,15 +50,8 @@
       "category": "Organizers",
       "initial": "M",
       "gradient": "from-[#86efac] to-[#4ade80]",
-      "email": "mansoorhussain.d@vit.ac.in"
-    },
-    {
-      "name": "Dr. Natarajan B",
-      "role": "EVENT COORDINATOR",
-      "category": "Organizers",
-      "initial": "N",
-      "gradient": "from-[#fed7aa] to-[#fb923c]",
-      "email": "natarajan.b@vit.ac.in"
+      "email": "mansoorhussain.d@vit.ac.in",
+      "img": "/team/dr-mansoor-hussain-d.jpg"
     },
     {
       "name": "Dr. Vijayalakshmi V",

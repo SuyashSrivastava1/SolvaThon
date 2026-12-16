@@ -143,6 +143,7 @@ export default function HostelTeamPage() {
                 <div
                   className="w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center font-bold text-xl sm:text-2xl text-slate-950 shadow-md mb-4 shrink-0 overflow-hidden relative border border-white/10"
                   style={{
+                    borderRadius: "50%",
                     background: getAvatarGradient(convener.initial, convener.gradient),
                     boxShadow: "0 4px 20px rgba(0, 0, 0, 0.3)",
                   }}
@@ -151,7 +152,8 @@ export default function HostelTeamPage() {
                     <img
                       src={convener.img}
                       alt={convener.name}
-                      className="w-full h-full object-cover object-top"
+                      className="w-full h-full object-cover"
+                      style={{ objectPosition: "50% 15%" }}
                     />
                   ) : (
                     convener.initial || convener.name.charAt(0)
@@ -203,6 +205,7 @@ export default function HostelTeamPage() {
                   <div
                     className="w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center font-bold text-xl sm:text-2xl text-slate-950 shadow-md mb-4 shrink-0 overflow-hidden relative border border-white/10"
                     style={{
+                      borderRadius: "50%",
                       background: getAvatarGradient(organizer.initial, organizer.gradient),
                       boxShadow: "0 4px 20px rgba(0, 0, 0, 0.3)",
                     }}
@@ -211,7 +214,8 @@ export default function HostelTeamPage() {
                       <img
                         src={organizer.img}
                         alt={organizer.name}
-                        className="w-full h-full object-cover object-top"
+                        className="w-full h-full object-cover"
+                        style={{ objectPosition: "50% 15%" }}
                       />
                     ) : (
                       organizer.initial || organizer.name.charAt(0)
@@ -277,6 +281,7 @@ export default function HostelTeamPage() {
                   <div
                     className="w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center font-bold text-xl sm:text-2xl text-slate-950 shadow-md mb-4 shrink-0 overflow-hidden relative border border-white/10"
                     style={{
+                      borderRadius: "50%",
                       background: getAvatarGradient(student.initial, student.gradient),
                       boxShadow: "0 4px 20px rgba(0, 0, 0, 0.3)",
                     }}
@@ -285,7 +290,8 @@ export default function HostelTeamPage() {
                       <img
                         src={student.img}
                         alt={student.name}
-                        className="w-full h-full object-cover object-top"
+                        className="w-full h-full object-cover"
+                        style={{ objectPosition: "50% 15%" }}
                       />
                     ) : (
                       student.initial || student.name.charAt(0)
