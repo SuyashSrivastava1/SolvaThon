@@ -287,7 +287,7 @@ export default function Home() {
       if (res?.targetDate) {
         try {
           localStorage.setItem('solvathon_target_date', res.targetDate);
-        } catch {}
+        } catch { }
         setTargetDate(new Date(res.targetDate));
       }
       setTimerReady(true);
@@ -300,7 +300,7 @@ export default function Home() {
             const d = new Date(cached);
             if (!isNaN(d.getTime())) setTargetDate(d);
           }
-        } catch {}
+        } catch { }
       }
       setTimerReady(true);
     });
@@ -374,11 +374,10 @@ export default function Home() {
       {/* ── HIGH-DENSITY SOLID/GLASS NAV (PREVENTS OVERLAPPING CLASH) ── */}
       <header className="fixed top-0 w-full z-50 transition-all duration-300">
         <div
-          className={`mx-3 sm:mx-6 mt-3 rounded-2xl transition-all duration-300 ${
-            scrolled
-              ? 'bg-[#030712]/95 backdrop-blur-2xl border border-white/10 shadow-[0_12px_40px_rgba(0,0,0,0.7),0_0_0_1px_rgba(255,255,255,0.05)]'
-              : 'bg-[#030712]/70 backdrop-blur-xl border border-white/[0.08]'
-          }`}
+          className={`mx-3 sm:mx-6 mt-3 rounded-2xl transition-all duration-300 ${scrolled
+            ? 'bg-[#030712]/95 backdrop-blur-2xl border border-white/10 shadow-[0_12px_40px_rgba(0,0,0,0.7),0_0_0_1px_rgba(255,255,255,0.05)]'
+            : 'bg-[#030712]/70 backdrop-blur-xl border border-white/[0.08]'
+            }`}
         >
           <div className="h-16 max-w-[1400px] mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
             <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
@@ -449,8 +448,8 @@ export default function Home() {
         <div className="flex flex-col w-full">
 
           {/* ════════ HERO SECTION (FITS FULLY ON LAPTOP SCREEN, GDG FULL-WIDTH BOTTOM TIMER) ════════ */}
-          <ScrollFadeSection 
-            id="hero" 
+          <ScrollFadeSection
+            id="hero"
             className="relative w-full min-h-[calc(100vh-4.5rem)] lg:h-[calc(100vh-4.5rem)] flex flex-col justify-between pt-2 sm:pt-4 pb-3 sm:pb-4 overflow-hidden"
           >
             {/* Ambient lighting orbs */}
@@ -555,7 +554,7 @@ export default function Home() {
               </div>
 
               {/* Bottom Row: Full-Width GDG Live Timer Display */}
-              <motion.div 
+              <motion.div
                 variants={fadeItem}
                 className="w-full pt-2 sm:pt-3 pb-8 sm:pb-12 mt-auto"
                 style={{ opacity: timerReady ? 1 : 0, transition: 'opacity 0.4s ease-in-out' }}
@@ -576,8 +575,8 @@ export default function Home() {
           </ScrollFadeSection>
 
           {/* ════════ THEMES & PROBLEM STATEMENTS MARQUEE (SEAMLESS INFINITE ROLLER) ════════ */}
-          <ScrollFadeSection 
-            className="w-full py-14 sm:py-20 overflow-hidden relative" 
+          <ScrollFadeSection
+            className="w-full py-14 sm:py-20 overflow-hidden relative"
             id="problems"
           >
             <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mb-8">
@@ -604,8 +603,8 @@ export default function Home() {
                 {/* Track Group 1 */}
                 <div className="flex gap-6 pr-6 shrink-0">
                   {[...themes, ...themes, ...themes].map((theme, i) => (
-                    <Link 
-                      key={`track1-${theme.id}-${i}`} 
+                    <Link
+                      key={`track1-${theme.id}-${i}`}
                       href={`/themes/${theme.slug}`}
                       className="ps-banner group cursor-pointer block"
                     >
@@ -656,8 +655,8 @@ export default function Home() {
                 {/* Track Group 2 (Identical Clone for 100% Seamless Continuous Roller Loop) */}
                 <div className="flex gap-6 pr-6 shrink-0" aria-hidden="true">
                   {[...themes, ...themes, ...themes].map((theme, i) => (
-                    <Link 
-                      key={`track2-${theme.id}-${i}`} 
+                    <Link
+                      key={`track2-${theme.id}-${i}`}
                       href={`/themes/${theme.slug}`}
                       className="ps-banner group cursor-pointer block"
                     >
@@ -1158,11 +1157,10 @@ export default function Home() {
                       variants={popCard}
                       onMouseEnter={() => setOpenFaq(faq.id)}
                       onMouseLeave={() => setOpenFaq(null)}
-                      className={`rounded-2xl border transition-all duration-300 overflow-hidden cursor-pointer ${
-                        isOpen
-                          ? 'border-emerald-500/40 bg-[#091120]/90 shadow-[0_0_30px_rgba(52,211,153,0.08)]'
-                          : 'border-white/[0.08] bg-[#070b14]/70 hover:border-emerald-500/30 hover:bg-[#0a0f1d]'
-                      }`}
+                      className={`rounded-2xl border transition-all duration-300 overflow-hidden cursor-pointer ${isOpen
+                        ? 'border-emerald-500/40 bg-[#091120]/90 shadow-[0_0_30px_rgba(52,211,153,0.08)]'
+                        : 'border-white/[0.08] bg-[#070b14]/70 hover:border-emerald-500/30 hover:bg-[#0a0f1d]'
+                        }`}
                     >
                       <button
                         type="button"
@@ -1242,7 +1240,7 @@ export default function Home() {
                 Organized by Solve-a-thon Technical Committee & Student Guild
               </p>
               <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10, color: '#475569' }}>
-                Direct Enquiries: operations@solvathon.org
+                Direct Enquiries: 7351066433/9437155144
               </p>
             </div>
             <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10, color: '#334155' }}>
@@ -1254,12 +1252,12 @@ export default function Home() {
 
       {/* ════════ PROBLEM STATEMENT DETAIL MODAL (SAME SIZE FOR ALL CARDS) ════════ */}
       {activeModalPS && (
-        <div 
+        <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md transition-all duration-200"
           onClick={() => setActiveModalPS(null)}
         >
           {/* Bigger card: consistent uniform size for all cards */}
-          <div 
+          <div
             className="relative w-full max-w-[680px] h-[480px] sm:h-[500px] glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between border border-cyan-500/35 shadow-[0_0_60px_rgba(56,189,248,0.2)] bg-[#0a0f1d]/95 backdrop-blur-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
             style={{ boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.9), 0 0 45px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.12)' }}
@@ -1291,11 +1289,11 @@ export default function Home() {
 
             {/* Problem Statement Title at the Top */}
             <div className="pt-5 pb-3 relative z-10 shrink-0">
-              <h3 
-                style={{ 
-                  fontFamily: "'Outfit', sans-serif", 
-                  fontWeight: 800, 
-                  fontSize: 'clamp(1.35rem, 2.5vw, 1.85rem)', 
+              <h3
+                style={{
+                  fontFamily: "'Outfit', sans-serif",
+                  fontWeight: 800,
+                  fontSize: 'clamp(1.35rem, 2.5vw, 1.85rem)',
                   lineHeight: 1.25,
                   color: '#f8fafc',
                   letterSpacing: '-0.02em'
@@ -1307,12 +1305,12 @@ export default function Home() {
 
             {/* Detailed Description Below It */}
             <div className="flex-1 overflow-y-auto pr-2 relative z-10 custom-scrollbar">
-              <p 
-                style={{ 
-                  fontFamily: "'Inter', sans-serif", 
-                  fontSize: 15, 
-                  lineHeight: 1.75, 
-                  color: '#cbd5e1' 
+              <p
+                style={{
+                  fontFamily: "'Inter', sans-serif",
+                  fontSize: 15,
+                  lineHeight: 1.75,
+                  color: '#cbd5e1'
                 }}
               >
                 {activeModalPS.detailedDescription || activeModalPS.description}

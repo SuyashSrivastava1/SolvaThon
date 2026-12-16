@@ -25,15 +25,15 @@
       { "name": "Mr. Pazhanivel G", "role": "Supervisor" },
       { "name": "Mr. Harish N", "role": "Supervisor" },
       { "name": "Mr. Thennavan K", "role": "Supervisor" },
-      { "name": "Mr. Manivel S", "role": "Supervisor" }
+      { "name": "Mr. Manivel S", "role": "Supervisor" },
+      { "name": "Mr. Lakshmanan P", "role": "Supervisor" },
+      { "name": "Mr. Balamurugan P", "role": "Supervisor" },
+      { "name": "Mr. Thomas M", "role": "Supervisor" }
     ]
   },
   {
     "column": 2,
     "members": [
-      { "name": "Mr. Lakshmanan P", "role": "Supervisor" },
-      { "name": "Mr. Balamurugan P", "role": "Supervisor" },
-      { "name": "Mr. Thomas M", "role": "Supervisor" },
       { "name": "Mr. Jagadish Kumar Swain", "role": "Supervisor" },
       { "name": "Mr. Nirada Kumar Mallick", "role": "Supervisor" },
       { "name": "Mr. George Winfield G", "role": "Supervisor" },
@@ -47,13 +47,20 @@
       { "name": "Mr. Thulasy V", "role": "Shift Supervisor" },
       { "name": "Mr. Selvaraj S", "role": "Shift Supervisor" },
       { "name": "Mr. Newton R", "role": "Shift Supervisor" },
-      { "name": "Dr. Vijayalakshmi V", "role": "Warden" },
+      { "name": "Dr. Bhavani J", "role": "Warden - LH" },
+      { "name": "Dr. Revathi M", "role": "Warden - Food" },
       { "name": "Dr. Vijayapriya R", "role": "Warden - Maintenance" },
       { "name": "Dr. Softya Sebastian", "role": "Warden - Discipline" },
       { "name": "Mrs. Ayesha Sidiqa", "role": "Deputy Superintendent" },
-      { "name": "Mrs. Geetha Premjith Nair", "role": "Assistant Superintendent" },
-      { "name": "Ms. Kabita Nayar", "role": "Supervisor - B Block" },
-      { "name": "Ms. Abinaya S", "role": "Supervisor - C Block" }
+      { "name": "Mrs. Geetha Premjith Nair", "role": "Asst. Superintendent - C Block" },
+      { "name": "Ms. Kabitha Nayar", "role": "Hostel Senior Supervisor - C Block" },
+      { "name": "Mrs. Buvaneswari V", "role": "Hostel Supervisor - B Block" },
+      { "name": "Ms. Abinaya S", "role": "Hostel Supervisor - C Block" },
+      { "name": "Mrs. Suriya Prabha J", "role": "Hostel Supervisor - B Block" },
+      { "name": "Ms. Sneha S", "role": "Hostel Supervisor - C Block" },
+      { "name": "Ms. Anitha S", "role": "Hostel Supervisor - B Block" },
+      { "name": "Mrs. Blessy Koshy Kottarathil", "role": "Hostel Supervisor - C Block" },
+      { "name": "Ms. Manjula Devi P", "role": "Hostel Supervisor - B Block" }
     ]
   }
 ]
