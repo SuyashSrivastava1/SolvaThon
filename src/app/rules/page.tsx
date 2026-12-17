@@ -7,17 +7,16 @@ export default function RulesPage() {
   const { user, isAdmin } = useAuth();
 
   return (
-    <div className="min-h-screen bg-[#050B14] relative text-white font-sans selection:bg-cyan-500/30 py-16 px-4">
+    <div className="min-h-screen bg-[#050B14] relative text-white font-sans selection:bg-cyan-500/30 py-10 sm:py-16 px-4 overflow-x-hidden">
       <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5 pointer-events-none"></div>
       <div className="absolute top-10 left-1/4 w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-[140px] pointer-events-none"></div>
       <div className="absolute bottom-10 right-1/4 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[140px] pointer-events-none"></div>
 
       <div className="container mx-auto max-w-4xl relative z-10 space-y-12">
         {/* Navigation & Header */}
-        <div className="flex items-center justify-between border-b border-white/10 pb-6">
-          <Link href="/" className="inline-flex items-center gap-2 text-sm text-cyan-400 hover:text-cyan-300 transition-colors">
-            <span className="material-symbols-outlined text-lg">arrow_back</span>
-            Back to Home
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-6">
+          <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-cyan-400 hover:text-cyan-300 transition-colors">
+            ← Back to Home
           </Link>
           <div className="flex items-center gap-4">
             {isAdmin ? (
@@ -54,13 +53,9 @@ export default function RulesPage() {
         {/* Rules Grid */}
         <div className="space-y-6">
           {/* Rule 1 */}
-          <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-6 md:p-8 backdrop-blur-xl hover:border-cyan-500/30 transition-all">
-            <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 shrink-0">
-                <span className="material-symbols-outlined text-2xl">home_work</span>
-              </div>
-              <div className="space-y-2">
-                <div className="flex items-center gap-2">
+          <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-4 sm:p-6 md:p-8 backdrop-blur-xl hover:border-cyan-500/30 transition-all">
+            <div className="space-y-2 min-w-0">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                   <span className="text-xs font-mono text-cyan-400 uppercase tracking-wider">RULE 01</span>
                   <span className="text-xs text-white/40">•</span>
                   <span className="text-xs text-emerald-400 font-semibold uppercase">STRICT ELIGIBILITY GATE</span>
@@ -70,17 +65,12 @@ export default function RulesPage() {
                   Only students actively residing in VIT hostel blocks with verified hostel allotments are permitted to participate. Day scholars and non-hostellites cannot participate due to overnight security protocols, physical access restrictions, and hostel warden roll call procedures.
                 </p>
               </div>
-            </div>
           </div>
 
           {/* Rule 2 */}
-          <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-6 md:p-8 backdrop-blur-xl hover:border-cyan-500/30 transition-all">
-            <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 shrink-0">
-                <span className="material-symbols-outlined text-2xl">groups</span>
-              </div>
-              <div className="space-y-2">
-                <div className="flex items-center gap-2">
+          <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-4 sm:p-6 md:p-8 backdrop-blur-xl hover:border-cyan-500/30 transition-all">
+            <div className="space-y-2 min-w-0">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                   <span className="text-xs font-mono text-cyan-400 uppercase tracking-wider">RULE 02</span>
                   <span className="text-xs text-white/40">•</span>
                   <span className="text-xs text-blue-400 font-semibold uppercase">TEAM FORMATION</span>
@@ -90,17 +80,12 @@ export default function RulesPage() {
                   Teams must consist of at least 2 member and no more than 5 members. Inter-block teams across Men&apos;s and Ladies&apos; blocks are permitted for collaborative development, but overnight lodging remains strictly confined to the allotted hackathon venue and respective hostel rooms.
                 </p>
               </div>
-            </div>
           </div>
 
           {/* Rule 3 */}
-          <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-6 md:p-8 backdrop-blur-xl hover:border-cyan-500/30 transition-all">
-            <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 shrink-0">
-                <span className="material-symbols-outlined text-2xl">alarm</span>
-              </div>
-              <div className="space-y-2">
-                <div className="flex items-center gap-2">
+          <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-4 sm:p-6 md:p-8 backdrop-blur-xl hover:border-cyan-500/30 transition-all">
+            <div className="space-y-2 min-w-0">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                   <span className="text-xs font-mono text-cyan-400 uppercase tracking-wider">RULE 03</span>
                   <span className="text-xs text-white/40">•</span>
                   <span className="text-xs text-amber-400 font-semibold uppercase">24-HOUR TIMELINE</span>
@@ -110,17 +95,12 @@ export default function RulesPage() {
                   Physical presence is mandatory during scheduled check-in stations. Teams with absent or unverified members will be disqualified from final jury pitching.
                 </p>
               </div>
-            </div>
           </div>
 
           {/* Rule 4 */}
-          <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-6 md:p-8 backdrop-blur-xl hover:border-cyan-500/30 transition-all">
-            <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 shrink-0">
-                <span className="material-symbols-outlined text-2xl">code</span>
-              </div>
-              <div className="space-y-2">
-                <div className="flex items-center gap-2">
+          <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-4 sm:p-6 md:p-8 backdrop-blur-xl hover:border-cyan-500/30 transition-all">
+            <div className="space-y-2 min-w-0">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                   <span className="text-xs font-mono text-cyan-400 uppercase tracking-wider">RULE 04</span>
                   <span className="text-xs text-white/40">•</span>
                   <span className="text-xs text-purple-400 font-semibold uppercase">INTEGRITY &amp; CODE FREEZE</span>
@@ -129,7 +109,6 @@ export default function RulesPage() {
                 <p className="text-white/70 text-sm leading-relaxed">
                   All solution code, hardware firmware, and AI architectures must be created during the official hackathon hacking window. Pre-built entire applications are strictly disallowed. Strict commit freeze occurs at 1:00 PM on Day 2 before jury evaluations begin.
                 </p>
-              </div>
             </div>
           </div>
         </div>

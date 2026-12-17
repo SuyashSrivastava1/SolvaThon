@@ -332,7 +332,6 @@ export default function TeamEvaluationPage({ params }: PageProps) {
     return (
       <div className="min-h-screen bg-[#050B14] flex flex-col items-center justify-center text-white px-4">
         <div className="bg-red-500/10 border border-red-500/30 rounded-2xl p-8 max-w-md text-center space-y-4">
-          <span className="material-symbols-outlined text-4xl text-red-400">error</span>
           <h2 className="text-xl font-bold">Evaluation Workbench Error</h2>
           <p className="text-xs text-white/70">{errorMsg || "Requested team could not be found."}</p>
           <div className="flex items-center justify-center gap-3 pt-2">
@@ -346,10 +345,9 @@ export default function TeamEvaluationPage({ params }: PageProps) {
             </button>
             <Link
               href="/admin"
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/10 hover:bg-white/20 rounded-xl text-xs font-semibold"
+              className="inline-flex items-center px-5 py-2.5 bg-white/10 hover:bg-white/20 rounded-xl text-xs font-semibold"
             >
-              <span className="material-symbols-outlined text-sm">arrow_back</span>
-              Return to Admin Panel
+              ← Return to Admin Panel
             </Link>
           </div>
         </div>
@@ -373,10 +371,9 @@ export default function TeamEvaluationPage({ params }: PageProps) {
           <div className="flex items-center gap-3">
             <Link
               href="/admin"
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-cyan-400 hover:text-cyan-300 transition-all text-xs font-semibold cursor-pointer"
+              className="inline-flex items-center px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-cyan-400 hover:text-cyan-300 transition-all text-xs font-semibold cursor-pointer"
             >
-              <span className="material-symbols-outlined text-base">arrow_back</span>
-              Back to Admin Panel
+              ← Back to Admin Panel
             </Link>
 
             <span className="h-5 w-[1px] bg-white/10 hidden sm:block"></span>
@@ -386,8 +383,7 @@ export default function TeamEvaluationPage({ params }: PageProps) {
             </div>
 
             {/* Active Round Indicator Badge */}
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 font-mono text-xs font-bold uppercase">
-              <span className="material-symbols-outlined text-sm">schedule</span>
+            <div className="inline-flex items-center px-3 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 font-mono text-xs font-bold uppercase">
               <span>{roundInfo.title}: {roundInfo.subtitle}</span>
             </div>
           </div>
@@ -422,7 +418,7 @@ export default function TeamEvaluationPage({ params }: PageProps) {
               title="Previous Team (Arrow Left)"
               className="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 disabled:opacity-30 disabled:cursor-not-allowed text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer text-white"
             >
-              <span className="material-symbols-outlined text-base">chevron_left</span>
+              <span className="sm:hidden">←</span>
               <span className="hidden sm:inline">Previous</span>
               <span className="text-[10px] font-mono text-white/40 hidden md:inline">[←]</span>
             </button>
@@ -434,9 +430,9 @@ export default function TeamEvaluationPage({ params }: PageProps) {
               title="Next Team (Arrow Right)"
               className="px-3.5 py-1.5 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 border border-purple-500/40 text-purple-300 disabled:opacity-30 disabled:cursor-not-allowed text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer"
             >
+              <span className="sm:hidden">→</span>
               <span className="hidden sm:inline">Next</span>
               <span className="text-[10px] font-mono text-purple-300/60 hidden md:inline">[→]</span>
-              <span className="material-symbols-outlined text-base">chevron_right</span>
             </button>
           </div>
         </div>
@@ -457,12 +453,11 @@ export default function TeamEvaluationPage({ params }: PageProps) {
                   {currentTeam.memberCount} / 4 Members
                 </span>
                 {isEvaluated && (
-                  <span className={`px-3 py-1 rounded-full font-mono text-xs font-bold flex items-center gap-1 ${
+                  <span className={`px-3 py-1 rounded-full font-mono text-xs font-bold ${
                     isFrozen
                       ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
                       : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
                   }`}>
-                    <span className="material-symbols-outlined text-xs">{isFrozen ? 'lock' : 'verified'}</span>
                     {roundInfo.title}: {currentTotal}/30 {isFrozen ? '[FROZEN]' : '[UNFROZEN]'}
                   </span>
                 )}
@@ -521,8 +516,7 @@ export default function TeamEvaluationPage({ params }: PageProps) {
         <section className="bg-white/[0.03] border-2 border-purple-500/40 rounded-3xl p-6 md:p-8 backdrop-blur-2xl shadow-2xl space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
             <div className="space-y-1">
-              <div className="inline-flex items-center gap-2 text-xs font-mono text-purple-400 uppercase tracking-widest font-bold">
-                <span className="material-symbols-outlined text-base">fact_check</span>
+              <div className="text-xs font-mono text-purple-400 uppercase tracking-widest font-bold">
                 OFFICIAL JURY WORKBENCH: {roundInfo.title.toUpperCase()} ({roundInfo.subtitle.toUpperCase()})
               </div>
               <h2 className="text-2xl font-black text-white">
@@ -552,10 +546,7 @@ export default function TeamEvaluationPage({ params }: PageProps) {
             <div className="p-5 rounded-2xl bg-purple-500/10 border border-purple-500/30 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-amber-400 text-lg">admin_panel_settings</span>
-                    <span className="text-xs font-bold uppercase tracking-wider text-amber-300">Admin Lock Control</span>
-                  </div>
+                  <span className="text-xs font-bold uppercase tracking-wider text-amber-300 block">Admin Lock Control</span>
                   <p className="text-xs text-white/70">
                     {isFrozen
                       ? "Marks for this team are currently LOCKED. Evaluators cannot edit or change their submission."
@@ -579,15 +570,9 @@ export default function TeamEvaluationPage({ params }: PageProps) {
                       <span>Updating Lock State...</span>
                     </>
                   ) : isFrozen ? (
-                    <>
-                      <span className="material-symbols-outlined text-base">lock_open</span>
-                      <span>Unlock Marks for Evaluator Editing</span>
-                    </>
+                    <span>Unlock Marks for Evaluator Editing</span>
                   ) : (
-                    <>
-                      <span className="material-symbols-outlined text-base">lock</span>
-                      <span>Lock Marks</span>
-                    </>
+                    <span>Lock Marks</span>
                   )}
                 </button>
               </div>
@@ -601,12 +586,9 @@ export default function TeamEvaluationPage({ params }: PageProps) {
               {/* Submission Lock Governance for Stage 1 & Stage 2 */}
               <div className="pt-4 border-t border-white/10 space-y-4">
                 <div className="space-y-0.5">
-                  <div className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-cyan-400 text-lg">edit_note</span>
-                    <span className="text-xs font-bold uppercase tracking-wider text-cyan-300">
-                      Team Submissions Page Lock &amp; Unlock Controls
-                    </span>
-                  </div>
+                  <span className="text-xs font-bold uppercase tracking-wider text-cyan-300 block">
+                    Team Submissions Page Lock &amp; Unlock Controls
+                  </span>
                   <p className="text-xs text-white/60">
                     Once a team leader submits, their changes are locked permanently by default. As Admin, you can unlock their submission page so they can update their presentation or final deliverables.
                   </p>
@@ -647,12 +629,8 @@ export default function TeamEvaluationPage({ params }: PageProps) {
                           : "bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border-cyan-500/40 shadow-sm shadow-cyan-500/10"
                       } disabled:opacity-50`}
                     >
-                      {togglingSubLock === "IDEA" ? (
+                      {togglingSubLock === "IDEA" && (
                         <span className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin"></span>
-                      ) : (
-                        <span className="material-symbols-outlined text-sm">
-                          {currentTeam.isPhase1Locked ? "lock_open" : "lock"}
-                        </span>
                       )}
                       <span>{currentTeam.isPhase1Locked ? "Unlock Stage 1 Page" : "Lock Stage 1 Page"}</span>
                     </button>
@@ -692,12 +670,8 @@ export default function TeamEvaluationPage({ params }: PageProps) {
                           : "bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border-cyan-500/40 shadow-sm shadow-cyan-500/10"
                       } disabled:opacity-50`}
                     >
-                      {togglingSubLock === "FINAL" ? (
+                      {togglingSubLock === "FINAL" && (
                         <span className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin"></span>
-                      ) : (
-                        <span className="material-symbols-outlined text-sm">
-                          {currentTeam.isPhase2Locked ? "lock_open" : "lock"}
-                        </span>
                       )}
                       <span>{currentTeam.isPhase2Locked ? "Unlock Stage 2 Page" : "Lock Stage 2 Page"}</span>
                     </button>
@@ -716,16 +690,11 @@ export default function TeamEvaluationPage({ params }: PageProps) {
           {/* ─── LOCKED BANNER FOR EVALUATORS ─── */}
           {!isCurrentUserSuperAdmin && isFrozen && (
             <div className="p-5 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-300 shrink-0">
-                  <span className="material-symbols-outlined text-2xl">lock</span>
-                </div>
-                <div>
-                  <h4 className="text-sm font-bold text-amber-300">Evaluation Locked</h4>
-                  <p className="text-xs text-white/70">
-                    Marks for this team in {roundInfo.title} have been submitted and locked. Only Admins have permissions to unlock marks.
-                  </p>
-                </div>
+              <div>
+                <h4 className="text-sm font-bold text-amber-300">Evaluation Locked</h4>
+                <p className="text-xs text-white/70">
+                  Marks for this team in {roundInfo.title} have been submitted and locked. Only Admins have permissions to unlock marks.
+                </p>
               </div>
               <span className="px-3 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-mono font-bold uppercase shrink-0">
                 LOCKED BY SYSTEM
@@ -827,19 +796,17 @@ export default function TeamEvaluationPage({ params }: PageProps) {
                     <button
                       type="button"
                       disabled
-                      className="px-6 py-3.5 bg-white/10 text-white/50 font-extrabold text-xs uppercase tracking-wider rounded-xl cursor-not-allowed flex items-center justify-center gap-2 border border-white/10"
+                      className="px-6 py-3.5 bg-white/10 text-white/50 font-extrabold text-xs uppercase tracking-wider rounded-xl cursor-not-allowed border border-white/10"
                     >
-                      <span className="material-symbols-outlined text-base">lock</span>
-                      <span>Marks Locked</span>
+                      Marks Locked
                     </button>
                     {nextTeam && (
                       <button
                         type="button"
                         onClick={() => router.push(`/admin/evaluate/${nextTeam.id}`)}
-                        className="px-6 py-3.5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-black font-extrabold text-xs uppercase tracking-wider rounded-xl transition-all shadow-xl shadow-emerald-500/20 cursor-pointer flex items-center justify-center gap-2"
+                        className="px-6 py-3.5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-black font-extrabold text-xs uppercase tracking-wider rounded-xl transition-all shadow-xl shadow-emerald-500/20 cursor-pointer"
                       >
-                        <span>Next Team</span>
-                        <span className="material-symbols-outlined text-base">arrow_forward</span>
+                        Next Team →
                       </button>
                     )}
                   </div>
@@ -856,11 +823,7 @@ export default function TeamEvaluationPage({ params }: PageProps) {
                         <span>Locking Marks...</span>
                       </>
                     ) : (
-                      <>
-                        <span className="material-symbols-outlined text-base">lock</span>
-                        <span>Lock and Next</span>
-                        <span className="material-symbols-outlined text-base">arrow_forward</span>
-                      </>
+                      <span>Lock and Next →</span>
                     )}
                   </button>
                 ) : (
@@ -876,10 +839,7 @@ export default function TeamEvaluationPage({ params }: PageProps) {
                         <span>Locking Marks...</span>
                       </>
                     ) : (
-                      <>
-                        <span className="material-symbols-outlined text-base">lock</span>
-                        <span>Lock and Save</span>
-                      </>
+                      <span>Lock and Save</span>
                     )}
                   </button>
                 )}
@@ -896,8 +856,7 @@ export default function TeamEvaluationPage({ params }: PageProps) {
 
         {/* ─── DELIVERABLES SHOWCASE: STAGE 1 VS STAGE 2 ─── */}
         <section className="space-y-4">
-          <h3 className="text-xl font-bold text-white flex items-center gap-2">
-            <span className="material-symbols-outlined text-cyan-400">inventory_2</span>
+          <h3 className="text-xl font-bold text-white">
             Team Submissions &amp; Project Deliverables
           </h3>
 
@@ -905,8 +864,7 @@ export default function TeamEvaluationPage({ params }: PageProps) {
             {/* Stage 1 Deliverables Card */}
             <div className="bg-white/[0.03] border border-white/10 rounded-3xl p-6 backdrop-blur-xl space-y-4">
               <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                <span className="text-xs font-mono text-cyan-400 uppercase font-bold flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-base">lightbulb</span>
+                <span className="text-xs font-mono text-cyan-400 uppercase font-bold">
                   STAGE 01: IDEA &amp; ABSTRACT SUBMISSION
                 </span>
                 <span className="text-[11px] font-mono text-white/40">
@@ -922,9 +880,8 @@ export default function TeamEvaluationPage({ params }: PageProps) {
                       href={currentTeam.pptUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2 bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-300 text-xs font-mono rounded-xl transition-all"
+                      className="inline-flex items-center px-4 py-2 bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-300 text-xs font-mono rounded-xl transition-all"
                     >
-                      <span className="material-symbols-outlined text-base">open_in_new</span>
                       Open Presentation / Slides ↗
                     </a>
                   </div>
@@ -957,8 +914,7 @@ export default function TeamEvaluationPage({ params }: PageProps) {
             {/* Stage 2 Deliverables Card */}
             <div className="bg-white/[0.03] border border-white/10 rounded-3xl p-6 backdrop-blur-xl space-y-4">
               <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                <span className="text-xs font-mono text-emerald-400 uppercase font-bold flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-base">rocket_launch</span>
+                <span className="text-xs font-mono text-emerald-400 uppercase font-bold">
                   STAGE 02: FINAL PROJECT DELIVERABLE
                 </span>
                 <span className="text-[11px] font-mono text-white/40">
@@ -974,9 +930,8 @@ export default function TeamEvaluationPage({ params }: PageProps) {
                         href={currentTeam.finalDocUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-xs font-mono rounded-xl transition-all"
+                        className="inline-flex items-center px-3.5 py-2 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-xs font-mono rounded-xl transition-all"
                       >
-                        <span className="material-symbols-outlined text-base">description</span>
                         Final Report ↗
                       </a>
                     )}
@@ -985,9 +940,8 @@ export default function TeamEvaluationPage({ params }: PageProps) {
                         href={currentTeam.finalRepoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-300 text-xs font-mono rounded-xl transition-all"
+                        className="inline-flex items-center px-3.5 py-2 bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-300 text-xs font-mono rounded-xl transition-all"
                       >
-                        <span className="material-symbols-outlined text-base">code</span>
                         Source Code Repo ↗
                       </a>
                     )}
@@ -996,9 +950,8 @@ export default function TeamEvaluationPage({ params }: PageProps) {
                         href={currentTeam.finalDemoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/30 text-purple-300 text-xs font-mono rounded-xl transition-all"
+                        className="inline-flex items-center px-3.5 py-2 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/30 text-purple-300 text-xs font-mono rounded-xl transition-all"
                       >
-                        <span className="material-symbols-outlined text-base">play_circle</span>
                         Live Demo / Video ↗
                       </a>
                     )}

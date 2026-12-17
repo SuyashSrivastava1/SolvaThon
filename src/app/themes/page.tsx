@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function ThemesCatalogPage() {
   return (
-    <div className="min-h-screen bg-[#030712] relative text-white font-sans selection:bg-cyan-500/30 py-14 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#030712] relative text-white font-sans selection:bg-cyan-500/30 py-10 sm:py-14 px-4 sm:px-6 lg:px-8 overflow-x-hidden">
       {/* Background Ambience */}
       <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5 pointer-events-none"></div>
       <div className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-cyan-500/10 rounded-full blur-[160px] pointer-events-none"></div>
@@ -16,7 +16,7 @@ export default function ThemesCatalogPage() {
 
       <div className="container mx-auto max-w-5xl relative z-10 space-y-10">
         {/* Navigation */}
-        <div className="flex items-center justify-between border-b border-white/10 pb-6">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-6">
           <Link
             href="/"
             className="inline-flex items-center gap-2 text-sm text-cyan-400 hover:text-cyan-300 transition-colors"
@@ -48,17 +48,27 @@ export default function ThemesCatalogPage() {
             <Link
               key={theme.id}
               href={`/themes/${theme.slug}`}
-              className="group p-6 sm:p-8 rounded-3xl bg-white/[0.03] border border-white/10 hover:border-cyan-500/50 hover:bg-white/[0.05] transition-all duration-300 shadow-xl flex flex-col justify-between space-y-5"
+              className="group relative overflow-hidden p-5 sm:p-8 rounded-3xl bg-white/[0.03] border border-white/10 hover:border-cyan-500/50 hover:bg-white/[0.05] transition-all duration-300 shadow-xl flex flex-col justify-between space-y-5 min-w-0"
             >
-              <div className="space-y-4">
-                <div className="flex items-start justify-between">
-                  <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform">
-                    <span className="material-symbols-outlined text-2xl">{theme.icon}</span>
-                  </div>
-                </div>
+              {/* Large semi-transparent theme watermark icon in bottom-right background */}
+              <span
+                className="material-symbols-outlined pointer-events-none select-none absolute -bottom-5 -right-5 text-[185px] sm:text-[225px] leading-none transition-transform duration-500 group-hover:scale-110 z-0"
+                style={{ color: theme.color, opacity: 0.12 }}
+                aria-hidden="true"
+              >
+                {theme.icon}
+              </span>
+
+              <div className="space-y-3 relative z-10">
+                <span
+                  className="inline-block text-[10px] font-mono font-bold tracking-[0.18em] uppercase"
+                  style={{ color: theme.color }}
+                >
+                  Theme 0{theme.number}
+                </span>
 
                 <div>
-                  <h2 className="text-xl font-bold text-white group-hover:text-cyan-300 transition-colors mb-2">
+                  <h2 className="text-lg sm:text-xl font-bold text-white group-hover:text-cyan-300 transition-colors mb-2 break-words">
                     {theme.title}
                   </h2>
                   <p className="text-xs sm:text-sm text-white/60 leading-relaxed">
@@ -67,7 +77,7 @@ export default function ThemesCatalogPage() {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-white/5 flex items-center justify-between text-xs font-mono">
+              <div className="pt-4 border-t border-white/5 flex items-center justify-between text-xs font-mono relative z-10">
                 <span className="text-white/40">{theme.problemStatements.length} Problem Statements</span>
                 <span className="text-cyan-400 font-bold group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
                   View Statements <span className="material-symbols-outlined text-sm">arrow_forward</span>

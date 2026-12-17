@@ -59,13 +59,12 @@ export default function HostelTeamPage() {
 
       <div className="max-w-[1400px] mx-auto relative z-10 space-y-16">
         {/* Navigation & Header */}
-        <div className="flex items-center justify-between border-b border-white/10 pb-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-6">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm text-cyan-400 hover:text-cyan-300 transition-colors font-mono font-medium"
+            className="inline-flex items-center gap-1.5 text-sm text-cyan-400 hover:text-cyan-300 transition-colors font-mono font-medium"
           >
-            <span className="material-symbols-outlined text-lg">arrow_back</span>
-            Back to Home
+            ← Back to Home
           </Link>
 
           <div className="flex items-center gap-4">
@@ -113,7 +112,7 @@ export default function HostelTeamPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
             style={{ fontFamily: "'Outfit', sans-serif" }}
-            className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-white uppercase"
+            className="text-2xl sm:text-5xl md:text-6xl font-black tracking-tight text-white uppercase"
           >
             VIT Chennai Hostel Team
           </motion.h1>
@@ -130,14 +129,14 @@ export default function HostelTeamPage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="flex flex-wrap justify-center gap-6">
             {conveners.map((convener, idx) => (
               <motion.div
                 key={convener.name}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.1 + idx * 0.08, ease: "easeOut" }}
-                className="rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center text-center bg-[#070c16]/80 border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-300 min-h-[200px]"
+                className="w-full md:w-[calc((100%-3rem)/3)] min-w-0 rounded-2xl p-5 sm:p-8 flex flex-col items-center justify-center text-center bg-[#070c16]/80 border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-300 min-h-[200px]"
               >
                 {/* Circle Initial / Photo Avatar */}
                 <div
@@ -192,14 +191,14 @@ export default function HostelTeamPage() {
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="flex flex-wrap justify-center gap-6">
               {organizers.map((organizer, idx) => (
                 <motion.div
                   key={organizer.name}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: 0.1 + idx * 0.06, ease: "easeOut" }}
-                  className="rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center text-center bg-[#070c16]/80 border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-300 min-h-[200px]"
+                  className="w-full md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] min-w-0 rounded-2xl p-5 sm:p-8 flex flex-col items-center justify-center text-center bg-[#070c16]/80 border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-300 min-h-[200px]"
                 >
                   {/* Circle Initial / Photo Avatar */}
                   <div
@@ -225,7 +224,7 @@ export default function HostelTeamPage() {
                   {/* Name */}
                   <h3
                     style={{ fontFamily: "'Outfit', sans-serif" }}
-                    className="font-bold text-base sm:text-lg text-white tracking-tight"
+                    className="font-bold text-base sm:text-lg text-white tracking-tight break-words max-w-full"
                   >
                     {organizer.name}
                   </h3>
@@ -242,12 +241,9 @@ export default function HostelTeamPage() {
                   {organizer.email && (
                     <a
                       href={`mailto:${organizer.email}`}
-                      className="mt-3.5 inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-white font-mono transition-colors group"
+                      className="mt-3.5 inline-flex items-center justify-center text-xs text-slate-300 hover:text-white font-mono transition-colors max-w-full"
                     >
-                      <span className="material-symbols-outlined text-sm text-[#6ee7b7] group-hover:scale-110 transition-transform">
-                        mail
-                      </span>
-                      <span>{organizer.email}</span>
+                      <span className="break-all min-w-0">{organizer.email}</span>
                     </a>
                   )}
                 </motion.div>
@@ -268,14 +264,14 @@ export default function HostelTeamPage() {
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="flex flex-wrap justify-center gap-6">
               {studentCoordinators.map((student, idx) => (
                 <motion.div
                   key={student.name + idx}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: 0.1 + idx * 0.05, ease: "easeOut" }}
-                  className="rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center text-center bg-[#070c16]/80 border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-300 min-h-[200px]"
+                  className="w-full md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] min-w-0 rounded-2xl p-5 sm:p-8 flex flex-col items-center justify-center text-center bg-[#070c16]/80 border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-300 min-h-[200px]"
                 >
                   {/* Circle Initial / Photo Avatar */}
                   <div
@@ -318,11 +314,8 @@ export default function HostelTeamPage() {
                   {student.phone && (
                     <a
                       href={`tel:${student.phone.replace(/[^0-9+]/g, "")}`}
-                      className="mt-3.5 inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-white font-mono transition-colors group"
+                      className="mt-3.5 inline-flex items-center justify-center text-xs text-slate-300 hover:text-white font-mono transition-colors"
                     >
-                      <span className="material-symbols-outlined text-sm text-[#6ee7b7] group-hover:scale-110 transition-transform">
-                        call
-                      </span>
                       <span>{student.phone}</span>
                     </a>
                   )}
@@ -356,7 +349,7 @@ export default function HostelTeamPage() {
                       delay: 0.15 + idx * 0.04,
                       ease: "easeOut",
                     }}
-                    className="flex items-center justify-between py-3.5 sm:py-4 border-b border-white/[0.04] hover:bg-white/[0.03] px-3 rounded-lg transition-colors gap-4"
+                    className="flex flex-col sm:flex-row sm:items-center sm:justify-between py-3.5 sm:py-4 border-b border-white/[0.04] hover:bg-white/[0.03] px-3 rounded-lg transition-colors gap-1 sm:gap-4"
                   >
                     <span
                       style={{
@@ -365,6 +358,7 @@ export default function HostelTeamPage() {
                         fontSize: "clamp(0.92rem, 1.15vw, 1.05rem)",
                         color: "#f8fafc",
                       }}
+                      className="break-words min-w-0"
                     >
                       {member.name}
                     </span>
@@ -375,7 +369,7 @@ export default function HostelTeamPage() {
                         color: "#64748b",
                         letterSpacing: "0.02em",
                       }}
-                      className="text-right shrink-0"
+                      className="sm:text-right sm:shrink-0 break-words"
                     >
                       {member.role}
                     </span>

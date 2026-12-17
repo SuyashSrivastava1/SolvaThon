@@ -839,9 +839,9 @@ export default function AdminPortalPage() {
           <div className="flex items-center gap-4">
             <Link
               href="/"
-              className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition-colors"
+              className="px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-mono uppercase tracking-wider text-white/80 hover:text-white hover:bg-white/10 transition-colors"
             >
-              <span className="material-symbols-outlined text-lg">home</span>
+              Home
             </Link>
             <div>
               <div className="flex items-center gap-2">
@@ -864,8 +864,7 @@ export default function AdminPortalPage() {
 
           <div className="flex flex-wrap items-center gap-3">
             {user && (
-              <div className="flex items-center gap-2 px-3 py-1.5 bg-purple-500/10 border border-purple-500/20 rounded-xl">
-                <span className="material-symbols-outlined text-purple-400 text-base">verified_user</span>
+              <div className="flex items-center px-3 py-1.5 bg-purple-500/10 border border-purple-500/20 rounded-xl">
                 <span className="text-xs font-mono text-purple-300 font-semibold">{user.email}</span>
               </div>
             )}
@@ -874,31 +873,27 @@ export default function AdminPortalPage() {
               disabled={loading}
               className="px-3.5 py-2 bg-white/10 hover:bg-white/15 rounded-xl text-xs font-mono uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer"
             >
-              <span className={`material-symbols-outlined text-sm ${loading ? "animate-spin" : ""}`}>refresh</span>
-              Refresh
+              {loading ? "Refreshing..." : "Refresh"}
             </button>
             <button
               onClick={exportEvaluationsExcel}
-              className="px-4 py-2 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-bold rounded-xl text-xs font-mono uppercase tracking-wider transition-all flex items-center gap-1.5 shadow-lg shadow-emerald-500/20 cursor-pointer"
+              className="px-4 py-2 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-bold rounded-xl text-xs font-mono uppercase tracking-wider transition-all shadow-lg shadow-emerald-500/20 cursor-pointer"
             >
-              <span className="material-symbols-outlined text-sm">table_view</span>
               Download Excel (.xlsx)
             </button>
             {isCurrentUserSuperAdmin && (
               <button
                 onClick={exportParticipantsAttendance}
-                className="px-3.5 py-2 bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/30 text-cyan-300 rounded-xl text-xs font-mono uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-2 bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/30 text-cyan-300 rounded-xl text-xs font-mono uppercase tracking-wider transition-all cursor-pointer"
                 title="Download print-ready participant attendance sheet (.xlsx)"
               >
-                <span className="material-symbols-outlined text-sm">download</span>
                 Participants Sheet (.xlsx)
               </button>
             )}
             <button
               onClick={handleFullSignOut}
-              className="px-3.5 py-2 bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20 rounded-xl text-xs font-mono uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-2 bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20 rounded-xl text-xs font-mono uppercase tracking-wider transition-all cursor-pointer"
             >
-              <span className="material-symbols-outlined text-sm">logout</span>
               Sign Out
             </button>
           </div>
@@ -908,23 +903,18 @@ export default function AdminPortalPage() {
         {isCurrentUserSuperAdmin && (
           <div className="bg-gradient-to-br from-purple-950/40 via-[#0d1224] to-cyan-950/30 border border-purple-500/30 rounded-3xl p-6 backdrop-blur-2xl shadow-2xl space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-purple-500/20 border border-purple-500/40 flex items-center justify-center text-purple-300">
-                <span className="material-symbols-outlined text-xl">bolt</span>
+            <div>
+              <div className="flex items-center gap-2">
+                <h2 className="text-lg font-bold text-white tracking-wide">
+                  Admin Master Controls
+                </h2>
+                <span className="px-2 py-0.5 bg-purple-500/20 border border-purple-500/30 text-purple-300 text-[10px] font-mono rounded uppercase font-bold">
+                  ADMIN EXCLUSIVE
+                </span>
               </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <h2 className="text-lg font-bold text-white tracking-wide">
-                    Admin Master Controls
-                  </h2>
-                  <span className="px-2 py-0.5 bg-purple-500/20 border border-purple-500/30 text-purple-300 text-[10px] font-mono rounded uppercase font-bold">
-                    ADMIN EXCLUSIVE
-                  </span>
-                </div>
-                <p className="text-xs text-white/50">
-                  Global controls for participant submission redirection &amp; hackathon countdown synchronization.
-                </p>
-              </div>
+              <p className="text-xs text-white/50">
+                Global controls for participant submission redirection &amp; hackathon countdown synchronization.
+              </p>
             </div>
 
             {/* Current Phase Indicator */}
@@ -970,26 +960,24 @@ export default function AdminPortalPage() {
                       type="button"
                       onClick={() => handleTogglePhase("IDEA")}
                       disabled={phaseUpdating || !isCurrentUserSuperAdmin}
-                      className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                      className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold transition-all flex items-center justify-center cursor-pointer ${
                         currentPhase === "IDEA"
                           ? "bg-cyan-500 text-black shadow-lg shadow-cyan-500/30"
                           : "text-white/60 hover:text-white"
                       } disabled:opacity-50`}
                     >
-                      <span className="material-symbols-outlined text-base">lightbulb</span>
                       Stage 1: Idea Submission
                     </button>
                     <button
                       type="button"
                       onClick={() => handleTogglePhase("FINAL")}
                       disabled={phaseUpdating || !isCurrentUserSuperAdmin}
-                      className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                      className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold transition-all flex items-center justify-center cursor-pointer ${
                         currentPhase === "FINAL"
                           ? "bg-emerald-500 text-black shadow-lg shadow-emerald-500/30"
                           : "text-white/60 hover:text-white"
                       } disabled:opacity-50`}
                     >
-                      <span className="material-symbols-outlined text-base">rocket_launch</span>
                       Stage 2: Final Project
                     </button>
                   </div>
@@ -1037,10 +1025,9 @@ export default function AdminPortalPage() {
                       href="/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[11px] font-mono text-purple-400 hover:text-purple-300 underline flex items-center gap-1 transition-colors"
+                      className="text-[11px] font-mono text-purple-400 hover:text-purple-300 underline transition-colors"
                     >
-                      <span>Open Homepage</span>
-                      <span className="material-symbols-outlined text-[13px]">open_in_new</span>
+                      Open Homepage ↗
                     </a>
                   </div>
                 </div>
@@ -1130,10 +1117,8 @@ export default function AdminPortalPage() {
                       }}
                       className="px-4 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-xs rounded-xl transition-all shadow-md cursor-pointer disabled:opacity-50 flex items-center gap-1.5 shrink-0"
                     >
-                      {timerUpdating ? (
+                      {timerUpdating && (
                         <span className="w-3.5 h-3.5 border-2 border-white/40 border-t-white rounded-full animate-spin"></span>
-                      ) : (
-                        <span className="material-symbols-outlined text-base">save</span>
                       )}
                       <span>Apply Date</span>
                     </button>
@@ -1190,10 +1175,9 @@ export default function AdminPortalPage() {
                     href="/timer"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[11px] font-mono text-cyan-400 hover:text-cyan-300 underline flex items-center gap-1 transition-colors"
+                    className="text-[11px] font-mono text-cyan-400 hover:text-cyan-300 underline transition-colors"
                   >
-                    <span>Open Timer Screen</span>
-                    <span className="material-symbols-outlined text-[13px]">open_in_new</span>
+                    Open Timer Screen ↗
                   </a>
                 </div>
               </div>
@@ -1246,10 +1230,8 @@ export default function AdminPortalPage() {
                       onClick={() => handleTimerControl(hackathonTimer?.status === "PAUSED" ? "RESUME" : "START")}
                       className="flex-1 py-2.5 px-4 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-black font-black text-xs rounded-xl shadow-lg shadow-emerald-500/25 transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
                     >
-                      {timerCtrlLoading ? (
+                      {timerCtrlLoading && (
                         <span className="w-3.5 h-3.5 border-2 border-black/40 border-t-black rounded-full animate-spin"></span>
-                      ) : (
-                        <span className="material-symbols-outlined text-base">play_arrow</span>
                       )}
                       <span>{hackathonTimer?.status === "PAUSED" ? "Resume Timer" : "Start Hackathon Timer"}</span>
                     </button>
@@ -1260,10 +1242,8 @@ export default function AdminPortalPage() {
                       onClick={() => handleTimerControl("PAUSE")}
                       className="flex-1 py-2.5 px-4 bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-black font-black text-xs rounded-xl shadow-lg shadow-amber-500/25 transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
                     >
-                      {timerCtrlLoading ? (
+                      {timerCtrlLoading && (
                         <span className="w-3.5 h-3.5 border-2 border-black/40 border-t-black rounded-full animate-spin"></span>
-                      ) : (
-                        <span className="material-symbols-outlined text-base">pause</span>
                       )}
                       <span>Pause Timer</span>
                     </button>
@@ -1277,10 +1257,9 @@ export default function AdminPortalPage() {
                         handleTimerControl("RESET");
                       }
                     }}
-                    className="py-2.5 px-3 bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-300 font-bold text-xs rounded-xl transition-all flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                    className="py-2.5 px-3 bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-300 font-bold text-xs rounded-xl transition-all cursor-pointer disabled:opacity-50"
                   >
-                    <span className="material-symbols-outlined text-base">restart_alt</span>
-                    <span>Reset</span>
+                    Reset
                   </button>
                 </div>
 
@@ -1513,37 +1492,34 @@ export default function AdminPortalPage() {
           <div className="flex border-b border-white/10 gap-4">
             <button
               onClick={() => setActiveTab("teams")}
-              className={`pb-3 font-semibold text-sm transition-all flex items-center gap-2 cursor-pointer border-b-2 ${
+              className={`pb-3 font-semibold text-sm transition-all cursor-pointer border-b-2 ${
                 activeTab === "teams"
                   ? "border-cyan-400 text-cyan-400"
                   : "border-transparent text-white/60 hover:text-white"
               }`}
             >
-              <span className="material-symbols-outlined text-lg">rate_review</span>
               Evaluation Frame: Teams &amp; Leaders ({teams.length})
             </button>
 
             <button
               onClick={() => setActiveTab("participants")}
-              className={`pb-3 font-semibold text-sm transition-all flex items-center gap-2 cursor-pointer border-b-2 ${
+              className={`pb-3 font-semibold text-sm transition-all cursor-pointer border-b-2 ${
                 activeTab === "participants"
                   ? "border-cyan-400 text-cyan-400"
                   : "border-transparent text-white/60 hover:text-white"
               }`}
             >
-              <span className="material-symbols-outlined text-lg">badge</span>
               Participants Directory ({participants.length})
             </button>
 
             <button
               onClick={() => setActiveTab("analytics")}
-              className={`pb-3 font-semibold text-sm transition-all flex items-center gap-2 cursor-pointer border-b-2 ${
+              className={`pb-3 font-semibold text-sm transition-all cursor-pointer border-b-2 ${
                 activeTab === "analytics"
                   ? "border-cyan-400 text-cyan-400"
                   : "border-transparent text-white/60 hover:text-white"
               }`}
             >
-              <span className="material-symbols-outlined text-lg">analytics</span>
               Demographics &amp; Tracks Breakdown
             </button>
           </div>
@@ -1781,8 +1757,7 @@ export default function AdminPortalPage() {
                               {isRoundEvaluated ? (
                                 <div className="flex flex-col gap-1">
                                   <div className="flex items-center gap-1.5 flex-wrap">
-                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-mono font-bold text-xs w-fit">
-                                      <span className="material-symbols-outlined text-xs">verified</span>
+                                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-mono font-bold text-xs w-fit">
                                       {score} / 30
                                     </span>
                                     <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase border ${
@@ -1790,13 +1765,12 @@ export default function AdminPortalPage() {
                                         ? "bg-amber-500/20 text-amber-300 border-amber-500/40"
                                         : "bg-cyan-500/20 text-cyan-300 border-cyan-500/40"
                                     }`}>
-                                      {isTeamFrozen ? "🔒 Locked" : "🔓 Unlocked"}
+                                      {isTeamFrozen ? "Locked" : "Unlocked"}
                                     </span>
                                   </div>
                                 </div>
                               ) : (
-                                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 font-mono text-[11px] w-fit">
-                                  <span className="material-symbols-outlined text-xs">schedule</span>
+                                <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 font-mono text-[11px] w-fit">
                                   Pending R{activeReviewRound}
                                 </span>
                               )}
@@ -1820,9 +1794,6 @@ export default function AdminPortalPage() {
                                         : "bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border-cyan-500/30 shadow-sm shadow-cyan-500/10"
                                     } disabled:opacity-50`}
                                   >
-                                    <span className="material-symbols-outlined text-xs">
-                                      {isTeamFrozen ? "lock_open" : "lock"}
-                                    </span>
                                     <span>{togglingFreezeId === t.id ? "..." : (isTeamFrozen ? "Unfreeze" : "Freeze")}</span>
                                   </button>
                                 )}
@@ -1832,8 +1803,7 @@ export default function AdminPortalPage() {
                                   onClick={(e) => e.stopPropagation()}
                                   className="inline-flex items-center gap-1 px-3 py-1.5 bg-purple-600/20 hover:bg-purple-600 text-purple-300 hover:text-white border border-purple-500/40 hover:border-transparent rounded-xl text-[11px] font-bold uppercase tracking-wider transition-all shadow-sm"
                                 >
-                                  <span>{isCurrentUserSuperAdmin ? "Inspect" : (isRoundEvaluated ? "Review" : "Evaluate")}</span>
-                                  <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                                  <span>{isCurrentUserSuperAdmin ? "Inspect" : (isRoundEvaluated ? "Review" : "Evaluate")} →</span>
                                 </Link>
                               </div>
                             </td>
@@ -1862,20 +1832,17 @@ export default function AdminPortalPage() {
 
               <div className="flex items-center gap-2">
                 <span className="text-xs font-mono text-white/40 uppercase">Filter Block:</span>
-                <div className="relative inline-block">
+                <div className="inline-block">
                   <select
                     value={blockFilter}
                     onChange={(e) => setBlockFilter(e.target.value)}
-                    className="bg-black/40 border border-white/10 rounded-xl pl-3 pr-9 py-2 text-xs text-white appearance-none outline-none cursor-pointer [&>option]:bg-[#050B14]"
+                    className="bg-black/40 border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none cursor-pointer [&>option]:bg-[#050B14]"
                   >
                     <option value="ALL">All Blocks ({participants.length})</option>
                     {uniqueBlocks.map((b) => (
                       <option key={b} value={b}>{b}</option>
                     ))}
                   </select>
-                  <span className="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-white/50 pointer-events-none text-base">
-                    expand_more
-                  </span>
                 </div>
               </div>
             </div>

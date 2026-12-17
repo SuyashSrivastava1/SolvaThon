@@ -181,11 +181,11 @@ export default function TimerLaunchPage() {
         onClick={enterFullscreen}
         aria-label="Enter Fullscreen"
         title="Enter Fullscreen"
-        className={`fixed top-6 right-6 z-50 p-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-white/70 hover:text-white transition-opacity duration-500 cursor-pointer flex items-center justify-center backdrop-blur-md shadow-lg ${
+        className={`fixed top-6 right-6 z-50 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white/70 hover:text-white text-xs font-mono uppercase tracking-wider transition-opacity duration-500 cursor-pointer flex items-center justify-center backdrop-blur-md shadow-lg ${
           isFullscreen ? "opacity-0 pointer-events-none" : "opacity-100"
         }`}
       >
-        <span className="material-symbols-outlined text-2xl">fullscreen</span>
+        Fullscreen
       </button>
 
       <button

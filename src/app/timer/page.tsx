@@ -213,11 +213,11 @@ export default function HackathonTimerPage() {
         onClick={enterFullscreen}
         aria-label="Enter Fullscreen"
         title="Enter Fullscreen"
-        className={`fixed top-6 right-6 z-50 p-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-white/70 hover:text-white transition-opacity duration-500 cursor-pointer flex items-center justify-center backdrop-blur-md shadow-lg ${
+        className={`fixed top-6 right-6 z-50 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white/70 hover:text-white text-xs font-mono uppercase tracking-wider transition-opacity duration-500 cursor-pointer flex items-center justify-center backdrop-blur-md shadow-lg ${
           isFullscreen ? "opacity-0 pointer-events-none" : "opacity-100"
         }`}
       >
-        <span className="material-symbols-outlined text-2xl">fullscreen</span>
+        Fullscreen
       </button>
 
       {/* Centered Content: Only the two lines of text and the timer — fades in after server confirms data */}
@@ -237,7 +237,7 @@ export default function HackathonTimerPage() {
           className="font-mono font-black tracking-tight tabular-nums select-none flex items-center justify-center drop-shadow-[0_0_60px_rgba(56,189,248,0.35)]"
           style={{
             fontFamily: "'JetBrains Mono', monospace",
-            fontSize: "clamp(3.5rem, 15vw, 13rem)",
+            fontSize: "clamp(2.5rem, 14vw, 13rem)",
             lineHeight: 1,
           }}
           suppressHydrationWarning

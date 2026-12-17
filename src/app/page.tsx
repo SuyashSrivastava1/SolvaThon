@@ -232,9 +232,9 @@ function GDGTimer({ timeLeft }: { timeLeft: { days: number; hours: number; minut
   return (
     <div className="w-full flex flex-col items-center justify-center select-none py-2" suppressHydrationWarning>
       <div
-        className="gdg-timer-stack w-full flex justify-center text-center tracking-tight"
+        className="gdg-timer-stack w-full flex justify-center text-center tracking-tight whitespace-nowrap"
         style={{
-          fontSize: 'clamp(1.85rem, 6.8vw, 7.5rem)',
+          fontSize: 'clamp(1.25rem, 5.8vw, 7.5rem)',
         }}
         suppressHydrationWarning
       >
@@ -250,6 +250,62 @@ function GDGTimer({ timeLeft }: { timeLeft: { days: number; hours: number; minut
         <div className="gdg-timer-layer-bot2" suppressHydrationWarning>{timeDisplay}</div>
       </div>
     </div>
+  );
+}
+
+/* ═══════════════════════════════════════════
+   THEME MARQUEE CARD
+   ═══════════════════════════════════════════ */
+function ThemeMarqueeCard({ theme }: { theme: (typeof themes)[number] }) {
+  return (
+    <Link
+      href={`/themes/${theme.slug}`}
+      className="ps-banner group cursor-pointer block"
+    >
+      {/* Large semi-transparent theme watermark icon in bottom-right background */}
+      <span
+        className="material-symbols-outlined pointer-events-none select-none absolute -bottom-5 -right-5 text-[185px] sm:text-[225px] leading-none transition-all duration-500 group-hover:scale-110 z-0"
+        style={{ color: theme.color, opacity: 0.14 }}
+        aria-hidden="true"
+      >
+        {theme.icon}
+      </span>
+
+      {/* Front state: Clean Title */}
+      <div className="ps-front relative z-10">
+        <span
+          className="text-[10px] font-mono font-bold tracking-[0.18em] uppercase mb-2.5"
+          style={{ color: theme.color }}
+        >
+          Theme 0{theme.number}
+        </span>
+        <h3
+          style={{
+            fontFamily: "'Plus Jakarta Sans', sans-serif",
+            fontWeight: 800,
+            fontSize: 16,
+            lineHeight: 1.35,
+            color: '#e2e8f0',
+          }}
+          className="px-2 line-clamp-3 text-center"
+        >
+          {theme.title}
+        </h3>
+      </div>
+
+      {/* Hover state: Clean Centered Title + Short Description */}
+      <div className="ps-desc-container relative z-10">
+        <h3 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 800, fontSize: 15, lineHeight: 1.35, color: '#f8fafc', marginBottom: '0.45rem' }}>
+          {theme.shortTitle}
+        </h3>
+        <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 12.5, lineHeight: 1.55, color: '#94a3b8', marginBottom: '0.75rem' }}>
+          {theme.description}
+        </p>
+        <span className="text-[11px] font-mono font-bold text-cyan-400 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+          View Problem Statements →
+        </span>
+      </div>
+    </Link>
   );
 }
 
@@ -351,22 +407,17 @@ export default function Home() {
       {/* Session Expired Banner Notification */}
       {sessionExpiredNotice && (
         <div className="fixed top-24 left-1/2 -translate-x-1/2 z-50 max-w-lg w-[92%] bg-[#030712]/95 border border-amber-500/40 text-amber-200 backdrop-blur-2xl px-4 py-3.5 rounded-2xl shadow-[0_10px_35px_rgba(245,158,11,0.2)] flex items-center justify-between gap-3 animate-fadeIn">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
-              <span className="material-symbols-outlined text-lg">schedule</span>
-            </div>
-            <div>
-              <p className="text-xs font-bold text-white">Session Expired</p>
-              <p className="text-[11px] text-amber-200/80 font-mono">You have been safely returned to the home screen. Sign in anytime when ready.</p>
-            </div>
+          <div>
+            <p className="text-xs font-bold text-white">Session Expired</p>
+            <p className="text-[11px] text-amber-200/80 font-mono">You have been safely returned to the home screen. Sign in anytime when ready.</p>
           </div>
           <button
             type="button"
             onClick={() => setSessionExpiredNotice(false)}
-            className="text-white/40 hover:text-white p-1 rounded-lg hover:bg-white/10 transition-colors cursor-pointer shrink-0"
+            className="text-white/50 hover:text-white px-2 py-1 rounded-lg hover:bg-white/10 transition-colors cursor-pointer shrink-0 text-xs font-mono"
             title="Dismiss"
           >
-            <span className="material-symbols-outlined text-base">close</span>
+            ✕
           </button>
         </div>
       )}
@@ -401,7 +452,7 @@ export default function Home() {
                 { l: 'Problem Statements', id: 'problems' },
                 { l: 'Timeline', id: 'timeline' },
                 { l: 'Committee', id: 'committee' },
-                { l: 'Prizes', id: 'guests-prizes' },
+                { l: 'Prizes', id: 'prizes' },
                 { l: 'FAQ', id: 'faq' },
               ].map(n => (
                 <a
@@ -461,22 +512,22 @@ export default function Home() {
               {/* Top Row: Left Side (Text & CTAs) and Right Side (Large Stat Cards) */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-2 sm:pt-4 my-auto">
                 {/* Left Side: Big Bold Text & CTAs shifted upwards */}
-                <div className="lg:col-span-7 flex flex-col items-start text-left gap-3.5 sm:gap-4">
+                <div className="lg:col-span-7 flex flex-col items-start text-left gap-3.5 sm:gap-4 min-w-0">
                   {/* Pill badge */}
-                  <motion.div variants={fadeItem} className="inline-flex items-center px-3.5 py-1 rounded-full glass-card" style={{ boxShadow: 'none' }}>
-                    <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, fontWeight: 700, color: '#67e8f9', letterSpacing: '0.14em', textTransform: 'uppercase' }}>
+                  <motion.div variants={fadeItem} className="inline-flex items-center px-3 sm:px-3.5 py-1 rounded-full glass-card max-w-full" style={{ boxShadow: 'none' }}>
+                    <span className="text-[10px] sm:text-[11px] tracking-[0.1em] sm:tracking-[0.14em]" style={{ fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, color: '#67e8f9', textTransform: 'uppercase' }}>
                       VIT Chennai · Hostellite Hackathon
                     </span>
                   </motion.div>
 
                   {/* Massive Title */}
-                  <motion.div variants={fadeItem} className="flex flex-col">
-                    <h1 style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 900, letterSpacing: '-0.04em', lineHeight: 0.95, fontSize: 'clamp(3.2rem, 5.8vw, 6.4rem)' }} className="flex flex-col">
+                  <motion.div variants={fadeItem} className="flex flex-col max-w-full">
+                    <h1 style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 900, letterSpacing: '-0.04em', lineHeight: 0.95, fontSize: 'clamp(2.35rem, 8.2vw, 6.4rem)' }} className="flex flex-col">
                       <span className="text-white">SOLVE</span>
-                      <div className="flex items-center gap-3">
+                      <div className="flex flex-wrap items-baseline gap-x-2 sm:gap-x-3 gap-y-1">
                         <span className="bg-gradient-to-r from-cyan-400 via-sky-300 to-emerald-400 bg-clip-text" style={{ WebkitTextFillColor: 'transparent' }}>-A-</span>
                         <span className="text-white">THON</span>
-                        <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 14, fontWeight: 700, color: '#64748b', letterSpacing: '0.15em', marginLeft: 8 }} className="self-center">
+                        <span style={{ fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, color: '#64748b', letterSpacing: '0.15em' }} className="self-center text-xs sm:text-sm ml-1 sm:ml-2">
                           2026-27
                         </span>
                       </div>
@@ -484,15 +535,15 @@ export default function Home() {
                   </motion.div>
 
                   {/* Subtitle (24 hours!) */}
-                  <motion.p variants={fadeItem} className="max-w-xl" style={{ fontFamily: "'Inter', sans-serif", fontSize: 15, lineHeight: 1.6, color: '#94a3b8' }}>
+                  <motion.p variants={fadeItem} className="max-w-xl text-sm sm:text-[15px]" style={{ fontFamily: "'Inter', sans-serif", lineHeight: 1.6, color: '#94a3b8' }}>
                     VIT Chennai&apos;s premier hackathon exclusively for hostellites. 24 hours of nocturnal engineering, distributed systems, and real campus challenges.
                   </motion.p>
 
                   {/* CTAs */}
-                  <motion.div variants={fadeItem} className="flex flex-wrap items-center gap-3.5 pt-1">
+                  <motion.div variants={fadeItem} className="flex flex-wrap items-center gap-3 sm:gap-3.5 pt-1">
                     <Link
                       href={isAdmin ? "/admin" : user ? "/profile" : "/register"}
-                      className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-bold transition-all hover:scale-[1.03] active:scale-[0.98] text-sm sm:text-base"
+                      className="inline-flex items-center justify-center px-5 sm:px-7 py-3 sm:py-3.5 rounded-xl font-bold transition-all hover:scale-[1.03] active:scale-[0.98] text-sm sm:text-base"
                       style={{
                         background: isAdmin
                           ? 'linear-gradient(135deg, #a855f7 0%, #ec4899 100%)'
@@ -502,52 +553,35 @@ export default function Home() {
                         boxShadow: isAdmin ? '0 0 30px rgba(168,85,247,0.4)' : '0 0 30px rgba(56,189,248,0.35)',
                       }}
                     >
-                      {isAdmin ? (
-                        <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                          <circle cx="12" cy="10" r="3" />
-                        </svg>
-                      ) : (
-                        <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                          <circle cx="9" cy="7" r="4" />
-                          <polyline points="16 11 18 13 22 9" />
-                        </svg>
-                      )}
                       {isAdmin ? "Open Admin Portal" : user ? "Go to Dashboard" : "Register Now"}
                     </Link>
                     <a
                       href="#problems"
                       onClick={(e: any) => { e.preventDefault(); document.getElementById('problems')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}
-                      className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl glass-card font-semibold transition-all hover:scale-[1.02] text-sm sm:text-base text-slate-200"
+                      className="inline-flex items-center justify-center px-5 sm:px-7 py-3 sm:py-3.5 rounded-xl glass-card font-semibold transition-all hover:scale-[1.02] text-sm sm:text-base text-slate-200"
                       style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", boxShadow: 'none' }}
                     >
-                      <svg className="w-4 h-4 shrink-0 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                        <polyline points="4 17 10 11 4 5" />
-                        <line x1="12" y1="19" x2="20" y2="19" />
-                      </svg>
                       View Challenges
                     </a>
                   </motion.div>
                 </div>
 
                 {/* Right Side: Bigger, More Prominent Stat Cards */}
-                <div className="lg:col-span-5 grid grid-cols-2 gap-4 w-full max-w-[480px] mx-auto lg:ml-auto lg:mr-0">
+                <div className="lg:col-span-5 grid grid-cols-2 gap-3 sm:gap-4 w-full max-w-[480px] mx-auto lg:ml-auto lg:mr-0">
                   {[
-                    { icon: 'groups', val: `${Math.max(100, participantCount)}+`, label: 'Registered' },
-                    { icon: 'timer', val: '24h', label: 'Hackathon' },
-                    { icon: 'apartment', val: 'VIT', label: 'Chennai' },
-                    { icon: 'payments', val: '₹1L+', label: 'Prizes' },
+                    { val: `${Math.max(100, participantCount)}+`, label: 'Registered' },
+                    { val: '24h', label: 'Hackathon' },
+                    { val: 'VIT', label: 'Chennai' },
+                    { val: '₹1L+', label: 'Prizes' },
                   ].map((s) => (
                     <motion.div
                       variants={popCard}
                       key={s.label}
-                      className="glass-card card-pop rounded-2xl p-5 sm:p-6 flex flex-col items-center justify-center gap-2 bg-[#090e1a]/85 group"
+                      className="glass-card card-pop rounded-2xl p-5 sm:p-7 flex flex-col items-center justify-center gap-2 bg-[#090e1a]/85 group min-w-0"
                       style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.06), 0 8px 32px rgba(0,0,0,0.5)' }}
                     >
-                      <span className="material-symbols-outlined transition-transform group-hover:scale-110" style={{ fontSize: 32, color: '#38bdf8' }}>{s.icon}</span>
-                      <span style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 800, fontSize: 32, color: '#f1f5f9', letterSpacing: '-0.03em', lineHeight: 1 }}>{s.val}</span>
-                      <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, fontWeight: 700, color: '#64748b', letterSpacing: '0.14em', textTransform: 'uppercase' }}>{s.label}</span>
+                      <span className="text-2xl sm:text-[34px]" style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 800, color: '#f1f5f9', letterSpacing: '-0.03em', lineHeight: 1 }}>{s.val}</span>
+                      <span className="text-[10px] sm:text-[11px] tracking-[0.1em] sm:tracking-[0.14em]" style={{ fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>{s.label}</span>
                     </motion.div>
                   ))}
                 </div>
@@ -560,10 +594,10 @@ export default function Home() {
                 style={{ opacity: timerReady ? 1 : 0, transition: 'opacity 0.4s ease-in-out' }}
               >
                 {/* Centered 'Registration Ends in' header with glowing cyan lines beside it */}
-                <div className="w-full flex items-center justify-center gap-3 sm:gap-5 pb-2 px-2">
+                <div className="w-full flex items-center justify-center gap-2 sm:gap-5 pb-2 px-1 sm:px-2">
                   <div className="h-[1px] flex-1 max-w-[280px] sm:max-w-md bg-gradient-to-r from-transparent via-cyan-400/50 to-cyan-400 shadow-[0_0_10px_rgba(56,189,248,0.5)]" />
-                  <div className="flex items-center shrink-0 px-3 py-1 rounded-full bg-cyan-950/40 border border-cyan-500/30 backdrop-blur-md shadow-[0_0_15px_rgba(56,189,248,0.15)]">
-                    <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, fontWeight: 700, color: '#38bdf8', letterSpacing: '0.16em', textTransform: 'uppercase' }}>
+                  <div className="flex items-center shrink-0 px-2.5 sm:px-3 py-1 rounded-full bg-cyan-950/40 border border-cyan-500/30 backdrop-blur-md shadow-[0_0_15px_rgba(56,189,248,0.15)]">
+                    <span className="text-[9px] sm:text-[11px] tracking-[0.12em] sm:tracking-[0.16em]" style={{ fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, color: '#38bdf8', textTransform: 'uppercase' }}>
                       Registration Ends in
                     </span>
                   </div>
@@ -584,7 +618,7 @@ export default function Home() {
                 <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono font-bold tracking-wider uppercase mb-1">
                   <span>5 OFFICIAL TRACKS</span>
                 </div>
-                <motion.h2 variants={fadeItem} style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 900, fontSize: 'clamp(2.2rem, 5vw, 3.8rem)', color: '#f1f5f9', letterSpacing: '-0.03em' }}>
+                <motion.h2 variants={fadeItem} style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 900, fontSize: 'clamp(1.75rem, 5vw, 3.8rem)', color: '#f1f5f9', letterSpacing: '-0.03em' }}>
                   <Link href="/themes" className="text-inherit no-underline">Themes</Link> &amp; Problem Statements
                 </motion.h2>
                 <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, color: '#94a3b8', maxWidth: 640 }} className="mt-1">
@@ -596,111 +630,21 @@ export default function Home() {
             {/* Continuous Marquee Track (Smooth Continuous Infinite Roller, Right to Left) */}
             <motion.div variants={fadeItem} className="relative w-full overflow-hidden py-4">
               {/* Fade gradients at edges */}
-              <div className="absolute left-0 top-0 bottom-0 w-24 sm:w-48 z-10 pointer-events-none" style={{ background: 'linear-gradient(90deg, #030712, transparent)' }} />
-              <div className="absolute right-0 top-0 bottom-0 w-24 sm:w-48 z-10 pointer-events-none" style={{ background: 'linear-gradient(270deg, #030712, transparent)' }} />
+              <div className="absolute left-0 top-0 bottom-0 w-10 sm:w-24 md:w-48 z-10 pointer-events-none" style={{ background: 'linear-gradient(90deg, #030712, transparent)' }} />
+              <div className="absolute right-0 top-0 bottom-0 w-10 sm:w-24 md:w-48 z-10 pointer-events-none" style={{ background: 'linear-gradient(270deg, #030712, transparent)' }} />
 
               <div className="ps-marquee-track">
                 {/* Track Group 1 */}
                 <div className="flex gap-6 pr-6 shrink-0">
                   {[...themes, ...themes, ...themes].map((theme, i) => (
-                    <Link
-                      key={`track1-${theme.id}-${i}`}
-                      href={`/themes/${theme.slug}`}
-                      className="ps-banner group cursor-pointer block"
-                    >
-                      {/* Front state: Themed Large Icon + Title (Clean, Greyed-out square banner) */}
-                      <div className="ps-front">
-                        <div
-                          className="w-20 h-20 rounded-2xl flex items-center justify-center transition-transform group-hover:scale-105 mb-3"
-                          style={{
-                            background: 'rgba(255, 255, 255, 0.03)',
-                            border: '1px solid rgba(255, 255, 255, 0.08)',
-                            boxShadow: '0 8px 24px rgba(0,0,0,0.5)',
-                          }}
-                        >
-                          <span className="material-symbols-outlined text-5xl text-slate-400 group-hover:text-cyan-300 transition-colors">
-                            {theme.icon}
-                          </span>
-                        </div>
-                        <h3
-                          style={{
-                            fontFamily: "'Plus Jakarta Sans', sans-serif",
-                            fontWeight: 800,
-                            fontSize: 16,
-                            lineHeight: 1.35,
-                            color: '#e2e8f0',
-                          }}
-                          className="px-2 line-clamp-3 text-center"
-                        >
-                          {theme.title}
-                        </h3>
-                      </div>
-
-                      {/* Hover state: Clean Centered Title + Short Description */}
-                      <div className="ps-desc-container">
-                        <h3 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 800, fontSize: 15, lineHeight: 1.35, color: '#f8fafc', marginBottom: '0.45rem' }}>
-                          {theme.shortTitle}
-                        </h3>
-                        <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 12.5, lineHeight: 1.55, color: '#94a3b8', marginBottom: '0.75rem' }}>
-                          {theme.description}
-                        </p>
-                        <span className="text-[11px] font-mono font-bold text-cyan-400 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                          View Problem Statements →
-                        </span>
-                      </div>
-                    </Link>
+                    <ThemeMarqueeCard key={`track1-${theme.id}-${i}`} theme={theme} />
                   ))}
                 </div>
 
                 {/* Track Group 2 (Identical Clone for 100% Seamless Continuous Roller Loop) */}
                 <div className="flex gap-6 pr-6 shrink-0" aria-hidden="true">
                   {[...themes, ...themes, ...themes].map((theme, i) => (
-                    <Link
-                      key={`track2-${theme.id}-${i}`}
-                      href={`/themes/${theme.slug}`}
-                      className="ps-banner group cursor-pointer block"
-                    >
-                      {/* Front state: Themed Large Icon + Title (Clean, Greyed-out square banner) */}
-                      <div className="ps-front">
-                        <div
-                          className="w-20 h-20 rounded-2xl flex items-center justify-center transition-transform group-hover:scale-105 mb-3"
-                          style={{
-                            background: 'rgba(255, 255, 255, 0.03)',
-                            border: '1px solid rgba(255, 255, 255, 0.08)',
-                            boxShadow: '0 8px 24px rgba(0,0,0,0.5)',
-                          }}
-                        >
-                          <span className="material-symbols-outlined text-5xl text-slate-400 group-hover:text-cyan-300 transition-colors">
-                            {theme.icon}
-                          </span>
-                        </div>
-                        <h3
-                          style={{
-                            fontFamily: "'Plus Jakarta Sans', sans-serif",
-                            fontWeight: 800,
-                            fontSize: 16,
-                            lineHeight: 1.35,
-                            color: '#e2e8f0',
-                          }}
-                          className="px-2 line-clamp-3 text-center"
-                        >
-                          {theme.title}
-                        </h3>
-                      </div>
-
-                      {/* Hover state: Clean Centered Title + Short Description */}
-                      <div className="ps-desc-container">
-                        <h3 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 800, fontSize: 15, lineHeight: 1.35, color: '#f8fafc', marginBottom: '0.45rem' }}>
-                          {theme.shortTitle}
-                        </h3>
-                        <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 12.5, lineHeight: 1.55, color: '#94a3b8', marginBottom: '0.75rem' }}>
-                          {theme.description}
-                        </p>
-                        <span className="text-[11px] font-mono font-bold text-cyan-400 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                          View Problem Statements →
-                        </span>
-                      </div>
-                    </Link>
+                    <ThemeMarqueeCard key={`track2-${theme.id}-${i}`} theme={theme} />
                   ))}
                 </div>
               </div>
@@ -843,12 +787,12 @@ export default function Home() {
                         {/* Milestone Card (Embedded via foreignObject for pixel-perfect responsiveness) */}
                         <foreignObject
                           x={m.x - 95}
-                          y={isUp ? pinTargetY - 118 : pinTargetY + 14}
+                          y={isUp ? pinTargetY - 92 : pinTargetY + 14}
                           width="190"
-                          height="115"
+                          height="88"
                         >
                           <div
-                            className="w-full flex flex-col items-center text-center p-2.5 rounded-xl card-pop transition-all"
+                            className="w-full flex flex-col items-center justify-center text-center px-3 py-3 rounded-xl card-pop transition-all"
                             style={{
                               background: 'rgba(8, 12, 24, 0.92)',
                               border: `1px solid ${m.color}45`,
@@ -856,24 +800,14 @@ export default function Home() {
                               boxShadow: `0 8px 30px rgba(0,0,0,0.7), 0 0 20px ${m.color}25`,
                             }}
                           >
-                            {/* Icon Badge */}
-                            <div
-                              className="w-7 h-7 rounded-lg flex items-center justify-center mb-1 shrink-0"
-                              style={{ background: `${m.color}25`, border: `1px solid ${m.color}60` }}
-                            >
-                              <span className="material-symbols-outlined" style={{ fontSize: 16, color: m.color }}>
-                                {m.icon}
-                              </span>
-                            </div>
-
                             {/* Date Badge */}
-                            <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 9.5, fontWeight: 700, color: m.color, letterSpacing: '0.06em' }}>
+                            <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10, fontWeight: 700, color: m.color, letterSpacing: '0.06em' }}>
                               {m.time}
                             </span>
 
                             {/* Milestone Title */}
                             <span
-                              className="font-bold text-slate-100 text-[12px] leading-tight mt-0.5 line-clamp-2"
+                              className="font-bold text-slate-100 text-[12.5px] leading-tight mt-1 line-clamp-2"
                               style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
                             >
                               {m.title}
@@ -899,16 +833,14 @@ export default function Home() {
                     <div key={i} className="relative flex flex-col gap-1.5 glass-card card-pop p-4 rounded-xl">
                       {/* Node circle on the line */}
                       <div
-                        className="absolute -left-[30px] top-4 w-[24px] h-[24px] rounded-full flex items-center justify-center"
+                        className="absolute -left-[26px] top-5 w-[16px] h-[16px] rounded-full flex items-center justify-center"
                         style={{
                           background: '#030712',
                           border: `2px solid ${item.color}`,
                           boxShadow: `0 0 12px ${item.color}60`,
                         }}
                       >
-                        <span className="material-symbols-outlined" style={{ fontSize: 13, color: item.color }}>
-                          {item.icon}
-                        </span>
+                        <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: item.color }} />
                       </div>
 
                       <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10, fontWeight: 700, color: item.color }}>
@@ -1023,8 +955,8 @@ export default function Home() {
                   </p>
                   <div className="flex flex-wrap items-center gap-4 pt-1">
                     {chiefGuest.highlights.map(b => (
-                      <div key={b.text} className="flex items-center gap-1.5" style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: '#e2e8f0' }}>
-                        <span className="material-symbols-outlined" style={{ fontSize: 17, color: b.color }}>{b.icon}</span>
+                      <div key={b.text} className="flex items-center gap-2" style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: '#e2e8f0' }}>
+                        <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: b.color }} />
                         {b.text}
                       </div>
                     ))}
@@ -1033,7 +965,7 @@ export default function Home() {
               </motion.div>
 
               {/* Cash Prizes */}
-              <div className="flex flex-col gap-8">
+              <div id="prizes" className="flex flex-col gap-8 scroll-mt-24">
                 <div className="flex flex-col items-center text-center gap-2">
                   <motion.span variants={fadeItem} style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10, fontWeight: 700, color: '#38bdf8', letterSpacing: '0.2em', textTransform: 'uppercase' }}>
                     Bounties & Recognition
@@ -1047,31 +979,52 @@ export default function Home() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                  {prizes.tiers.map(tier => (
-                    <motion.div
-                      key={tier.rank}
-                      variants={popCard}
-                      className={`glass-card card-pop rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-4 relative overflow-hidden ${tier.order} ${tier.rank.includes('1ST') ? 'border-cyan-400/30' : ''}`}
-                      style={{
-                        boxShadow: tier.rank.includes('1ST')
-                          ? '0 0 60px rgba(56,189,248,0.12), 0 8px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.08)'
-                          : undefined
-                      }}
-                    >
-                      {tier.rank.includes('1ST') && (
-                        <div className="absolute -top-10 -right-10 w-28 h-28 rounded-full bg-cyan-400/10 blur-2xl pointer-events-none" />
-                      )}
-                      <div className="relative z-10 flex flex-col gap-3">
-                        <div className="flex items-center justify-between">
-                          <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10, fontWeight: 700, color: tier.color }}>{tier.rank}</span>
-                          <span className="material-symbols-outlined" style={{ fontSize: tier.rank.includes('1ST') ? 26 : 22, color: tier.color }}>{tier.icon}</span>
+                  {prizes.tiers.map(tier => {
+                    const isFirst = tier.rank.includes('1ST');
+                    const isSecond = tier.rank.includes('2ND');
+                    const medalStyle = isFirst
+                      ? {
+                          background: 'linear-gradient(135deg, rgba(250, 204, 21, 0.24) 0%, rgba(202, 138, 4, 0.12) 50%, rgba(15, 23, 42, 0.88) 100%)',
+                          borderColor: 'rgba(250, 204, 21, 0.38)',
+                          boxShadow: '0 0 55px rgba(250, 204, 21, 0.14), 0 8px 40px rgba(0,0,0,0.45), inset 0 1px 0 rgba(254, 240, 138, 0.22)',
+                          labelColor: '#fde047',
+                        }
+                      : isSecond
+                        ? {
+                            background: 'linear-gradient(135deg, rgba(226, 232, 240, 0.22) 0%, rgba(148, 163, 184, 0.11) 50%, rgba(15, 23, 42, 0.88) 100%)',
+                            borderColor: 'rgba(203, 213, 225, 0.34)',
+                            boxShadow: '0 0 45px rgba(203, 213, 225, 0.10), 0 8px 40px rgba(0,0,0,0.45), inset 0 1px 0 rgba(241, 245, 249, 0.2)',
+                            labelColor: '#e2e8f0',
+                          }
+                        : {
+                            background: 'linear-gradient(135deg, rgba(205, 127, 50, 0.26) 0%, rgba(154, 52, 18, 0.13) 50%, rgba(15, 23, 42, 0.88) 100%)',
+                            borderColor: 'rgba(217, 119, 6, 0.36)',
+                            boxShadow: '0 0 45px rgba(205, 127, 50, 0.12), 0 8px 40px rgba(0,0,0,0.45), inset 0 1px 0 rgba(253, 186, 116, 0.18)',
+                            labelColor: '#fdba74',
+                          };
+
+                    return (
+                      <motion.div
+                        key={tier.rank}
+                        variants={popCard}
+                        className={`glass-card card-pop rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-4 relative overflow-hidden ${tier.order}`}
+                        style={{
+                          background: medalStyle.background,
+                          borderColor: medalStyle.borderColor,
+                          boxShadow: medalStyle.boxShadow,
+                        }}
+                      >
+                        <div className="relative z-10 flex flex-col gap-3">
+                          <div className="flex items-center justify-between">
+                            <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10, fontWeight: 700, color: medalStyle.labelColor }}>{tier.rank}</span>
+                          </div>
+                          <div style={{ fontFamily: "'Outfit', sans-serif", fontWeight: isFirst ? 900 : 800, fontSize: isFirst ? 44 : 36, color: '#f1f5f9', letterSpacing: '-0.04em' }}>
+                            {tier.amount}
+                          </div>
                         </div>
-                        <div style={{ fontFamily: "'Outfit', sans-serif", fontWeight: tier.rank.includes('1ST') ? 900 : 800, fontSize: tier.rank.includes('1ST') ? 44 : 36, color: '#f1f5f9', letterSpacing: '-0.04em' }}>
-                          {tier.amount}
-                        </div>
-                      </div>
-                    </motion.div>
-                  ))}
+                      </motion.div>
+                    );
+                  })}
                 </div>
 
                 {/* Certificate & Resume Enhancement Card */}
@@ -1084,16 +1037,14 @@ export default function Home() {
                   }}
                 >
                   <div className="absolute top-0 right-0 w-64 h-full bg-cyan-400/5 blur-3xl pointer-events-none" />
-                  <div className="flex items-center gap-4 relative z-10 w-full sm:w-auto">
-                    <div className="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center shrink-0 text-cyan-400 shadow-[0_0_20px_rgba(56,189,248,0.2)]">
-                      <span className="material-symbols-outlined text-2xl">workspace_premium</span>
-                    </div>
-                    <div className="flex flex-col gap-0.5 text-center sm:text-left">
+                  <div className="relative z-10 w-full sm:w-auto min-w-0">
+                    <div className="flex flex-col gap-0.5 text-center sm:text-left min-w-0">
                       <span
+                        className="break-words"
                         style={{
                           fontFamily: "'Plus Jakarta Sans', sans-serif",
                           fontWeight: 700,
-                          fontSize: 'clamp(0.95rem, 1.8vw, 1.12rem)',
+                          fontSize: 'clamp(0.92rem, 1.8vw, 1.12rem)',
                           color: '#f8fafc',
                           lineHeight: 1.45,
                         }}
@@ -1125,7 +1076,7 @@ export default function Home() {
                   style={{
                     fontFamily: "'Outfit', sans-serif",
                     fontWeight: 900,
-                    fontSize: 'clamp(2rem, 4vw, 3.2rem)',
+                    fontSize: 'clamp(1.65rem, 4vw, 3.2rem)',
                     color: '#f1f5f9',
                     letterSpacing: '-0.03em',
                   }}
@@ -1164,7 +1115,7 @@ export default function Home() {
                       <button
                         type="button"
                         onClick={() => setOpenFaq(isOpen ? null : faq.id)}
-                        className="w-full px-6 py-5 sm:py-6 flex items-center justify-between text-left cursor-pointer gap-4"
+                        className="w-full px-4 sm:px-6 py-4 sm:py-6 flex items-center justify-between text-left cursor-pointer gap-3 sm:gap-4"
                         aria-expanded={isOpen}
                       >
                         <span
@@ -1190,7 +1141,7 @@ export default function Home() {
                             transition={{ duration: 0.25, ease: 'easeInOut' }}
                             className="overflow-hidden"
                           >
-                            <div className="px-6 pb-6 pt-1 border-t border-white/[0.04]">
+                            <div className="px-4 sm:px-6 pb-5 sm:pb-6 pt-1 border-t border-white/[0.04]">
                               <p
                                 style={{
                                   fontFamily: "'Inter', sans-serif",
@@ -1257,7 +1208,7 @@ export default function Home() {
         >
           {/* Bigger card: consistent uniform size for all cards */}
           <div
-            className="relative w-full max-w-[680px] h-[480px] sm:h-[500px] glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between border border-cyan-500/35 shadow-[0_0_60px_rgba(56,189,248,0.2)] bg-[#0a0f1d]/95 backdrop-blur-2xl overflow-hidden"
+            className="relative w-full max-w-[680px] max-h-[85vh] h-auto sm:h-[500px] glass-card rounded-3xl p-4 sm:p-8 flex flex-col justify-between border border-cyan-500/35 shadow-[0_0_60px_rgba(56,189,248,0.2)] bg-[#0a0f1d]/95 backdrop-blur-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
             style={{ boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.9), 0 0 45px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.12)' }}
           >
@@ -1265,10 +1216,10 @@ export default function Home() {
             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-28 bg-cyan-500/10 blur-3xl pointer-events-none" />
 
             {/* Top Bar: Track Badge + Download Poster Button */}
-            <div className="flex items-center justify-between pb-4 border-b border-white/10 relative z-10 shrink-0">
-              <div className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-cyan-950/60 border border-cyan-500/30">
-                <span className="material-symbols-outlined text-cyan-400 text-lg">{activeModalPS.icon}</span>
-                <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, fontWeight: 700, color: '#38bdf8', letterSpacing: '0.15em', textTransform: 'uppercase' }}>
+            <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3 sm:pb-4 border-b border-white/10 relative z-10 shrink-0">
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-950/60 border border-cyan-500/30 max-w-full">
+                <span className="material-symbols-outlined text-cyan-400 text-base sm:text-lg shrink-0">{activeModalPS.icon}</span>
+                <span className="text-[10px] sm:text-[11px] tracking-[0.1em] sm:tracking-[0.15em] break-words" style={{ fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, color: '#38bdf8', textTransform: 'uppercase' }}>
                   {activeModalPS.track}
                 </span>
               </div>
@@ -1276,7 +1227,7 @@ export default function Home() {
               <a
                 href={getPosterUrl(activeModalPS.id)}
                 download={`Solve-A-Thon-2026-${activeModalPS.id}-Poster.${getPosterUrl(activeModalPS.id).split('.').pop()}`}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-mono text-xs font-bold transition-all shadow-md shadow-cyan-500/20 group cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-mono text-[11px] sm:text-xs font-bold transition-all shadow-md shadow-cyan-500/20 group cursor-pointer"
                 title="Download Infographic Poster"
               >
                 <span className="material-symbols-outlined text-sm group-hover:translate-y-0.5 transition-transform">
@@ -1317,7 +1268,7 @@ export default function Home() {
             </div>
 
             {/* Footer Row */}
-            <div className="pt-4 mt-2 border-t border-white/10 flex items-center justify-between relative z-10 shrink-0">
+            <div className="pt-4 mt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 relative z-10 shrink-0">
               <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: '#64748b', letterSpacing: '0.1em' }}>
                 SOLVE-A-THON · VIT CHENNAI
               </span>

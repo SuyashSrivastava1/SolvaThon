@@ -36,7 +36,7 @@ export default function ThemePage({ params }: PageProps) {
   };
 
   return (
-    <div className="min-h-screen bg-[#030712] relative text-white font-sans selection:bg-cyan-500/30 py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#030712] relative text-white font-sans selection:bg-cyan-500/30 py-8 sm:py-12 px-4 sm:px-6 lg:px-8 overflow-x-hidden">
       <div className="container mx-auto max-w-4xl relative z-10 space-y-8">
         {/* Navigation */}
         <div className="border-b border-white/10 pb-4 flex items-center justify-between">
@@ -57,7 +57,7 @@ export default function ThemePage({ params }: PageProps) {
         </div>
 
         {/* Theme Header */}
-        <div className="bg-white/[0.02] border border-white/10 rounded-2xl p-6 sm:p-8 space-y-3">
+        <div className="bg-white/[0.02] border border-white/10 rounded-2xl p-5 sm:p-8 space-y-3 min-w-0">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono font-bold uppercase tracking-wider">
             <span>THEME {theme.number}</span>
           </div>
@@ -97,7 +97,7 @@ export default function ThemePage({ params }: PageProps) {
                 <div
                   key={ps.id}
                   id={ps.id.toLowerCase()}
-                  className="bg-white/[0.02] border border-white/10 hover:border-cyan-500/30 rounded-2xl p-6 sm:p-8 space-y-5 transition-all shadow-lg relative group"
+                  className="bg-white/[0.02] border border-white/10 hover:border-cyan-500/30 rounded-2xl p-4 sm:p-8 space-y-5 transition-all shadow-lg relative group min-w-0"
                 >
                   {/* Top Bar with Badges and Download Buttons */}
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/5 pb-3">
@@ -204,12 +204,12 @@ export default function ThemePage({ params }: PageProps) {
           <a
             href={`/docs/Theme_${theme.number}.docx`}
             download={`Theme_${theme.number}.docx`}
-            className="px-8 py-4 bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 hover:from-cyan-400 hover:via-blue-500 hover:to-indigo-500 text-white font-mono text-xs font-bold uppercase tracking-wider rounded-2xl transition-all shadow-xl shadow-cyan-500/25 flex items-center gap-3 cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
+            className="px-5 sm:px-8 py-3.5 sm:py-4 bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 hover:from-cyan-400 hover:via-blue-500 hover:to-indigo-500 text-white font-mono text-xs font-bold uppercase tracking-wider rounded-2xl transition-all shadow-xl shadow-cyan-500/25 flex items-center justify-center text-center gap-2.5 sm:gap-3 cursor-pointer hover:scale-[1.02] active:scale-[0.98] max-w-full"
           >
-            <span className="material-symbols-outlined text-lg">download</span>
+            <span className="material-symbols-outlined text-lg shrink-0">download</span>
             <span>{`Download Official Theme ${theme.number} Dossier (.docx)`}</span>
           </a>
-          <p className="text-[11px] font-mono text-slate-400">
+          <p className="text-[11px] font-mono text-slate-400 text-center">
             Includes Theme Rationale, Statement Index, and complete Problem Statement specifications in official format.
           </p>
         </div>
@@ -222,11 +222,11 @@ export default function ThemePage({ params }: PageProps) {
           onClick={() => setPreviewPoster(null)}
         >
           <div
-            className="relative max-w-4xl max-h-[92vh] w-full bg-[#0a0f1d] border border-cyan-500/30 rounded-3xl p-6 flex flex-col gap-4 overflow-hidden shadow-2xl"
+            className="relative max-w-4xl max-h-[92vh] w-full bg-[#0a0f1d] border border-cyan-500/30 rounded-3xl p-4 sm:p-6 flex flex-col gap-4 overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="flex items-center justify-between pb-3 border-b border-white/10 shrink-0">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/10 shrink-0">
               <div>
                 <div className="flex items-center gap-2">
                   <span className="font-mono text-xs font-bold text-cyan-400">

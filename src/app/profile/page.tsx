@@ -345,10 +345,7 @@ export default function ProfilePage() {
   if (fetchError) {
     return (
       <div className="min-h-screen bg-[#030712] flex flex-col items-center justify-center text-white px-4">
-        <div className="max-w-md w-full bg-white/[0.04] border border-white/10 p-8 rounded-3xl backdrop-blur-2xl text-center space-y-5 shadow-2xl">
-          <div className="w-14 h-14 mx-auto rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
-            <span className="material-symbols-outlined text-3xl">warning</span>
-          </div>
+        <div className="max-w-md w-full bg-white/[0.04] border border-white/10 p-6 sm:p-8 rounded-3xl backdrop-blur-2xl text-center space-y-5 shadow-2xl">
           <div>
             <h2 className="text-xl font-bold text-white mb-1">Profile Data Unavailable</h2>
             <p className="text-white/60 text-xs leading-relaxed">{fetchError}</p>
@@ -385,7 +382,7 @@ export default function ProfilePage() {
   const isFinalActive = teamData.submissionPhase === "FINAL";
 
   return (
-    <div className="min-h-screen bg-[#030712] relative text-white font-sans selection:bg-cyan-500/30 py-12 px-4 md:px-8">
+    <div className="min-h-screen bg-[#030712] relative text-white font-sans selection:bg-cyan-500/30 py-8 sm:py-12 px-4 md:px-8 overflow-x-hidden">
       {/* Background Ambience */}
       <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5 pointer-events-none"></div>
       <div className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-cyan-500/10 rounded-full blur-[140px] pointer-events-none"></div>
@@ -395,16 +392,14 @@ export default function ProfilePage() {
 
         {/* Navigation & Header */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6">
-          <Link href="/" className="inline-flex items-center gap-2 text-sm text-cyan-400 hover:text-cyan-300 transition-colors">
-            <span className="material-symbols-outlined text-lg">arrow_back</span>
-            Back to Portal
+          <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-cyan-400 hover:text-cyan-300 transition-colors">
+            ← Back to Portal
           </Link>
           <div className="flex items-center gap-3">
             <button
               onClick={handleSignOut}
-              className="px-4 py-2 bg-white/10 hover:bg-red-500/20 hover:text-red-300 text-white/80 rounded-xl text-xs font-semibold transition-all border border-transparent hover:border-red-500/30 flex items-center gap-1.5 cursor-pointer"
+              className="px-4 py-2 bg-white/10 hover:bg-red-500/20 hover:text-red-300 text-white/80 rounded-xl text-xs font-semibold transition-all border border-transparent hover:border-red-500/30 cursor-pointer"
             >
-              <span className="material-symbols-outlined text-sm">logout</span>
               Sign Out
             </button>
           </div>
@@ -413,18 +408,13 @@ export default function ProfilePage() {
         {/* Global Phase Notification Banner */}
         {isFinalActive && (
           <div className="p-4 md:p-5 rounded-2xl bg-gradient-to-r from-emerald-500/20 via-teal-500/10 to-cyan-500/20 border border-emerald-500/40 backdrop-blur-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xl shadow-emerald-500/10">
-            <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 shrink-0">
-                <span className="material-symbols-outlined text-2xl">rocket_launch</span>
-              </div>
-              <div>
-                <h4 className="font-bold text-sm text-white">Stage 2: Final Project Submission Phase is Live!</h4>
-                <p className="text-xs text-white/70">
-                  Phase 2 has been activated. Please submit your final documentation and repository code below.
-                </p>
-              </div>
+            <div>
+              <h4 className="font-bold text-sm text-white">Stage 2: Final Project Submission Phase is Live!</h4>
+              <p className="text-xs text-white/70">
+                Phase 2 has been activated. Please submit your final documentation and repository code below.
+              </p>
             </div>
-            <span className="px-3.5 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 font-mono text-xs font-bold uppercase tracking-wider">
+            <span className="px-3.5 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 font-mono text-xs font-bold uppercase tracking-wider shrink-0">
               STAGE 2 ACTIVE
             </span>
           </div>
@@ -432,14 +422,14 @@ export default function ProfilePage() {
 
         {/* Participant Identification Pass */}
         {participant && (
-          <div className="bg-white/[0.03] border border-white/10 rounded-3xl p-6 md:p-8 backdrop-blur-2xl shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative overflow-hidden">
-            <div className="space-y-4 w-full">
+          <div className="bg-white/[0.03] border border-white/10 rounded-3xl p-5 sm:p-6 md:p-8 backdrop-blur-2xl shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative overflow-hidden">
+            <div className="space-y-4 w-full min-w-0">
               <div className="border-b border-white/10 pb-4">
                 <div className="text-[11px] font-mono text-cyan-400 uppercase tracking-widest">OFFICIAL PARTICIPANT BADGE</div>
-                <div className="flex items-center gap-2 mt-0.5">
-                  <h1 className="text-2xl md:text-3xl font-black text-white">{participant.fullName}</h1>
+                <div className="flex flex-wrap items-center gap-2 mt-0.5">
+                  <h1 className="text-xl sm:text-2xl md:text-3xl font-black text-white break-words">{participant.fullName}</h1>
                   {participant.gender && (
-                    <span className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded-full border ${participant.gender === "Female"
+                    <span className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded-full border shrink-0 ${participant.gender === "Female"
                       ? "bg-pink-500/10 border-pink-500/30 text-pink-300"
                       : "bg-cyan-500/10 border-cyan-500/30 text-cyan-300"
                       }`}>
@@ -447,7 +437,7 @@ export default function ProfilePage() {
                     </span>
                   )}
                 </div>
-                <p className="text-xs font-mono text-white/50">{participant.emailId}</p>
+                <p className="text-xs font-mono text-white/50 break-all">{participant.emailId}</p>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-1">
@@ -477,7 +467,7 @@ export default function ProfilePage() {
           <div className="space-y-10">
 
             {/* Active Team Cluster Card */}
-            <div className="bg-gradient-to-br from-blue-950/30 via-cyan-950/10 to-slate-900/40 border border-cyan-500/30 rounded-3xl p-6 md:p-8 shadow-2xl backdrop-blur-2xl space-y-6">
+            <div className="bg-gradient-to-br from-blue-950/30 via-cyan-950/10 to-slate-900/40 border border-cyan-500/30 rounded-3xl p-5 sm:p-6 md:p-8 shadow-2xl backdrop-blur-2xl space-y-6">
               <div className="flex flex-col md:flex-row justify-between items-start md:items-center pb-6 border-b border-white/10 gap-4">
                 <div className="space-y-1">
                   <div className="inline-flex items-center text-xs font-mono text-cyan-400 uppercase tracking-widest font-semibold">
@@ -503,12 +493,10 @@ export default function ProfilePage() {
                               setTimeout(() => setCopiedCode(false), 2000);
                             }
                           }}
-                          className="p-1 rounded-lg bg-white/5 hover:bg-cyan-500/20 text-white/60 hover:text-cyan-300 border border-white/10 hover:border-cyan-500/30 transition-all cursor-pointer"
+                          className="px-2 py-0.5 rounded-lg bg-white/5 hover:bg-cyan-500/20 text-white/70 hover:text-cyan-300 border border-white/10 hover:border-cyan-500/30 transition-all cursor-pointer text-[10px] font-mono uppercase"
                           title="Copy Team Code"
                         >
-                          <span className="material-symbols-outlined text-sm block">
-                            {copiedCode ? "check" : "content_copy"}
-                          </span>
+                          {copiedCode ? "Copied" : "Copy"}
                         </button>
                       </div>
                       <p className="text-[10px] text-white/40 font-mono">
@@ -537,25 +525,22 @@ export default function ProfilePage() {
                       setTeamActionMsg("");
                       setLeaveModal(true);
                     }}
-                    className="px-4 py-3.5 rounded-2xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 hover:border-red-500/50 text-red-300 font-mono text-xs font-bold transition-all flex items-center gap-2 cursor-pointer shadow-lg shrink-0"
+                    className="px-4 py-3.5 rounded-2xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 hover:border-red-500/50 text-red-300 font-mono text-xs font-bold transition-all cursor-pointer shadow-lg shrink-0"
                     title="Leave this team"
                   >
-                    <span className="material-symbols-outlined text-base">logout</span>
-                    <span>Leave Team</span>
+                    Leave Team
                   </button>
                 </div>
               </div>
 
               {/* Status messages for team actions */}
               {teamActionMsg && (
-                <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-mono flex items-center gap-2">
-                  <span className="material-symbols-outlined text-base">check_circle</span>
+                <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-mono">
                   <span>{teamActionMsg}</span>
                 </div>
               )}
               {teamActionError && (
-                <div className="p-3.5 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs font-mono flex items-center gap-2">
-                  <span className="material-symbols-outlined text-base">error</span>
+                <div className="p-3.5 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs font-mono">
                   <span>{teamActionError}</span>
                 </div>
               )}
@@ -590,10 +575,10 @@ export default function ProfilePage() {
                           setTeamActionMsg("");
                           setKickModal({ open: true, member: m });
                         }}
-                        className="p-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/25 border border-red-500/20 hover:border-red-500/40 text-red-400 hover:text-red-300 transition-all shrink-0 cursor-pointer ml-2"
+                        className="px-2 py-1 rounded-lg bg-red-500/10 hover:bg-red-500/25 border border-red-500/20 hover:border-red-500/40 text-red-400 hover:text-red-300 transition-all shrink-0 cursor-pointer ml-2 text-[10px] font-mono"
                         title={`Remove ${m.name} from team`}
                       >
-                        <span className="material-symbols-outlined text-sm block">person_remove</span>
+                        ✕
                       </button>
                     )}
                   </div>
@@ -674,9 +659,8 @@ export default function ProfilePage() {
 
                     <div className="flex items-center justify-end pt-3 border-t border-white/5">
                       {isPhase1Locked ? (
-                        <div className="px-5 py-2.5 bg-white/5 border border-white/10 text-white/40 font-mono text-xs rounded-xl flex items-center gap-2 cursor-not-allowed">
-                          <span className="material-symbols-outlined text-sm">lock</span>
-                          <span>Track Locked with Idea Submission</span>
+                        <div className="px-5 py-2.5 bg-white/5 border border-white/10 text-white/40 font-mono text-xs rounded-xl cursor-not-allowed">
+                          Track Locked with Idea Submission
                         </div>
                       ) : (
                         <button
@@ -718,53 +702,41 @@ export default function ProfilePage() {
                   {isPhase1Locked && (
                     <div className="space-y-3">
                       <div className="p-4 md:p-5 bg-amber-500/10 border border-amber-500/30 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono shadow-lg shadow-amber-500/5">
-                        <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-300 shrink-0">
-                            <span className="material-symbols-outlined text-2xl">lock</span>
-                          </div>
-                          <div>
-                            <span className="font-bold text-white text-sm block">Stage 1 Submission Locked</span>
-                            <span className="text-white/70">
-                              Recorded on {new Date(teamData.team.submittedAt).toLocaleString()}. Submissions are locked and cannot be edited.
-                            </span>
-                          </div>
+                        <div>
+                          <span className="font-bold text-white text-sm block">Stage 1 Submission Locked</span>
+                          <span className="text-white/70">
+                            Recorded on {new Date(teamData.team.submittedAt).toLocaleString()}. Submissions are locked and cannot be edited.
+                          </span>
                         </div>
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
                           {submission.pptUrl && (
                             <a
                               href={submission.pptUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="px-3 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 font-mono text-xs font-bold transition-all flex items-center gap-1"
+                              className="px-3 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 font-mono text-xs font-bold transition-all"
                             >
-                              <span className="material-symbols-outlined text-sm">open_in_new</span>
-                              <span>View Slides ↗</span>
+                              View Slides ↗
                             </a>
                           )}
                           <span className="px-3 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 font-mono text-xs font-bold uppercase shrink-0 border border-amber-500/30">
-                            🔒 Locked
+                            Locked
                           </span>
                         </div>
                       </div>
-                      <p className="text-[11px] text-amber-300/80 font-mono bg-amber-500/5 border border-amber-500/20 p-3 rounded-xl flex items-center gap-2">
-                        <span className="material-symbols-outlined text-base text-amber-400">info</span>
-                        <span>Your team&apos;s submission is locked and cannot be changed. Please contact the hackathon administration if you require assistance.</span>
+                      <p className="text-[11px] text-amber-300/80 font-mono bg-amber-500/5 border border-amber-500/20 p-3 rounded-xl">
+                        Your team&apos;s submission is locked and cannot be changed. Please contact the hackathon administration if you require assistance.
                       </p>
                     </div>
                   )}
 
                   {isPhase1UnlockedByAdmin && (
                     <div className="p-4 md:p-5 bg-cyan-500/10 border border-cyan-500/30 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono shadow-lg shadow-cyan-500/10">
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-300 shrink-0">
-                          <span className="material-symbols-outlined text-2xl">lock_open</span>
-                        </div>
-                        <div>
-                          <span className="font-bold text-white text-sm block">🔓 Submission Unlocked</span>
-                          <span className="text-cyan-200/80">
-                            Your submission page has been unlocked. You can now update your presentation link and abstract. Note: Submitting will lock your changes again.
-                          </span>
-                        </div>
+                      <div>
+                        <span className="font-bold text-white text-sm block">Submission Unlocked</span>
+                        <span className="text-cyan-200/80">
+                          Your submission page has been unlocked. You can now update your presentation link and abstract. Note: Submitting will lock your changes again.
+                        </span>
                       </div>
                       <span className="px-3.5 py-1.5 rounded-lg bg-cyan-500/20 text-cyan-300 font-mono text-xs font-bold uppercase shrink-0 border border-cyan-500/40">
                         UNLOCKED FOR EDITING
@@ -783,30 +755,28 @@ export default function ProfilePage() {
                           type="button"
                           disabled={currentPS?.mode === "software"}
                           onClick={() => setImplementationType("Hardware")}
-                          className={`py-2.5 px-4 rounded-xl font-mono text-xs font-bold border transition-all flex items-center justify-center gap-2 ${implementationType === "Hardware"
+                          className={`py-2.5 px-4 rounded-xl font-mono text-xs font-bold border transition-all flex items-center justify-center ${implementationType === "Hardware"
                             ? "bg-amber-500/20 border-amber-500 text-amber-300 shadow-lg shadow-amber-500/10 ring-1 ring-amber-500/50"
                             : currentPS?.mode === "software"
                               ? "bg-white/[0.02] border-white/5 text-white/20 cursor-not-allowed opacity-40"
                               : "bg-black/40 border-white/10 text-white/60 hover:text-white hover:border-white/30 cursor-pointer"
                             }`}
                         >
-                          <span className="material-symbols-outlined text-base">memory</span>
-                          <span>Hardware</span>
+                          Hardware
                         </button>
 
                         <button
                           type="button"
                           disabled={currentPS?.mode === "hardware"}
                           onClick={() => setImplementationType("Software")}
-                          className={`py-2.5 px-4 rounded-xl font-mono text-xs font-bold border transition-all flex items-center justify-center gap-2 ${implementationType === "Software"
+                          className={`py-2.5 px-4 rounded-xl font-mono text-xs font-bold border transition-all flex items-center justify-center ${implementationType === "Software"
                             ? "bg-blue-500/20 border-blue-500 text-blue-300 shadow-lg shadow-blue-500/10 ring-1 ring-blue-500/50"
                             : currentPS?.mode === "hardware"
                               ? "bg-white/[0.02] border-white/5 text-white/20 cursor-not-allowed opacity-40"
                               : "bg-black/40 border-white/10 text-white/60 hover:text-white hover:border-white/30 cursor-pointer"
                             }`}
                         >
-                          <span className="material-symbols-outlined text-base">code</span>
-                          <span>Software</span>
+                          Software
                         </button>
                       </div>
                     </div>
@@ -865,9 +835,8 @@ export default function ProfilePage() {
                         <div />
                       )}
                       {isPhase1Locked ? (
-                        <div className="flex items-center gap-2 px-6 py-3.5 bg-white/5 border border-white/10 rounded-xl text-white/40 font-mono text-xs font-bold uppercase cursor-not-allowed">
-                          <span className="material-symbols-outlined text-base">lock</span>
-                          <span>Submission Locked</span>
+                        <div className="px-6 py-3.5 bg-white/5 border border-white/10 rounded-xl text-white/40 font-mono text-xs font-bold uppercase cursor-not-allowed">
+                          Submission Locked
                         </div>
                       ) : (
                         <button
@@ -884,10 +853,7 @@ export default function ProfilePage() {
                               <span>Saving &amp; Locking...</span>
                             </>
                           ) : (
-                            <>
-                              <span className="material-symbols-outlined text-lg">cloud_upload</span>
-                              <span>{isPhase1UnlockedByAdmin ? "Update & Re-lock Idea Submission" : "Submit Idea Deliverable"}</span>
-                            </>
+                            <span>{isPhase1UnlockedByAdmin ? "Update & Re-lock Idea Submission" : "Submit Idea Deliverable"}</span>
                           )}
                         </button>
                       )}
@@ -925,18 +891,13 @@ export default function ProfilePage() {
                 {isPhase2Locked && (
                   <div className="space-y-3">
                     <div className="p-4 md:p-5 bg-amber-500/10 border border-amber-500/30 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono shadow-lg shadow-amber-500/5">
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-300 shrink-0">
-                          <span className="material-symbols-outlined text-2xl">lock</span>
-                        </div>
-                        <div>
-                          <span className="font-bold text-white text-sm block">Stage 2 Final Project Deliverables Locked</span>
-                          <span className="text-white/70">
-                            Recorded on {new Date(teamData.team.finalSubmittedAt).toLocaleString()}. Final deliverables are locked for jury review.
-                          </span>
-                        </div>
+                      <div>
+                        <span className="font-bold text-white text-sm block">Stage 2 Final Project Deliverables Locked</span>
+                        <span className="text-white/70">
+                          Recorded on {new Date(teamData.team.finalSubmittedAt).toLocaleString()}. Final deliverables are locked for jury review.
+                        </span>
                       </div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         {teamData.team.finalDocUrl && (
                           <a
                             href={teamData.team.finalDocUrl}
@@ -958,29 +919,23 @@ export default function ProfilePage() {
                           </a>
                         )}
                         <span className="px-3 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 font-mono text-xs font-bold uppercase shrink-0 border border-amber-500/30">
-                          🔒 Locked
+                          Locked
                         </span>
                       </div>
                     </div>
-                    <p className="text-[11px] text-amber-300/80 font-mono bg-amber-500/5 border border-amber-500/20 p-3 rounded-xl flex items-center gap-2">
-                      <span className="material-symbols-outlined text-base text-amber-400">info</span>
-                      <span>Only an Admin can unlock your final project submission page if you require revisions. Please contact the hackathon administration to request an unlock.</span>
+                    <p className="text-[11px] text-amber-300/80 font-mono bg-amber-500/5 border border-amber-500/20 p-3 rounded-xl">
+                      Only an Admin can unlock your final project submission page if you require revisions. Please contact the hackathon administration to request an unlock.
                     </p>
                   </div>
                 )}
 
                 {isPhase2UnlockedByAdmin && (
                   <div className="p-4 md:p-5 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono shadow-lg shadow-emerald-500/10">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-300 shrink-0">
-                        <span className="material-symbols-outlined text-2xl">lock_open</span>
-                      </div>
-                      <div>
-                        <span className="font-bold text-white text-sm block">🔓 Final Submission Unlocked by Admin</span>
-                        <span className="text-emerald-200/80">
-                          An Admin has unlocked your submission page. You can now update your document, code repository, and demo. Note: Submitting will lock your changes again.
-                        </span>
-                      </div>
+                    <div>
+                      <span className="font-bold text-white text-sm block">Final Submission Unlocked by Admin</span>
+                      <span className="text-emerald-200/80">
+                        An Admin has unlocked your submission page. You can now update your document, code repository, and demo. Note: Submitting will lock your changes again.
+                      </span>
                     </div>
                     <span className="px-3.5 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-300 font-mono text-xs font-bold uppercase shrink-0 border border-emerald-500/40">
                       UNLOCKED FOR EDITING
@@ -990,10 +945,7 @@ export default function ProfilePage() {
 
                 {!isPhase2Submitted && (
                   <div className="p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-emerald-400">
-                    <div className="flex items-center gap-2.5">
-                      <span className="material-symbols-outlined text-xl">info</span>
-                      <span>Note: Once submitted, your final deliverables will be locked and cannot be changed.</span>
-                    </div>
+                    <span>Note: Once submitted, your final deliverables will be locked and cannot be changed.</span>
                     <span className="uppercase font-bold tracking-wider px-2.5 py-0.5 bg-emerald-500/20 rounded">
                       DELIVERABLES EDITABLE
                     </span>
@@ -1067,9 +1019,8 @@ export default function ProfilePage() {
 
                   <div className="pt-2 flex justify-end">
                     {isPhase2Locked ? (
-                      <div className="flex items-center gap-2 px-6 py-3.5 bg-white/5 border border-white/10 rounded-xl text-white/40 font-mono text-xs font-bold uppercase cursor-not-allowed">
-                        <span className="material-symbols-outlined text-base">lock</span>
-                        <span>Final Submission Locked</span>
+                      <div className="px-6 py-3.5 bg-white/5 border border-white/10 rounded-xl text-white/40 font-mono text-xs font-bold uppercase cursor-not-allowed">
+                        Final Submission Locked
                       </div>
                     ) : (
                       <button
@@ -1086,10 +1037,7 @@ export default function ProfilePage() {
                             <span>Uploading &amp; Locking...</span>
                           </>
                         ) : (
-                          <>
-                            <span className="material-symbols-outlined text-xl">rocket_launch</span>
-                            <span>{isPhase2UnlockedByAdmin ? "Update & Re-lock Final Project" : "Submit Final Project"}</span>
-                          </>
+                          <span>{isPhase2UnlockedByAdmin ? "Update & Re-lock Final Project" : "Submit Final Project"}</span>
                         )}
                       </button>
                     )}
@@ -1112,9 +1060,6 @@ export default function ProfilePage() {
             {/* ═════════ VIEW 3: NON-LEADER MEMBER DASHBOARD VIEW ═════════ */}
             {!teamData.isLeader && (
               <div className="bg-white/[0.03] border border-white/10 rounded-3xl p-6 md:p-8 backdrop-blur-2xl text-center space-y-6 animate-fadeIn">
-                <div className="w-14 h-14 mx-auto rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shadow-lg shadow-cyan-500/10">
-                  <span className="material-symbols-outlined text-3xl">verified_user</span>
-                </div>
                 <div className="space-y-1">
                   <h3 className="text-xl font-bold text-white">Team Member Dashboard</h3>
                   <p className="text-sm text-white/60 max-w-lg mx-auto">
@@ -1124,28 +1069,24 @@ export default function ProfilePage() {
 
                 <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
                   {teamData.team.problemStatement ? (
-                    <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-xs font-semibold">
-                      <span className="material-symbols-outlined text-base">task_alt</span>
+                    <span className="inline-flex items-center px-4 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-xs font-semibold">
                       Assigned Track: {currentPS ? `PS ${currentPS.psNumber} • ${currentPS.track}` : teamData.team.problemStatement}
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 font-mono text-xs font-semibold">
-                      <span className="material-symbols-outlined text-base">pending</span>
+                    <span className="inline-flex items-center px-4 py-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 font-mono text-xs font-semibold">
                       Track Selection Pending by Team Leader
                     </span>
                   )}
 
                   {teamData.team.submittedAt && (
-                    <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 font-mono text-xs font-semibold">
-                      <span className="material-symbols-outlined text-base">task_alt</span>
-                      Stage 1: {isPhase1Locked ? "Submission Locked 🔒" : "Submission Recorded 🔓"}
+                    <span className="inline-flex items-center px-4 py-2 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 font-mono text-xs font-semibold">
+                      Stage 1: {isPhase1Locked ? "Submission Locked" : "Submission Recorded"}
                     </span>
                   )}
 
                   {teamData.team.finalSubmittedAt && (
-                    <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-mono text-xs font-semibold">
-                      <span className="material-symbols-outlined text-base">verified</span>
-                      Stage 2: {isPhase2Locked ? "Final Project Locked 🔒" : "Final Project Submitted 🔓"}
+                    <span className="inline-flex items-center px-4 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-mono text-xs font-semibold">
+                      Stage 2: {isPhase2Locked ? "Final Project Locked" : "Final Project Submitted"}
                     </span>
                   )}
                 </div>
@@ -1157,25 +1098,19 @@ export default function ProfilePage() {
           <div className="grid md:grid-cols-2 gap-8">
             {leaveNotice && (
               <div className="md:col-span-2 p-4 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-mono flex items-center justify-between gap-3 shadow-lg">
-                <div className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-base">info</span>
-                  <span>{leaveNotice}</span>
-                </div>
+                <span>{leaveNotice}</span>
                 <button
                   type="button"
                   onClick={() => setLeaveNotice("")}
-                  className="text-white/60 hover:text-white transition-colors cursor-pointer"
+                  className="text-white/60 hover:text-white transition-colors cursor-pointer px-1.5 py-0.5"
                 >
-                  <span className="material-symbols-outlined text-sm">close</span>
+                  ✕
                 </button>
               </div>
             )}
             {/* Create Team */}
             <div className="bg-white/[0.03] border border-white/10 rounded-3xl p-6 md:p-8 backdrop-blur-2xl shadow-xl flex flex-col justify-between space-y-6">
               <div className="space-y-4">
-                <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
-                  <span className="material-symbols-outlined text-2xl">add_circle</span>
-                </div>
                 <div>
                   <h3 className="text-xl font-bold mb-1 text-white">Create a New Team</h3>
                   <p className="text-white/60 text-xs leading-relaxed">
@@ -1225,9 +1160,6 @@ export default function ProfilePage() {
             {/* Join Team */}
             <div className="bg-white/[0.03] border border-white/10 rounded-3xl p-6 md:p-8 backdrop-blur-2xl shadow-xl flex flex-col justify-between space-y-6">
               <div className="space-y-4">
-                <div className="w-12 h-12 rounded-2xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400">
-                  <span className="material-symbols-outlined text-2xl">group_add</span>
-                </div>
                 <div>
                   <h3 className="text-xl font-bold mb-1 text-white">Join Existing Team</h3>
                   <p className="text-white/60 text-xs leading-relaxed">
@@ -1282,14 +1214,9 @@ export default function ProfilePage() {
       {kickModal.open && kickModal.member && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
           <div className="bg-[#0b0f19] border border-red-500/30 rounded-3xl p-6 sm:p-7 max-w-md w-full shadow-2xl space-y-5 animate-scaleIn">
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 shrink-0">
-                <span className="material-symbols-outlined text-2xl">person_remove</span>
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-white">Remove Team Member?</h3>
-                <p className="text-xs text-white/50 font-mono">CONFIRMATION REQUIRED</p>
-              </div>
+            <div>
+              <h3 className="text-lg font-bold text-white">Remove Team Member?</h3>
+              <p className="text-xs text-white/50 font-mono">CONFIRMATION REQUIRED</p>
             </div>
 
             <div className="bg-black/50 border border-white/10 rounded-2xl p-4 space-y-2">
@@ -1322,10 +1249,8 @@ export default function ProfilePage() {
                 onClick={handleKickMember}
                 className="px-5 py-2.5 bg-red-600 hover:bg-red-500 text-white font-bold text-xs rounded-xl transition-all shadow-lg shadow-red-600/30 flex items-center gap-2 cursor-pointer disabled:opacity-50"
               >
-                {teamActionLoading ? (
+                {teamActionLoading && (
                   <span className="w-3.5 h-3.5 border-2 border-white/40 border-t-white rounded-full animate-spin"></span>
-                ) : (
-                  <span className="material-symbols-outlined text-sm">person_remove</span>
                 )}
                 <span>Remove Member</span>
               </button>
@@ -1338,14 +1263,9 @@ export default function ProfilePage() {
       {leaveModal && teamData?.team && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
           <div className="bg-[#0b0f19] border border-red-500/30 rounded-3xl p-6 sm:p-7 max-w-md w-full shadow-2xl space-y-5 animate-scaleIn">
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 shrink-0">
-                <span className="material-symbols-outlined text-2xl">logout</span>
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-white">Leave Team?</h3>
-                <p className="text-xs text-white/50 font-mono">TEAM MEMBERSHIP ACTION</p>
-              </div>
+            <div>
+              <h3 className="text-lg font-bold text-white">Leave Team?</h3>
+              <p className="text-xs text-white/50 font-mono">TEAM MEMBERSHIP ACTION</p>
             </div>
 
             <div className="bg-black/50 border border-white/10 rounded-2xl p-4 space-y-2">
@@ -1402,10 +1322,8 @@ export default function ProfilePage() {
                 onClick={handleLeaveTeam}
                 className="px-5 py-2.5 bg-red-600 hover:bg-red-500 text-white font-bold text-xs rounded-xl transition-all shadow-lg shadow-red-600/30 flex items-center gap-2 cursor-pointer disabled:opacity-50"
               >
-                {teamActionLoading ? (
+                {teamActionLoading && (
                   <span className="w-3.5 h-3.5 border-2 border-white/40 border-t-white rounded-full animate-spin"></span>
-                ) : (
-                  <span className="material-symbols-outlined text-sm">logout</span>
                 )}
                 <span>Yes, Leave Team</span>
               </button>

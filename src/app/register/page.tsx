@@ -148,9 +148,6 @@ export default function RegisterPage() {
       <div className="min-h-screen bg-[#050B14] flex flex-col items-center justify-center text-white px-4 relative overflow-hidden">
         <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5 pointer-events-none"></div>
         <div className="relative z-10 max-w-md w-full bg-white/5 border border-white/10 rounded-2xl p-8 backdrop-blur-xl text-center shadow-2xl">
-          <div className="w-16 h-16 mx-auto mb-6 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
-            <span className="material-symbols-outlined text-3xl">lock</span>
-          </div>
           <h2 className="text-2xl font-bold mb-2">Authentication Required</h2>
           <p className="text-white/60 text-sm mb-6">
             Please sign in with your verified <span className="text-cyan-400">@vitstudent.ac.in</span> Google account to register for Hostelle Solvathon.
@@ -163,7 +160,7 @@ export default function RegisterPage() {
             className="w-full bg-white hover:bg-slate-100 text-slate-900 font-semibold py-3.5 px-6 rounded-xl transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100 flex items-center justify-center gap-3 shadow-lg shadow-white/5"
           >
             {authLoading ? (
-              <span className="material-symbols-outlined animate-spin text-xl text-slate-900">refresh</span>
+              <span className="w-5 h-5 border-2 border-slate-900/30 border-t-slate-900 rounded-full animate-spin" />
             ) : (
               <>
                 <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24">
@@ -189,8 +186,7 @@ export default function RegisterPage() {
 
           <div className="mt-6">
             <Link href="/" className="text-xs text-white/50 hover:text-white transition-colors inline-flex items-center gap-1.5">
-              <span className="material-symbols-outlined text-sm">arrow_back</span>
-              Back to Home
+              ← Back to Home
             </Link>
           </div>
         </div>
@@ -357,7 +353,7 @@ const MESS_TYPES_BY_CATERER: Record<string, string[]> = {
     formData.consentAgreed;
 
   return (
-    <div className="min-h-screen lg:h-screen lg:max-h-screen lg:overflow-hidden bg-[#050B14] relative text-white font-sans selection:bg-cyan-500/30 flex flex-col justify-center items-center px-4 py-3 sm:py-5">
+    <div className="min-h-screen lg:h-screen lg:max-h-screen lg:overflow-hidden overflow-x-hidden bg-[#050B14] relative text-white font-sans selection:bg-cyan-500/30 flex flex-col justify-center items-center px-4 py-3 sm:py-5">
       <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5 pointer-events-none"></div>
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-[140px] pointer-events-none"></div>
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-blue-600/10 rounded-full blur-[140px] pointer-events-none"></div>
@@ -369,9 +365,8 @@ const MESS_TYPES_BY_CATERER: Record<string, string[]> = {
             Participant Registration
           </h1>
           <div className="flex justify-center">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 bg-white/5 border border-white/10 rounded-lg text-xs text-white/80">
-              <span className="material-symbols-outlined text-cyan-400 text-sm">verified_user</span>
-              <span>Signed in as <strong className="text-cyan-400 font-mono">{user.email}</strong></span>
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 bg-white/5 border border-white/10 rounded-lg text-xs text-white/80 max-w-full">
+              <span className="break-all">Signed in as <strong className="text-cyan-400 font-mono">{user.email}</strong></span>
             </div>
           </div>
         </div>
@@ -428,21 +423,18 @@ const MESS_TYPES_BY_CATERER: Record<string, string[]> = {
               <label className="text-[11px] font-semibold text-white/80 uppercase tracking-wider block">
                 Gender <span className="text-cyan-400">*</span>
               </label>
-              <div className="relative">
+              <div>
                 <select
                   name="gender"
                   required
                   value={formData.gender}
                   onChange={(e) => handleGenderSelect(e.target.value as "Male" | "Female")}
-                  className="w-full h-11 bg-black/40 border border-white/10 rounded-xl pl-3.5 pr-9 py-2 text-sm text-white appearance-none focus:ring-2 focus:ring-cyan-500/50 outline-none transition-all cursor-pointer [&>option]:bg-[#050B14]"
+                  className="w-full h-11 bg-black/40 border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white focus:ring-2 focus:ring-cyan-500/50 outline-none transition-all cursor-pointer [&>option]:bg-[#050B14]"
                 >
                   <option value="" disabled>Select Gender</option>
                   <option value="Male">Male</option>
                   <option value="Female">Female</option>
                 </select>
-                <span className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-white/60 pointer-events-none text-lg">
-                  expand_more
-                </span>
               </div>
             </div>
 
@@ -450,14 +442,14 @@ const MESS_TYPES_BY_CATERER: Record<string, string[]> = {
               <label className="text-[11px] font-semibold text-white/80 uppercase tracking-wider block">
                 Hostel Block <span className="text-cyan-400">*</span>
               </label>
-              <div className="relative">
+              <div>
                 <select
                   name="hostelBlock"
                   required
                   disabled={!formData.gender}
                   value={formData.hostelBlock}
                   onChange={handleInputChange}
-                  className="w-full h-11 bg-black/40 border border-white/10 rounded-xl pl-3.5 pr-9 py-2 text-sm text-white appearance-none focus:ring-2 focus:ring-cyan-500/50 outline-none transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed [&>option]:bg-[#050B14]"
+                  className="w-full h-11 bg-black/40 border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white focus:ring-2 focus:ring-cyan-500/50 outline-none transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed [&>option]:bg-[#050B14]"
                 >
                   <option value="" disabled>
                     {!formData.gender ? "Select Gender first" : "Select assigned block"}
@@ -468,9 +460,6 @@ const MESS_TYPES_BY_CATERER: Record<string, string[]> = {
                     </option>
                   ))}
                 </select>
-                <span className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-white/60 pointer-events-none text-lg">
-                  expand_more
-                </span>
               </div>
             </div>
 
@@ -500,14 +489,14 @@ const MESS_TYPES_BY_CATERER: Record<string, string[]> = {
               <label className="text-[11px] font-semibold text-white/80 uppercase tracking-wider block">
                 Mess Caterer <span className="text-cyan-400">*</span>
               </label>
-              <div className="relative">
+              <div>
                 <select
                   name="messCaterer"
                   required
                   disabled={!formData.hostelBlock}
                   value={formData.messCaterer}
                   onChange={handleInputChange}
-                  className="w-full h-11 bg-black/40 border border-white/10 rounded-xl pl-3.5 pr-9 py-2 text-sm text-white appearance-none focus:ring-2 focus:ring-cyan-500/50 outline-none transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed [&>option]:bg-[#050B14]"
+                  className="w-full h-11 bg-black/40 border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white focus:ring-2 focus:ring-cyan-500/50 outline-none transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed [&>option]:bg-[#050B14]"
                 >
                   <option value="" disabled>
                     {!formData.gender
@@ -522,9 +511,6 @@ const MESS_TYPES_BY_CATERER: Record<string, string[]> = {
                     </option>
                   ))}
                 </select>
-                <span className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-white/60 pointer-events-none text-lg">
-                  expand_more
-                </span>
               </div>
             </div>
 
@@ -532,14 +518,14 @@ const MESS_TYPES_BY_CATERER: Record<string, string[]> = {
               <label className="text-[11px] font-semibold text-white/80 uppercase tracking-wider block">
                 Mess Type <span className="text-cyan-400">*</span>
               </label>
-              <div className="relative">
+              <div>
                 <select
                   name="messType"
                   required
                   disabled={!formData.messCaterer}
                   value={formData.messType}
                   onChange={handleInputChange}
-                  className="w-full h-11 bg-black/40 border border-white/10 rounded-xl pl-3.5 pr-9 py-2 text-sm text-white appearance-none focus:ring-2 focus:ring-cyan-500/50 outline-none transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed [&>option]:bg-[#050B14]"
+                  className="w-full h-11 bg-black/40 border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white focus:ring-2 focus:ring-cyan-500/50 outline-none transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed [&>option]:bg-[#050B14]"
                 >
                   <option value="" disabled>
                     {!formData.gender
@@ -554,9 +540,6 @@ const MESS_TYPES_BY_CATERER: Record<string, string[]> = {
                     </option>
                   ))}
                 </select>
-                <span className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-white/60 pointer-events-none text-lg">
-                  expand_more
-                </span>
               </div>
             </div>
           </div>
