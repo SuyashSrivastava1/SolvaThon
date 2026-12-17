@@ -90,12 +90,11 @@
       "phone": "+91-9437155144"
     },
     {
-      "name": "Praveen",
+      "name": "Doulsy Bajaj",
       "role": "STUDENT COORDINATOR",
       "category": "Student Coordinators",
-      "initial": "P",
-      "gradient": "from-[#fed7aa] to-[#fb923c]",
-      "phone": "+91-9363734906"
+      "initial": "D",
+      "gradient": "from-[#fed7aa] to-[#fb923c]"
     },
     {
       "name": "Harshitha K",
@@ -104,6 +103,14 @@
       "initial": "H",
       "gradient": "from-[#a5f3fc] to-[#2dd4bf]",
       "phone": "+91-9344537811"
+    },
+    {
+      "name": "Ryan",
+      "role": "STUDENT COORDINATOR",
+      "category": "Student Coordinators",
+      "initial": "R",
+      "gradient": "from-[#86efac] to-[#4ade80]",
+      "phone": "+91-8903939111"
     }
   ],
   "volunteersAndMarketing": [
@@ -125,7 +132,6 @@
     { "name": "Saumya Tripathi" },
     { "name": "Anshika Agrawal" },
     { "name": "Anushka Bhushan" },
-    { "name": "Doulsy Bajaj" },
     { "name": "Garima" },
     { "name": "R K Krishni" }
   ]

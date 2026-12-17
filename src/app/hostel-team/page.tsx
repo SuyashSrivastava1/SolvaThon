@@ -155,7 +155,7 @@ export default function HostelTeamPage() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: 0.1 + idx * 0.06, ease: "easeOut" }}
-                  className="w-full md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] min-w-0 rounded-2xl p-5 sm:p-8 flex flex-col items-center justify-center text-center bg-[#070c16]/80 border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-300 min-h-[200px]"
+                  className="w-full md:w-[calc((100%-1.5rem)/2)] min-w-0 rounded-2xl p-5 sm:p-8 flex flex-col items-center justify-center text-center bg-[#070c16]/80 border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-300 min-h-[200px]"
                 >
                   {/* Circle Initial / Photo Avatar */}
                   <div
@@ -228,7 +228,7 @@ export default function HostelTeamPage() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: 0.1 + idx * 0.05, ease: "easeOut" }}
-                  className="w-full md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] min-w-0 rounded-2xl p-5 sm:p-8 flex flex-col items-center justify-center text-center bg-[#070c16]/80 border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-300 min-h-[200px]"
+                  className="w-full md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] min-w-0 rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center text-center bg-[#070c16]/80 border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-300 min-h-[220px]"
                 >
                   {/* Circle Initial / Photo Avatar */}
                   <div
