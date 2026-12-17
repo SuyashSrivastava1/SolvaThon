@@ -1051,9 +1051,14 @@ export default function HomeClient({
                 Direct Enquiries: 7351066433/9437155144
               </p>
             </div>
-            <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11.5, color: '#334155' }}>
-              © 2027 SOLVE-A-THON. ALL RIGHTS RESERVED.
-            </p>
+            <div className="flex flex-col items-start md:items-end gap-1">
+              <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11.5, color: '#334155' }}>
+                © 2027 SOLVE-A-THON. ALL RIGHTS RESERVED.
+              </p>
+              <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11.5, color: '#475569' }}>
+                Website developed by Suyash Srivastava and Atman Dash
+              </p>
+            </div>
           </div>
         </div>
       </footer>

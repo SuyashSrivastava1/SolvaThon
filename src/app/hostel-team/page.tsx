@@ -368,7 +368,10 @@ export default function HostelTeamPage() {
             <span className="w-2 h-2 rounded-full bg-cyan-400"></span>
             <span>Solve-a-thon 2027 · VIT Chennai</span>
           </div>
-          <span>© 2027 SOLVE-A-THON. ALL RIGHTS RESERVED.</span>
+          <div className="flex flex-col items-center sm:items-end gap-1">
+            <span>© 2027 SOLVE-A-THON. ALL RIGHTS RESERVED.</span>
+            <span className="text-slate-400">Website developed by Suyash Srivastava and Atman Dash</span>
+          </div>
         </footer>
       </div>
     </div>
