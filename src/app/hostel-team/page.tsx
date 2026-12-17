@@ -51,13 +51,8 @@ export default function HostelTeamPage() {
   const hostelTeam: HostelTeamColumn[] = rawHostelTeam as HostelTeamColumn[];
 
   return (
-    <div className="min-h-screen bg-[#050B14] relative text-white font-sans selection:bg-cyan-500/30 py-12 px-4 sm:px-6 lg:px-8 overflow-hidden">
-      {/* Background Ambience */}
-      <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5 pointer-events-none mix-blend-overlay"></div>
-      <div className="absolute top-10 left-1/4 w-[600px] h-[600px] bg-cyan-500/10 rounded-full blur-[160px] pointer-events-none"></div>
-      <div className="absolute bottom-10 right-1/4 w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[160px] pointer-events-none"></div>
-
-      <div className="max-w-[1400px] mx-auto relative z-10 space-y-16">
+    <div className="min-h-screen bg-[#030712] text-white font-sans selection:bg-cyan-500/30 py-10 sm:py-12 px-4 sm:px-6 lg:px-8 overflow-x-hidden">
+      <div className="max-w-[1400px] mx-auto space-y-14">
         {/* Navigation & Header */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-6">
           <Link

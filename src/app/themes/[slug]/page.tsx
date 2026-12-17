@@ -36,13 +36,13 @@ export default function ThemePage({ params }: PageProps) {
   };
 
   return (
-    <div className="min-h-screen bg-[#030712] relative text-white font-sans selection:bg-cyan-500/30 py-8 sm:py-12 px-4 sm:px-6 lg:px-8 overflow-x-hidden">
-      <div className="container mx-auto max-w-4xl relative z-10 space-y-8">
+    <div className="min-h-screen bg-[#030712] text-white font-sans selection:bg-cyan-500/30 py-8 sm:py-12 px-4 sm:px-6 lg:px-8 overflow-x-hidden">
+      <div className="max-w-[1400px] mx-auto space-y-8">
         {/* Navigation */}
         <div className="border-b border-white/10 pb-4 flex items-center justify-between">
           <Link
             href="/#problems"
-            className="inline-flex items-center gap-2 text-xs font-mono text-cyan-400 hover:text-cyan-300 transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-mono text-slate-300 hover:text-white transition-colors"
           >
             <span className="material-symbols-outlined text-base">arrow_back</span>
             Back to Themes
@@ -57,10 +57,10 @@ export default function ThemePage({ params }: PageProps) {
         </div>
 
         {/* Theme Header */}
-        <div className="bg-white/[0.02] border border-white/10 rounded-2xl p-5 sm:p-8 space-y-3 min-w-0">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono font-bold uppercase tracking-wider">
-            <span>THEME {theme.number}</span>
-          </div>
+        <div className="bg-[#090d16] border border-white/10 rounded-2xl p-5 sm:p-8 space-y-3 min-w-0">
+          <span className="text-xs font-mono font-bold uppercase tracking-widest text-slate-400 block">
+            Theme 0{theme.number}
+          </span>
 
           <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight leading-snug">
             {theme.title}
@@ -204,7 +204,7 @@ export default function ThemePage({ params }: PageProps) {
           <a
             href={`/docs/Theme_${theme.number}.docx`}
             download={`Theme_${theme.number}.docx`}
-            className="px-5 sm:px-8 py-3.5 sm:py-4 bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 hover:from-cyan-400 hover:via-blue-500 hover:to-indigo-500 text-white font-mono text-xs font-bold uppercase tracking-wider rounded-2xl transition-all shadow-xl shadow-cyan-500/25 flex items-center justify-center text-center gap-2.5 sm:gap-3 cursor-pointer hover:scale-[1.02] active:scale-[0.98] max-w-full"
+            className="px-5 sm:px-7 py-3.5 bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-mono text-xs font-bold uppercase tracking-wider rounded-xl transition-colors flex items-center justify-center text-center gap-2.5 sm:gap-3 cursor-pointer max-w-full"
           >
             <span className="material-symbols-outlined text-lg shrink-0">download</span>
             <span>{`Download Official Theme ${theme.number} Dossier (.docx)`}</span>

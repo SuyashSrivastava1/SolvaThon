@@ -829,10 +829,8 @@ export default function AdminPortalPage() {
   const uniqueBlocks = Array.from(new Set(participants.map((p: any) => p.hostelBlock))) as string[];
 
   return (
-    <div className="min-h-screen bg-[#050B14] relative text-white font-sans selection:bg-cyan-500/30 py-8 px-4">
-      <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5 pointer-events-none"></div>
-
-      <div className="container mx-auto max-w-7xl relative z-10 space-y-6">
+    <div className="min-h-screen bg-[#030712] text-white font-sans selection:bg-cyan-500/30 py-8 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1400px] mx-auto space-y-6">
         
         {/* Header Bar */}
         <div className="flex flex-wrap items-center justify-between gap-4 bg-white/[0.04] border border-white/10 rounded-2xl p-6 backdrop-blur-xl shadow-2xl">

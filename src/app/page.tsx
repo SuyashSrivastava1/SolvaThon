@@ -262,46 +262,41 @@ function ThemeMarqueeCard({ theme }: { theme: (typeof themes)[number] }) {
       href={`/themes/${theme.slug}`}
       className="ps-banner group cursor-pointer block"
     >
-      {/* Large semi-transparent theme watermark icon in bottom-right background */}
+      {/* Large 50%-opaque monochrome theme watermark icon in bottom-right background */}
       <span
-        className="material-symbols-outlined pointer-events-none select-none absolute -bottom-5 -right-5 text-[185px] sm:text-[225px] leading-none transition-all duration-500 group-hover:scale-110 z-0"
-        style={{ color: theme.color, opacity: 0.14 }}
+        className="material-symbols-outlined ps-bg-icon"
         aria-hidden="true"
       >
         {theme.icon}
       </span>
 
       {/* Front state: Clean Title */}
-      <div className="ps-front relative z-10">
-        <span
-          className="text-[10px] font-mono font-bold tracking-[0.18em] uppercase mb-2.5"
-          style={{ color: theme.color }}
-        >
+      <div className="ps-front z-10">
+        <span className="text-xs font-mono font-bold tracking-[0.2em] uppercase mb-3 text-slate-400">
           Theme 0{theme.number}
         </span>
         <h3
           style={{
             fontFamily: "'Plus Jakarta Sans', sans-serif",
             fontWeight: 800,
-            fontSize: 16,
-            lineHeight: 1.35,
-            color: '#e2e8f0',
+            lineHeight: 1.3,
+            color: '#f1f5f9',
           }}
-          className="px-2 line-clamp-3 text-center"
+          className="px-2 line-clamp-4 text-center text-[18px] sm:text-[21px]"
         >
           {theme.title}
         </h3>
       </div>
 
       {/* Hover state: Clean Centered Title + Short Description */}
-      <div className="ps-desc-container relative z-10">
-        <h3 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 800, fontSize: 15, lineHeight: 1.35, color: '#f8fafc', marginBottom: '0.45rem' }}>
+      <div className="ps-desc-container z-10">
+        <h3 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 800, fontSize: 16, lineHeight: 1.35, color: '#f8fafc', marginBottom: '0.45rem' }}>
           {theme.shortTitle}
         </h3>
-        <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 12.5, lineHeight: 1.55, color: '#94a3b8', marginBottom: '0.75rem' }}>
+        <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, lineHeight: 1.55, color: '#cbd5e1', marginBottom: '0.75rem' }}>
           {theme.description}
         </p>
-        <span className="text-[11px] font-mono font-bold text-cyan-400 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+        <span className="text-xs font-mono font-bold text-slate-200 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
           View Problem Statements →
         </span>
       </div>
@@ -503,29 +498,25 @@ export default function Home() {
             id="hero"
             className="relative w-full min-h-[calc(100vh-4.5rem)] lg:h-[calc(100vh-4.5rem)] flex flex-col justify-between pt-2 sm:pt-4 pb-3 sm:pb-4 overflow-hidden"
           >
-            {/* Ambient lighting orbs */}
-            <div className="absolute top-[-100px] left-[20%] w-[550px] h-[350px] rounded-full bg-cyan-500/[0.08] blur-[160px] pointer-events-none ambient-orb" />
-            <div className="absolute top-[35%] right-[-5%] w-[450px] h-[450px] rounded-full bg-indigo-500/[0.05] blur-[140px] pointer-events-none ambient-orb-delay" />
-            <div className="absolute bottom-[-50px] left-[-10%] w-[350px] h-[350px] rounded-full bg-emerald-500/[0.04] blur-[120px] pointer-events-none ambient-orb" />
+            {/* Subtle top surface tint */}
+            <div className="absolute inset-x-0 top-0 h-[420px] pointer-events-none" style={{ background: 'radial-gradient(ellipse 65% 55% at 50% 0%, rgba(56,189,248,0.06) 0%, transparent 75%)' }} />
 
             <div className="max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col justify-between h-full flex-1">
               {/* Top Row: Left Side (Text & CTAs) and Right Side (Large Stat Cards) */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-2 sm:pt-4 my-auto">
                 {/* Left Side: Big Bold Text & CTAs shifted upwards */}
                 <div className="lg:col-span-7 flex flex-col items-start text-left gap-3.5 sm:gap-4 min-w-0">
-                  {/* Pill badge */}
-                  <motion.div variants={fadeItem} className="inline-flex items-center px-3 sm:px-3.5 py-1 rounded-full glass-card max-w-full" style={{ boxShadow: 'none' }}>
-                    <span className="text-[10px] sm:text-[11px] tracking-[0.1em] sm:tracking-[0.14em]" style={{ fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, color: '#67e8f9', textTransform: 'uppercase' }}>
-                      VIT Chennai · Hostellite Hackathon
-                    </span>
-                  </motion.div>
+                  {/* Eyebrow */}
+                  <motion.span variants={fadeItem} className="text-[11px] tracking-[0.14em]" style={{ fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, color: '#67e8f9', textTransform: 'uppercase' }}>
+                    VIT Chennai · Hostellite Hackathon
+                  </motion.span>
 
                   {/* Massive Title */}
                   <motion.div variants={fadeItem} className="flex flex-col max-w-full">
-                    <h1 style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 900, letterSpacing: '-0.04em', lineHeight: 0.95, fontSize: 'clamp(2.35rem, 8.2vw, 6.4rem)' }} className="flex flex-col">
+                    <h1 style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 900, letterSpacing: '-0.04em', lineHeight: 1.02, fontSize: 'clamp(2.35rem, 8.2vw, 6.4rem)' }} className="flex flex-col">
                       <span className="text-white">SOLVE</span>
                       <div className="flex flex-wrap items-baseline gap-x-2 sm:gap-x-3 gap-y-1">
-                        <span className="bg-gradient-to-r from-cyan-400 via-sky-300 to-emerald-400 bg-clip-text" style={{ WebkitTextFillColor: 'transparent' }}>-A-</span>
+                        <span className="text-cyan-400">-A-</span>
                         <span className="text-white">THON</span>
                         <span style={{ fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, color: '#64748b', letterSpacing: '0.15em' }} className="self-center text-xs sm:text-sm ml-1 sm:ml-2">
                           2026-27
@@ -543,23 +534,20 @@ export default function Home() {
                   <motion.div variants={fadeItem} className="flex flex-wrap items-center gap-3 sm:gap-3.5 pt-1">
                     <Link
                       href={isAdmin ? "/admin" : user ? "/profile" : "/register"}
-                      className="inline-flex items-center justify-center px-5 sm:px-7 py-3 sm:py-3.5 rounded-xl font-bold transition-all hover:scale-[1.03] active:scale-[0.98] text-sm sm:text-base"
-                      style={{
-                        background: isAdmin
-                          ? 'linear-gradient(135deg, #a855f7 0%, #ec4899 100%)'
-                          : 'linear-gradient(135deg, #38bdf8 0%, #22d3ee 100%)',
-                        color: isAdmin ? '#ffffff' : '#030712',
-                        fontFamily: "'Plus Jakarta Sans', sans-serif",
-                        boxShadow: isAdmin ? '0 0 30px rgba(168,85,247,0.4)' : '0 0 30px rgba(56,189,248,0.35)',
-                      }}
+                      className={`inline-flex items-center justify-center px-5 sm:px-7 py-3 sm:py-3.5 rounded-xl font-bold transition-colors text-sm sm:text-base ${
+                        isAdmin
+                          ? 'bg-purple-500 hover:bg-purple-400 text-white'
+                          : 'bg-cyan-400 hover:bg-cyan-300 text-slate-950'
+                      }`}
+                      style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
                     >
                       {isAdmin ? "Open Admin Portal" : user ? "Go to Dashboard" : "Register Now"}
                     </Link>
                     <a
                       href="#problems"
                       onClick={(e: any) => { e.preventDefault(); document.getElementById('problems')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}
-                      className="inline-flex items-center justify-center px-5 sm:px-7 py-3 sm:py-3.5 rounded-xl glass-card font-semibold transition-all hover:scale-[1.02] text-sm sm:text-base text-slate-200"
-                      style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", boxShadow: 'none' }}
+                      className="inline-flex items-center justify-center px-5 sm:px-7 py-3 sm:py-3.5 rounded-xl border border-white/15 bg-white/[0.03] hover:bg-white/[0.08] font-semibold transition-colors text-sm sm:text-base text-slate-200"
+                      style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
                     >
                       View Challenges
                     </a>
@@ -615,10 +603,7 @@ export default function Home() {
           >
             <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mb-8">
               <div className="flex flex-col items-center text-center gap-2.5">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono font-bold tracking-wider uppercase mb-1">
-                  <span>5 OFFICIAL TRACKS</span>
-                </div>
-                <motion.h2 variants={fadeItem} style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 900, fontSize: 'clamp(1.75rem, 5vw, 3.8rem)', color: '#f1f5f9', letterSpacing: '-0.03em' }}>
+                <motion.h2 variants={fadeItem} style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 900, fontSize: 'clamp(1.75rem, 5vw, 3.8rem)', color: '#f1f5f9', letterSpacing: '-0.03em', lineHeight: 1.15 }}>
                   <Link href="/themes" className="text-inherit no-underline">Themes</Link> &amp; Problem Statements
                 </motion.h2>
                 <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, color: '#94a3b8', maxWidth: 640 }} className="mt-1">
@@ -870,10 +855,7 @@ export default function Home() {
             <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse 50% 30% at 50% 20%, rgba(56,189,248,0.02) 0%, transparent 70%)' }} />
             <div className="max-w-[1400px] mx-auto flex flex-col gap-10 sm:gap-14 relative z-10">
               <div className="flex flex-col items-center text-center gap-3">
-                <motion.span variants={fadeItem} style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10, fontWeight: 700, color: '#38bdf8', letterSpacing: '0.2em', textTransform: 'uppercase' }}>
-                  Governance
-                </motion.span>
-                <motion.h2 variants={fadeItem} style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 900, fontSize: 'clamp(1.8rem, 4vw, 3rem)', color: '#f1f5f9', letterSpacing: '-0.03em' }}>
+                <motion.h2 variants={fadeItem} style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 900, fontSize: 'clamp(1.8rem, 4vw, 3rem)', color: '#f1f5f9', letterSpacing: '-0.03em', lineHeight: 1.15 }}>
                   Committee & Directors
                 </motion.h2>
               </div>
@@ -967,13 +949,10 @@ export default function Home() {
               {/* Cash Prizes */}
               <div id="prizes" className="flex flex-col gap-8 scroll-mt-24">
                 <div className="flex flex-col items-center text-center gap-2">
-                  <motion.span variants={fadeItem} style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10, fontWeight: 700, color: '#38bdf8', letterSpacing: '0.2em', textTransform: 'uppercase' }}>
-                    Bounties & Recognition
-                  </motion.span>
-                  <motion.h3 variants={fadeItem} style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 900, fontSize: 'clamp(1.8rem, 4vw, 3rem)', color: '#f1f5f9', letterSpacing: '-0.03em' }}>
+                  <motion.h3 variants={fadeItem} style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 900, fontSize: 'clamp(1.8rem, 4vw, 3rem)', color: '#f1f5f9', letterSpacing: '-0.03em', lineHeight: 1.15 }}>
                     {prizes.totalPool}
                   </motion.h3>
-                  <motion.p variants={fadeItem} style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10, color: '#475569', letterSpacing: '0.15em', textTransform: 'uppercase' }}>
+                  <motion.p variants={fadeItem} style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10, color: '#64748b', letterSpacing: '0.15em', textTransform: 'uppercase' }}>
                     {prizes.disbursementNote}
                   </motion.p>
                 </div>
@@ -1079,23 +1058,11 @@ export default function Home() {
                     fontSize: 'clamp(1.65rem, 4vw, 3.2rem)',
                     color: '#f1f5f9',
                     letterSpacing: '-0.03em',
+                    lineHeight: 1.15,
                   }}
                 >
                   Frequently Asked Questions
                 </motion.h2>
-                <motion.span
-                  variants={fadeItem}
-                  style={{
-                    fontFamily: "'JetBrains Mono', monospace",
-                    fontSize: 11,
-                    fontWeight: 700,
-                    color: '#64748b',
-                    letterSpacing: '0.2em',
-                    textTransform: 'uppercase',
-                  }}
-                >
-                  GOT QUESTIONS? WE&apos;VE GOT ANSWERS!
-                </motion.span>
               </div>
 
               <div className="flex flex-col gap-3.5 sm:gap-4 w-full">
@@ -1179,9 +1146,6 @@ export default function Home() {
               <span style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 600, fontSize: 13, color: '#64748b' }}>
                 Solve-a-thon 2026-27 · VIT Chennai
               </span>
-            </div>
-            <div className="flex items-center" style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10, fontWeight: 700, color: '#34d399' }}>
-              SYSTEMS OPERATIONAL
             </div>
           </div>
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 pt-4" style={{ borderTop: '1px solid rgba(255,255,255,0.04)' }}>

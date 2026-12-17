@@ -145,9 +145,8 @@ export default function RegisterPage() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-[#050B14] flex flex-col items-center justify-center text-white px-4 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5 pointer-events-none"></div>
-        <div className="relative z-10 max-w-md w-full bg-white/5 border border-white/10 rounded-2xl p-8 backdrop-blur-xl text-center shadow-2xl">
+      <div className="min-h-screen bg-[#030712] flex flex-col items-center justify-center text-white px-4 overflow-x-hidden">
+        <div className="max-w-md w-full bg-[#090d16] border border-white/10 rounded-2xl p-8 text-center shadow-2xl">
           <h2 className="text-2xl font-bold mb-2">Authentication Required</h2>
           <p className="text-white/60 text-sm mb-6">
             Please sign in with your verified <span className="text-cyan-400">@vitstudent.ac.in</span> Google account to register for Hostelle Solvathon.
@@ -353,15 +352,11 @@ const MESS_TYPES_BY_CATERER: Record<string, string[]> = {
     formData.consentAgreed;
 
   return (
-    <div className="min-h-screen lg:h-screen lg:max-h-screen lg:overflow-hidden overflow-x-hidden bg-[#050B14] relative text-white font-sans selection:bg-cyan-500/30 flex flex-col justify-center items-center px-4 py-3 sm:py-5">
-      <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5 pointer-events-none"></div>
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-[140px] pointer-events-none"></div>
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-blue-600/10 rounded-full blur-[140px] pointer-events-none"></div>
-
-      <div className="w-full max-w-3xl relative z-10 flex flex-col items-center my-auto">
+    <div className="min-h-screen lg:h-screen lg:max-h-screen lg:overflow-hidden overflow-x-hidden bg-[#030712] relative text-white font-sans selection:bg-cyan-500/30 flex flex-col justify-center items-center px-4 py-3 sm:py-5">
+      <div className="w-full max-w-4xl relative z-10 flex flex-col items-center my-auto">
         {/* Header */}
         <div className="text-center max-w-xl mb-3">
-          <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight pb-1 mb-1.5 bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-500 bg-clip-text text-transparent leading-tight inline-block">
+          <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight pb-1 mb-1.5 text-white leading-snug inline-block">
             Participant Registration
           </h1>
           <div className="flex justify-center">

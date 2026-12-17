@@ -199,14 +199,7 @@ export default function HackathonTimerPage() {
   const sStr = String(seconds).padStart(2, "0");
 
   return (
-    <div
-      className="min-h-screen bg-[#07090E] text-white font-sans selection:bg-cyan-500/30 relative flex flex-col items-center justify-center p-4 sm:p-8 overflow-hidden select-none"
-      suppressHydrationWarning
-    >
-      {/* Dynamic Ambient Backdrops */}
-      <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5 pointer-events-none mix-blend-overlay"></div>
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[450px] bg-cyan-500/10 rounded-full blur-[180px] pointer-events-none"></div>
-      <div className="absolute bottom-0 right-1/4 w-[600px] h-[400px] bg-blue-600/10 rounded-full blur-[180px] pointer-events-none"></div>
+      <div className="min-h-screen bg-[#07090E] text-white font-sans selection:bg-cyan-500/30 relative flex flex-col items-center justify-center p-4 sm:p-8 overflow-hidden select-none" suppressHydrationWarning>
 
       {/* Fullscreen Button — fades out upon entering fullscreen and only returns when Esc is pressed */}
       <button

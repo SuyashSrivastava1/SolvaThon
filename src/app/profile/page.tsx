@@ -382,13 +382,8 @@ export default function ProfilePage() {
   const isFinalActive = teamData.submissionPhase === "FINAL";
 
   return (
-    <div className="min-h-screen bg-[#030712] relative text-white font-sans selection:bg-cyan-500/30 py-8 sm:py-12 px-4 md:px-8 overflow-x-hidden">
-      {/* Background Ambience */}
-      <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5 pointer-events-none"></div>
-      <div className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-cyan-500/10 rounded-full blur-[140px] pointer-events-none"></div>
-      <div className="absolute bottom-0 left-1/4 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[140px] pointer-events-none"></div>
-
-      <div className="container mx-auto max-w-5xl relative z-10 space-y-10">
+    <div className="min-h-screen bg-[#030712] text-white font-sans selection:bg-cyan-500/30 py-8 sm:py-12 px-4 sm:px-6 lg:px-8 overflow-x-hidden">
+      <div className="max-w-[1400px] mx-auto space-y-10">
 
         {/* Navigation & Header */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6">
