@@ -37,35 +37,27 @@ export default function ThemesCatalogPage() {
             <Link
               key={theme.id}
               href={`/themes/${theme.slug}`}
-              className="group relative overflow-hidden p-5 sm:p-8 rounded-3xl bg-white/[0.03] border border-white/10 hover:border-white/30 hover:bg-white/[0.05] transition-all duration-300 shadow-xl flex flex-col justify-between space-y-5 min-w-0"
+              className="group p-5 sm:p-6 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-white/25 hover:bg-white/[0.05] transition-all duration-300 shadow-xl flex flex-col justify-between space-y-4 min-w-0"
             >
-              {/* Large 50%-opaque monochrome theme watermark icon in bottom-right background */}
-              <span
-                className="material-symbols-outlined ps-bg-icon"
-                aria-hidden="true"
-              >
-                {theme.icon}
-              </span>
-
-              <div className="space-y-3 relative z-10">
+              <div className="space-y-2.5">
                 <span className="inline-block text-xs font-mono font-bold tracking-[0.2em] uppercase text-slate-400">
                   Theme 0{theme.number}
                 </span>
 
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-white transition-colors mb-2 break-words">
+                  <h2 className="text-xl sm:text-2xl font-bold text-white transition-colors mb-2 break-words leading-snug">
                     {theme.title}
                   </h2>
-                  <p className="text-sm text-white/70 leading-relaxed">
+                  <p className="text-sm sm:text-base text-white/70 leading-relaxed">
                     {theme.description}
                   </p>
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-white/5 flex items-center justify-between text-xs font-mono relative z-10">
+              <div className="pt-3.5 border-t border-white/5 flex items-center justify-between text-xs font-mono">
                 <span className="text-white/50">{theme.problemStatements.length} Problem Statements</span>
                 <span className="text-slate-200 font-bold group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
-                  View Statements <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                  View Statements →
                 </span>
               </div>
             </Link>

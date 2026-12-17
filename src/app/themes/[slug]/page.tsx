@@ -7,10 +7,10 @@ import { getThemeBySlug, ProblemStatement } from "@/data/themes";
 import { getPosterByPsId, PosterInfo } from "@/lib/posters";
 
 const THEME_PAGE_BACKGROUNDS: Record<number, string> = {
-  2: "linear-gradient(180deg, #093522 0%, #051b14 38%, #030712 85%, #030712 100%)",
-  3: "linear-gradient(180deg, #361e0c 0%, #1b110d 38%, #030712 85%, #030712 100%)",
-  4: "linear-gradient(180deg, #3b0b12 0%, #1e080e 38%, #030712 85%, #030712 100%)",
-  5: "linear-gradient(180deg, #2d0f47 0%, #170a28 38%, #030712 85%, #030712 100%)",
+  2: "linear-gradient(135deg, #0b3b26 0%, #051c13 42%, #030712 85%, #030712 100%)",
+  3: "linear-gradient(135deg, #3c210e 0%, #1d110c 42%, #030712 85%, #030712 100%)",
+  4: "linear-gradient(135deg, #420c14 0%, #20080d 42%, #030712 85%, #030712 100%)",
+  5: "linear-gradient(135deg, #31104d 0%, #180a29 42%, #030712 85%, #030712 100%)",
 };
 
 interface PageProps {
@@ -45,11 +45,15 @@ export default function ThemePage({ params }: PageProps) {
   const pageBackground = THEME_PAGE_BACKGROUNDS[theme.number];
 
   return (
-    <div
-      className="min-h-screen bg-[#030712] text-white font-sans selection:bg-cyan-500/30 py-8 sm:py-12 px-4 sm:px-6 lg:px-8 overflow-x-hidden"
-      style={pageBackground ? { background: pageBackground } : undefined}
-    >
-      <div className="max-w-[1400px] mx-auto space-y-8">
+    <div className="min-h-screen bg-[#030712] relative text-white font-sans selection:bg-cyan-500/30 py-8 sm:py-12 px-4 sm:px-6 lg:px-8 overflow-x-hidden">
+      {pageBackground && (
+        <div
+          className="fixed inset-0 pointer-events-none z-0"
+          style={{ background: pageBackground }}
+          aria-hidden="true"
+        />
+      )}
+      <div className="max-w-[1400px] mx-auto space-y-8 relative z-10">
         {/* Navigation */}
         <div className="border-b border-white/10 pb-4 flex items-center justify-between">
           <Link

@@ -262,27 +262,19 @@ function ThemeMarqueeCard({ theme }: { theme: (typeof themes)[number] }) {
       href={`/themes/${theme.slug}`}
       className="ps-banner group cursor-pointer block"
     >
-      {/* Large 50%-opaque monochrome theme watermark icon in bottom-right background */}
-      <span
-        className="material-symbols-outlined ps-bg-icon"
-        aria-hidden="true"
-      >
-        {theme.icon}
-      </span>
-
       {/* Front state: Clean Title */}
       <div className="ps-front z-10">
-        <span className="text-xs font-mono font-bold tracking-[0.2em] uppercase mb-3 text-slate-400">
+        <span className="text-xs font-mono font-bold tracking-[0.2em] uppercase mb-2 text-slate-400">
           Theme 0{theme.number}
         </span>
         <h3
           style={{
             fontFamily: "'Plus Jakarta Sans', sans-serif",
             fontWeight: 800,
-            lineHeight: 1.3,
+            lineHeight: 1.25,
             color: '#f1f5f9',
           }}
-          className="px-2 line-clamp-4 text-center text-[18px] sm:text-[21px]"
+          className="px-1 line-clamp-4 text-center text-[19px] sm:text-[22px]"
         >
           {theme.title}
         </h3>
@@ -290,10 +282,10 @@ function ThemeMarqueeCard({ theme }: { theme: (typeof themes)[number] }) {
 
       {/* Hover state: Clean Centered Title + Short Description */}
       <div className="ps-desc-container z-10">
-        <h3 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 800, fontSize: 16, lineHeight: 1.35, color: '#f8fafc', marginBottom: '0.45rem' }}>
+        <h3 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 800, fontSize: 16, lineHeight: 1.3, color: '#f8fafc', marginBottom: '0.4rem' }}>
           {theme.shortTitle}
         </h3>
-        <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, lineHeight: 1.55, color: '#cbd5e1', marginBottom: '0.75rem' }}>
+        <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 12.5, lineHeight: 1.5, color: '#cbd5e1', marginBottom: '0.6rem' }} className="line-clamp-4">
           {theme.description}
         </p>
         <span className="text-xs font-mono font-bold text-slate-200 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
