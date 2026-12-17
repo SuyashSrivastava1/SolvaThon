@@ -199,14 +199,15 @@ export default function HackathonTimerPage() {
   const sStr = String(seconds).padStart(2, "0");
 
   return (
-      <div className="min-h-[calc(100vh-5rem)] sm:min-h-[calc(100vh-6rem)] bg-[#07090E] text-white font-sans selection:bg-cyan-500/30 relative flex flex-col items-center justify-center p-4 sm:p-8 overflow-hidden select-none" suppressHydrationWarning>
+      <div className="min-h-screen bg-[#07090E] text-white font-sans selection:bg-cyan-500/30 relative flex flex-col items-center justify-center p-4 sm:p-8 overflow-hidden select-none" suppressHydrationWarning>
+      <style>{`header[data-site-header="true"] { display: none !important; }`}</style>
 
       {/* Fullscreen Button — fades out upon entering fullscreen and only returns when Esc is pressed */}
       <button
         onClick={enterFullscreen}
         aria-label="Enter Fullscreen"
         title="Enter Fullscreen"
-        className={`fixed top-24 sm:top-28 right-6 z-40 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white/70 hover:text-white text-xs font-mono uppercase tracking-wider transition-opacity duration-500 cursor-pointer flex items-center justify-center backdrop-blur-md shadow-lg ${
+        className={`fixed top-6 right-6 z-50 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white/70 hover:text-white text-xs font-mono uppercase tracking-wider transition-opacity duration-500 cursor-pointer flex items-center justify-center backdrop-blur-md shadow-lg ${
           isFullscreen ? "opacity-0 pointer-events-none" : "opacity-100"
         }`}
       >

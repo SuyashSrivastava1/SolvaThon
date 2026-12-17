@@ -10,17 +10,6 @@ export default function ThemesCatalogPage() {
   return (
     <div className="min-h-screen bg-[#030712] text-white font-sans selection:bg-cyan-500/30 py-10 sm:py-14 px-4 sm:px-6 lg:px-8 overflow-x-hidden">
       <div className="max-w-[1400px] mx-auto space-y-10">
-        {/* Navigation */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-5">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-base text-slate-300 hover:text-white transition-colors"
-          >
-            <span className="material-symbols-outlined text-lg">arrow_back</span>
-            Back to Home
-          </Link>
-        </div>
-
         {/* Hero Section */}
         <div className="max-w-3xl space-y-3">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-snug">

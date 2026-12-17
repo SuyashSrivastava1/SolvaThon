@@ -9,13 +9,6 @@ export default function RulesPage() {
   return (
     <div className="min-h-[calc(100vh-5rem)] sm:min-h-[calc(100vh-6rem)] bg-[#030712] text-white font-sans selection:bg-cyan-500/30 py-8 sm:py-12 px-4 sm:px-6 lg:px-8 overflow-x-hidden">
       <div className="max-w-[1400px] mx-auto space-y-10">
-        {/* Navigation Back Link */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
-          <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-slate-300 hover:text-white transition-colors">
-            ← Back to Home
-          </Link>
-        </div>
-
         <div className="space-y-2.5">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white leading-snug">
             Rules &amp; Regulations

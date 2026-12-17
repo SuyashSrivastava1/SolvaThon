@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
@@ -16,6 +16,30 @@ const SECTION_LINKS = [
 export default function SiteHeader() {
   const { user, isAdmin } = useAuth();
   const pathname = usePathname();
+  const [isMinimalSubdomain, setIsMinimalSubdomain] = useState(false);
+
+  useEffect(() => {
+    const host = window.location.hostname.toLowerCase();
+    if (
+      host.startsWith("timer.") ||
+      host.startsWith("timer-") ||
+      host.startsWith("button.") ||
+      host.startsWith("button-")
+    ) {
+      setIsMinimalSubdomain(true);
+    }
+  }, []);
+
+  const isHiddenRoute =
+    isMinimalSubdomain ||
+    pathname === "/timer" ||
+    pathname?.startsWith("/timer/") ||
+    pathname === "/launch" ||
+    pathname?.startsWith("/launch/");
+
+  if (isHiddenRoute) {
+    return null;
+  }
 
   const handleSectionClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     if (pathname === "/") {
@@ -25,7 +49,7 @@ export default function SiteHeader() {
   };
 
   return (
-    <header className="sticky top-0 w-full z-50 bg-[#030712]/95 backdrop-blur-2xl border-b border-white/10">
+    <header data-site-header="true" className="sticky top-0 w-full z-50 bg-[#030712]/95 backdrop-blur-2xl border-b border-white/10">
       <div className="h-20 sm:h-24 max-w-[1400px] mx-auto px-3 sm:px-6 flex items-center justify-between gap-3 sm:gap-4">
         {/* Left: Solve-a-thon logo first, then VIT Chennai logo */}
         <div className="flex items-center gap-2.5 sm:gap-4 shrink-0 min-w-0">

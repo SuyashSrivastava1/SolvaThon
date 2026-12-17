@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { motion } from "framer-motion";
 import rawCommitteeData from "@/data/committee.json";
 import rawHostelTeam from "@/data/hostelTeam.json";
@@ -52,16 +51,6 @@ export default function HostelTeamPage() {
   return (
     <div className="min-h-[calc(100vh-5rem)] sm:min-h-[calc(100vh-6rem)] bg-[#030712] text-white font-sans selection:bg-cyan-500/30 py-8 sm:py-12 px-4 sm:px-6 lg:px-8 overflow-x-hidden">
       <div className="max-w-[1400px] mx-auto space-y-14">
-        {/* Back Link */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 text-sm text-cyan-400 hover:text-cyan-300 transition-colors font-mono font-medium"
-          >
-            ← Back to Home
-          </Link>
-        </div>
-
         {/* Page Title */}
         <div className="text-center max-w-3xl mx-auto">
           <motion.h1

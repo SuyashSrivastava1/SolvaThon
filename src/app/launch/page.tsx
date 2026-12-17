@@ -141,12 +141,17 @@ export default function TimerLaunchPage() {
   };
 
   if (checkingUrlKey) {
-    return <div className="min-h-screen bg-[#07090E]" />;
+    return (
+      <div className="min-h-screen bg-[#07090E]">
+        <style>{`header[data-site-header="true"] { display: none !important; }`}</style>
+      </div>
+    );
   }
 
   if (!unlocked) {
     return (
       <div className="min-h-screen bg-[#07090E] flex items-center justify-center p-4 select-none">
+        <style>{`header[data-site-header="true"] { display: none !important; }`}</style>
         <form
           onSubmit={handleUnlock}
           className="w-full max-w-xs flex flex-col gap-3 bg-white/[0.03] border border-white/10 rounded-2xl p-6 shadow-2xl"
@@ -176,6 +181,7 @@ export default function TimerLaunchPage() {
 
   return (
     <div className="min-h-screen bg-[#07090E] relative flex flex-col items-center justify-center p-6 overflow-hidden select-none">
+      <style>{`header[data-site-header="true"] { display: none !important; }`}</style>
       <button
         type="button"
         onClick={enterFullscreen}
