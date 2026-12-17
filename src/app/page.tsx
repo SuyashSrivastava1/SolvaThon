@@ -230,8 +230,8 @@ function GDGTimer({ timeLeft }: { timeLeft: { days: number; hours: number; minut
   ];
 
   return (
-    <div className="w-full flex items-center justify-center select-none py-5 sm:py-7 px-2" suppressHydrationWarning>
-      <div className="relative w-full max-w-[1040px]" suppressHydrationWarning>
+    <div className="w-full flex items-center justify-center select-none py-3 sm:py-4 px-2" suppressHydrationWarning>
+      <div className="relative w-full max-w-[820px]" suppressHydrationWarning>
         {/* Multi-directional clockwise + anti-clockwise radiating light perimeter */}
         <div className="timer-aura-shell" aria-hidden="true">
           <div className="timer-aura-clip">
@@ -243,10 +243,10 @@ function GDGTimer({ timeLeft }: { timeLeft: { days: number; hours: number; minut
         </div>
 
         {/* Crisp luminous 1.5px gradient rim around matte dark box */}
-        <div className="timer-rim-shell relative z-10 shadow-[0_20px_50px_rgba(0,0,0,0.65)]" suppressHydrationWarning>
+        <div className="timer-rim-shell relative z-10 shadow-[0_16px_40px_rgba(0,0,0,0.65)]" suppressHydrationWarning>
           <div className="timer-rim-glow" aria-hidden="true" />
           <div
-            className="relative z-10 rounded-[calc(1.5rem-1.5px)] sm:rounded-[calc(1.75rem-1.5px)] px-4 py-5 sm:px-12 sm:py-7 md:px-16 md:py-9 flex items-center justify-evenly gap-1 sm:gap-4"
+            className="relative z-10 rounded-[calc(1.5rem-1.5px)] sm:rounded-[calc(1.75rem-1.5px)] px-4 py-3.5 sm:px-9 sm:py-5 md:px-11 md:py-5 flex items-center justify-evenly gap-1 sm:gap-3"
             style={{
               background: 'linear-gradient(165deg, #0b0e17 0%, #05070c 100%)',
               boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08)',
@@ -255,7 +255,7 @@ function GDGTimer({ timeLeft }: { timeLeft: { days: number; hours: number; minut
           >
             {units.map((unit, idx) => (
               <React.Fragment key={unit.label}>
-                <div className="flex flex-col items-center min-w-[3.2rem] sm:min-w-[6.5rem] md:min-w-[8rem]" suppressHydrationWarning>
+                <div className="flex flex-col items-center min-w-[2.9rem] sm:min-w-[5rem] md:min-w-[6rem]" suppressHydrationWarning>
                   <div
                     className="tabular-nums tracking-tight leading-none flex items-baseline font-light"
                     style={{
@@ -268,7 +268,7 @@ function GDGTimer({ timeLeft }: { timeLeft: { days: number; hours: number; minut
                     <span className="text-slate-400" suppressHydrationWarning>{unit.value[1]}</span>
                   </div>
                   <span
-                    className="mt-2 text-[9px] sm:text-[11px] font-medium uppercase tracking-[0.2em] text-slate-500"
+                    className="mt-1.5 text-[9px] sm:text-[11px] font-medium uppercase tracking-[0.2em] text-slate-500"
                     style={{ fontFamily: "'Inter', sans-serif" }}
                   >
                     {unit.label}

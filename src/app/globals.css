@@ -236,16 +236,16 @@
 }
 
 @keyframes timer-radiate {
-  0%, 100% { transform: scale(0.985); opacity: 0.68; }
-  50%      { transform: scale(1.05); opacity: 0.95; }
+  0%, 100% { transform: scale(0.99); opacity: 0.55; }
+  50%      { transform: scale(1.02); opacity: 0.78; }
 }
 
 .timer-aura-shell {
   position: absolute;
-  inset: -14px;
+  inset: -4px;
   pointer-events: none;
   z-index: 0;
-  filter: blur(32px);
+  filter: blur(18px);
   animation: timer-radiate 6.5s ease-in-out infinite;
   will-change: transform, opacity;
 }
