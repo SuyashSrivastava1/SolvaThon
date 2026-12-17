@@ -6,6 +6,13 @@ import { notFound } from "next/navigation";
 import { getThemeBySlug, ProblemStatement } from "@/data/themes";
 import { getPosterByPsId, PosterInfo } from "@/lib/posters";
 
+const THEME_PAGE_BACKGROUNDS: Record<number, string> = {
+  2: "linear-gradient(180deg, #072818 0%, #051c11 50%, #030e09 100%)",
+  3: "linear-gradient(180deg, #2b180a 0%, #1d1007 50%, #100803 100%)",
+  4: "linear-gradient(180deg, #2f090e 0%, #1f0609 50%, #110305 100%)",
+  5: "linear-gradient(180deg, #250c3b 0%, #180726 50%, #0c0314 100%)",
+};
+
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
@@ -35,8 +42,13 @@ export default function ThemePage({ params }: PageProps) {
     );
   };
 
+  const pageBackground = THEME_PAGE_BACKGROUNDS[theme.number];
+
   return (
-    <div className="min-h-screen bg-[#030712] text-white font-sans selection:bg-cyan-500/30 py-8 sm:py-12 px-4 sm:px-6 lg:px-8 overflow-x-hidden">
+    <div
+      className="min-h-screen bg-[#030712] text-white font-sans selection:bg-cyan-500/30 py-8 sm:py-12 px-4 sm:px-6 lg:px-8 overflow-x-hidden"
+      style={pageBackground ? { background: pageBackground } : undefined}
+    >
       <div className="max-w-[1400px] mx-auto space-y-8">
         {/* Navigation */}
         <div className="border-b border-white/10 pb-4 flex items-center justify-between">
@@ -226,9 +238,9 @@ export default function ThemePage({ params }: PageProps) {
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/10 shrink-0">
-              <div>
-                <div className="flex items-center gap-2">
+            <div className="flex items-start sm:items-center justify-between gap-3 sm:gap-4 pb-3 border-b border-white/10 shrink-0">
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-2">
                   <span className="font-mono text-xs font-bold text-cyan-400">
                     {previewPoster.id}
                   </span>
@@ -237,27 +249,28 @@ export default function ThemePage({ params }: PageProps) {
                     Infographic Poster Preview
                   </span>
                 </div>
-                <h3 className="font-bold text-base text-white mt-1">
+                <h3 className="font-bold text-sm sm:text-base text-white mt-1 leading-snug break-words">
                   {previewPoster.title}
                 </h3>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 shrink-0">
                 <a
                   href={previewPoster.posterUrl}
                   download={`Solve-A-Thon-2026-${previewPoster.id}-Poster.${previewPoster.fileName.split('.').pop()}`}
-                  className="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-mono text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="h-9 px-3 sm:px-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-mono text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
                 >
-                  <span className="material-symbols-outlined text-sm">download</span>
-                  Download Poster
+                  <span className="material-symbols-outlined text-sm leading-none">download</span>
+                  <span>Download Poster</span>
                 </a>
 
                 <button
                   type="button"
                   onClick={() => setPreviewPoster(null)}
-                  className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
+                  aria-label="Close preview"
+                  className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer inline-flex items-center justify-center shrink-0"
                 >
-                  <span className="material-symbols-outlined text-base">close</span>
+                  <span className="material-symbols-outlined text-base leading-none">close</span>
                 </button>
               </div>
             </div>
