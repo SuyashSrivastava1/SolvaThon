@@ -684,37 +684,43 @@ export default function ProfilePage() {
                         </p>
                       ) : (
                         <div className="grid grid-cols-2 gap-3 max-w-md">
-                          {(currentPS.mode === "hardware" || currentPS.mode === "both") && (
-                            <button
-                              type="button"
-                              disabled={isPhase1Locked}
-                              onClick={() => setImplementationType("Hardware")}
-                              className={`py-3 px-4 rounded-xl font-mono text-xs font-bold border transition-all flex items-center justify-center ${implementationType === "Hardware"
-                                ? "bg-amber-500/20 border-amber-500 text-amber-300 shadow-lg shadow-amber-500/10 ring-1 ring-amber-500/50"
-                                : isPhase1Locked
-                                  ? "bg-white/[0.02] border-white/5 text-white/25 cursor-not-allowed opacity-40"
-                                  : "bg-black/40 border-white/10 text-white/70 hover:text-white hover:border-white/30 cursor-pointer"
-                                }`}
-                            >
-                              Hardware
-                            </button>
-                          )}
+                          <button
+                            type="button"
+                            disabled={isPhase1Locked || currentPS.mode === "software"}
+                            title={currentPS.mode === "software" ? "Not available for Software Only problem statements" : undefined}
+                            onClick={() => {
+                              if (!isPhase1Locked && currentPS.mode !== "software") {
+                                setImplementationType("Hardware");
+                              }
+                            }}
+                            className={`py-3 px-4 rounded-xl font-mono text-xs font-bold border transition-all flex items-center justify-center ${implementationType === "Hardware"
+                              ? "bg-amber-500/20 border-amber-500 text-amber-300 shadow-lg shadow-amber-500/10 ring-1 ring-amber-500/50"
+                              : isPhase1Locked || currentPS.mode === "software"
+                                ? "bg-white/[0.02] border-white/5 text-white/25 cursor-not-allowed opacity-40"
+                                : "bg-black/40 border-white/10 text-white/70 hover:text-white hover:border-white/30 cursor-pointer"
+                              }`}
+                          >
+                            Hardware
+                          </button>
 
-                          {(currentPS.mode === "software" || currentPS.mode === "both") && (
-                            <button
-                              type="button"
-                              disabled={isPhase1Locked}
-                              onClick={() => setImplementationType("Software")}
-                              className={`py-3 px-4 rounded-xl font-mono text-xs font-bold border transition-all flex items-center justify-center ${implementationType === "Software"
-                                ? "bg-blue-500/20 border-blue-500 text-blue-300 shadow-lg shadow-blue-500/10 ring-1 ring-blue-500/50"
-                                : isPhase1Locked
-                                  ? "bg-white/[0.02] border-white/5 text-white/25 cursor-not-allowed opacity-40"
-                                  : "bg-black/40 border-white/10 text-white/70 hover:text-white hover:border-white/30 cursor-pointer"
-                                }`}
-                            >
-                              Software
-                            </button>
-                          )}
+                          <button
+                            type="button"
+                            disabled={isPhase1Locked || currentPS.mode === "hardware"}
+                            title={currentPS.mode === "hardware" ? "Not available for Hardware Only problem statements" : undefined}
+                            onClick={() => {
+                              if (!isPhase1Locked && currentPS.mode !== "hardware") {
+                                setImplementationType("Software");
+                              }
+                            }}
+                            className={`py-3 px-4 rounded-xl font-mono text-xs font-bold border transition-all flex items-center justify-center ${implementationType === "Software"
+                              ? "bg-blue-500/20 border-blue-500 text-blue-300 shadow-lg shadow-blue-500/10 ring-1 ring-blue-500/50"
+                              : isPhase1Locked || currentPS.mode === "hardware"
+                                ? "bg-white/[0.02] border-white/5 text-white/25 cursor-not-allowed opacity-40"
+                                : "bg-black/40 border-white/10 text-white/70 hover:text-white hover:border-white/30 cursor-pointer"
+                              }`}
+                          >
+                            Software
+                          </button>
                         </div>
                       )}
                     </div>
