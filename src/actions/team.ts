@@ -4,7 +4,8 @@ import prisma from "@/lib/prisma";
 import { randomBytes, randomInt } from "crypto";
 import { getAuthenticatedUser } from "@/lib/firebase/admin";
 import { checkRateLimit } from "@/lib/rateLimit";
-import { validatePresentationUrl, validateDeliverableUrl } from "@/lib/urlValidator";
+import { validateDeliverableUrl } from "@/lib/urlValidator";
+import { allProblemStatements } from "@/data/themes";
 import eventConfig from "@/data/eventConfig.json";
 
 function generateSecureTeamCode(): string {
@@ -292,10 +293,8 @@ export async function selectProblemStatement(firebaseUid: string, problemStateme
 export async function submitProject(
   firebaseUid: string,
   data: {
-    pptUrl: string;
-    understanding: string;
-    solutionSummary: string;
-    implementationType?: string;
+    problemStatement: string;
+    implementationType: string;
   }
 ) {
   try {
@@ -322,7 +321,7 @@ export async function submitProject(
 
     const leader = getTeamLeader(participant.team);
     if (leader && leader.id !== participant.id && leader.firebaseUid !== participant.firebaseUid) {
-      return { success: false, error: `Only the team leader (${leader.fullName}) can submit the presentation.` };
+      return { success: false, error: `Only the team leader (${leader.fullName}) can submit the problem statement selection.` };
     }
 
     // Submission Lock Guard: Once submitted, team cannot edit unless Super Admin unlocks
@@ -334,31 +333,31 @@ export async function submitProject(
       };
     }
 
-    // 2. Strict URL Validation & Domain Allowlist (MED-01)
-    const urlValidation = validatePresentationUrl(data.pptUrl);
-    if (!urlValidation.valid) {
-      return { success: false, error: urlValidation.error || "Invalid presentation link." };
-    }
-
-    if (!data.understanding || data.understanding.trim().length < 10 || data.understanding.trim().length > 3000) {
-      return { success: false, error: "Please provide a detailed explanation of your problem understanding (10-3000 characters)." };
-    }
-
-    if (!data.solutionSummary || data.solutionSummary.trim().length < 10 || data.solutionSummary.trim().length > 3000) {
-      return { success: false, error: "Please provide a brief description of your proposed solution (10-3000 characters)." };
+    // 2. Validate Problem Statement & Mode Constraints
+    const cleanStatement = data.problemStatement?.trim();
+    const matchedPS = allProblemStatements.find((ps) => ps.id === cleanStatement);
+    if (!matchedPS) {
+      return { success: false, error: "Please select a valid problem statement." };
     }
 
     const validTypes = ["Hardware", "Software"];
     const cleanType = data.implementationType?.trim();
-    const finalImplementationType = cleanType && validTypes.includes(cleanType) ? cleanType : null;
+    if (!cleanType || !validTypes.includes(cleanType)) {
+      return { success: false, error: "Please choose Hardware or Software." };
+    }
+
+    if (matchedPS.mode === "software" && cleanType !== "Software") {
+      return { success: false, error: "This problem statement requires a Software implementation." };
+    }
+    if (matchedPS.mode === "hardware" && cleanType !== "Hardware") {
+      return { success: false, error: "This problem statement requires a Hardware implementation." };
+    }
 
     await prisma.team.update({
       where: { id: participant.team.id },
       data: {
-        pptUrl: data.pptUrl.trim(),
-        understanding: data.understanding.trim(),
-        solutionSummary: data.solutionSummary.trim(),
-        implementationType: finalImplementationType,
+        problemStatement: matchedPS.id,
+        implementationType: cleanType,
         submittedAt: new Date(),
         phase1Unlocked: false, // Immediately locked upon submission
       },
@@ -367,7 +366,7 @@ export async function submitProject(
     return { success: true };
   } catch (error) {
     console.error("Submit project error:", error);
-    return { success: false, error: "Failed to submit presentation." };
+    return { success: false, error: "Failed to save problem statement selection." };
   }
 }
 

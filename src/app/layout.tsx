@@ -9,8 +9,8 @@ const jetbrainsMono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jet
 const outfit = Outfit({ subsets: ['latin'], variable: '--font-outfit', display: 'swap' });
 
 export const metadata: Metadata = {
-  title: 'Solve-a-thon 2026-27 | VIT Chennai Hackathon',
-  description: 'VIT Chennai\'s premier hackathon exclusively for hostellites. Register now for Solve-a-thon 2026-27!',
+  title: 'Solve-a-thon 2027 | VIT Chennai Hackathon',
+  description: 'VIT Chennai\'s premier hackathon exclusively for hostellites. Register now for Solve-a-thon 2027!',
   icons: {
     icon: '/logo.png',
     apple: '/logo.png',

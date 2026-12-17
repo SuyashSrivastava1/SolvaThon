@@ -4,8 +4,14 @@
 
 @layer base {
   html {
+    font-size: 16.5px;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     scroll-behavior: smooth;
+  }
+  @media (min-width: 768px) {
+    html {
+      font-size: 17.5px;
+    }
   }
   body {
     margin: 0;
@@ -178,7 +184,7 @@
 .ps-banner .ps-front {
   position: absolute;
   inset: 0;
-  padding: 1.25rem;
+  padding: 20px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -196,7 +202,7 @@
 .ps-banner .ps-desc-container {
   position: absolute;
   inset: 0;
-  padding: 1.25rem;
+  padding: 20px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -211,10 +217,10 @@
 
 @media (min-width: 640px) {
   .ps-banner .ps-front {
-    padding: 1.35rem 1.25rem;
+    padding: 22px 20px;
   }
   .ps-banner .ps-desc-container {
-    padding: 1.35rem 1.25rem;
+    padding: 22px 20px;
   }
 }
 

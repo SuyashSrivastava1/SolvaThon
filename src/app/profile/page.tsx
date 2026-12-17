@@ -7,7 +7,6 @@ import {
   getTeamDetails,
   createTeam,
   joinTeam,
-  selectProblemStatement,
   submitProject,
   submitFinalProject,
   kickTeamMember,
@@ -46,20 +45,9 @@ export default function ProfilePage() {
   const [joinStatus, setJoinStatus] = useState<"idle" | "loading" | "error" | "success">("idle");
   const [joinMsg, setJoinMsg] = useState("");
 
-  // Track selection
+  // Track & Implementation Type selection (Phase 1)
   const [selectedTrack, setSelectedTrack] = useState("");
-  const [trackStatus, setTrackStatus] = useState<"idle" | "loading" | "error" | "success">("idle");
-  const [trackMsg, setTrackMsg] = useState("");
-
-  // Implementation Type (Hardware vs Software)
-  const [implementationType, setImplementationType] = useState<"Hardware" | "Software">("Software");
-
-  // Phase 1: Idea submission
-  const [submission, setSubmission] = useState({
-    pptUrl: "",
-    understanding: "",
-    solutionSummary: ""
-  });
+  const [implementationType, setImplementationType] = useState<"Hardware" | "Software" | "">("");
   const [submitting, setSubmitting] = useState(false);
   const [subMsg, setSubMsg] = useState("");
   const [subError, setSubError] = useState("");
@@ -76,16 +64,15 @@ export default function ProfilePage() {
   const [finalError, setFinalError] = useState("");
 
   const currentPS = allProblemStatements.find(
-    (ps) => ps.id === (teamData?.team?.problemStatement || selectedTrack)
+    (ps) => ps.id === (selectedTrack || teamData?.team?.problemStatement)
   );
 
   useEffect(() => {
-    if (currentPS) {
-      if (currentPS.mode === "hardware") {
-        setImplementationType("Hardware");
-      } else if (currentPS.mode === "software") {
-        setImplementationType("Software");
-      }
+    if (!currentPS) return;
+    if (currentPS.mode === "hardware") {
+      setImplementationType("Hardware");
+    } else if (currentPS.mode === "software") {
+      setImplementationType("Software");
     }
   }, [currentPS]);
 
@@ -100,11 +87,17 @@ export default function ProfilePage() {
     window.location.replace("/");
   };
 
+  const isImplementationAllowed =
+    currentPS?.mode === "software"
+      ? implementationType === "Software"
+      : currentPS?.mode === "hardware"
+        ? implementationType === "Hardware"
+        : implementationType === "Hardware" || implementationType === "Software";
+
   const isIdeaComplete =
-    Boolean(submission.pptUrl?.trim()) &&
-    Boolean(submission.understanding?.trim()) &&
-    Boolean(submission.solutionSummary?.trim()) &&
-    Boolean(implementationType);
+    Boolean(selectedTrack) &&
+    Boolean(currentPS) &&
+    isImplementationAllowed;
 
   const isFinalComplete =
     Boolean(finalSubmission.finalDocUrl?.trim()) &&
@@ -170,14 +163,9 @@ export default function ProfilePage() {
             setSelectedTrack(result.team.problemStatement);
           }
           if (result.team) {
-            if (result.team.implementationType) {
-              setImplementationType(result.team.implementationType as "Hardware" | "Software");
+            if (result.team.implementationType === "Hardware" || result.team.implementationType === "Software") {
+              setImplementationType(result.team.implementationType);
             }
-            setSubmission({
-              pptUrl: result.team.pptUrl || "",
-              understanding: result.team.understanding || "",
-              solutionSummary: result.team.solutionSummary || ""
-            });
             setFinalSubmission({
               finalDocUrl: result.team.finalDocUrl || "",
               finalRepoUrl: result.team.finalRepoUrl || "",
@@ -245,37 +233,21 @@ export default function ProfilePage() {
     }
   };
 
-  const handleSaveTrack = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!selectedTrack || isPhase1Locked) return;
-    setTrackStatus("loading");
-    setTrackMsg("");
-    const res = await selectProblemStatement(user!.uid, selectedTrack);
-    if (res.success) {
-      setTrackStatus("success");
-      setTrackMsg("Problem Statement locked successfully!");
-      fetchTeam();
-    } else {
-      setTrackStatus("error");
-      setTrackMsg(res.error || "Failed to set problem statement.");
-    }
-  };
-
   const handleSubmitProject = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (isPhase1Locked) return;
+    if (isPhase1Locked || !isIdeaComplete) return;
     setSubmitting(true);
     setSubError("");
     setSubMsg("");
     const res = await submitProject(user!.uid, {
-      ...submission,
+      problemStatement: selectedTrack,
       implementationType,
     });
     if (res.success) {
-      setSubMsg("Idea presentation submitted and locked successfully! Ready for jury evaluation.");
+      setSubMsg("Problem statement and implementation mode submitted and locked successfully!");
       fetchTeam();
     } else {
-      setSubError(res.error || "Failed to submit presentation.");
+      setSubError(res.error || "Failed to save selection.");
     }
     setSubmitting(false);
   };
@@ -581,29 +553,65 @@ export default function ProfilePage() {
               </div>
             </div>
 
-            {/* ═════════ VIEW 1: PHASE 1 (IDEA SUBMISSION & TRACK SELECTION) ═════════ */}
+            {/* ═════════ VIEW 1: PHASE 1 (PROBLEM STATEMENT & MODE SELECTION) ═════════ */}
             {teamData.isLeader && !isFinalActive && (
               <div className="space-y-8 animate-fadeIn">
-                {/* Problem Statement Track Selection */}
                 <div className="bg-white/[0.03] border border-white/10 rounded-3xl p-6 md:p-8 backdrop-blur-2xl space-y-6">
                   <div className="border-b border-white/10 pb-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div className="space-y-1">
                       <div className="inline-flex items-center gap-2 text-xs font-mono text-cyan-400 uppercase tracking-widest font-semibold">
-                        PROTOCOL: TRACK ALLOCATION
+                        STAGE 01: PROBLEM STATEMENT SELECTION
                       </div>
-                      <h3 className="text-xl font-bold text-white">Select Your Problem Statement</h3>
+                      <h3 className="text-xl font-bold text-white">Select Problem Statement &amp; Mode</h3>
+                      <p className="text-xs text-white/60">
+                        Choose your team&apos;s problem statement and select Hardware or Software below based on the problem requirements.
+                      </p>
                     </div>
                     {teamData.team.problemStatement && (
                       <span className={`px-3.5 py-1 rounded-full text-xs font-mono font-semibold ${isPhase1Locked
                         ? "bg-amber-500/20 border border-amber-500/30 text-amber-300"
                         : "bg-emerald-500/20 border border-emerald-500/30 text-emerald-400"
                         }`}>
-                        {isPhase1Locked ? `🔒 TRACK LOCKED: ${currentPS ? `PS ${currentPS.psNumber} • ${currentPS.track}` : teamData.team.problemStatement}` : `✓ TRACK SELECTED: ${currentPS ? `PS ${currentPS.psNumber} • ${currentPS.track}` : teamData.team.problemStatement}`}
+                        {isPhase1Locked
+                          ? `🔒 LOCKED: ${currentPS ? `PS ${currentPS.psNumber} • ${teamData.team.implementationType || currentPS.track}` : teamData.team.problemStatement}`
+                          : `✓ SELECTED: ${currentPS ? `PS ${currentPS.psNumber} • ${teamData.team.implementationType || currentPS.track}` : teamData.team.problemStatement}`}
                       </span>
                     )}
                   </div>
 
-                  <form onSubmit={handleSaveTrack} className="space-y-6">
+                  {/* Submission Status & Lock Banners */}
+                  {isPhase1Locked && (
+                    <div className="space-y-3">
+                      <div className="p-4 md:p-5 bg-amber-500/10 border border-amber-500/30 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono shadow-lg shadow-amber-500/5">
+                        <div>
+                          <span className="font-bold text-white text-sm block">Stage 1 Selection Locked</span>
+                          <span className="text-white/70">
+                            Recorded on {new Date(teamData.team.submittedAt).toLocaleString()}. Selections are locked and cannot be edited.
+                          </span>
+                        </div>
+                        <span className="px-3 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 font-mono text-xs font-bold uppercase shrink-0 border border-amber-500/30">
+                          Locked
+                        </span>
+                      </div>
+                    </div>
+                  )}
+
+                  {isPhase1UnlockedByAdmin && (
+                    <div className="p-4 md:p-5 bg-cyan-500/10 border border-cyan-500/30 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono shadow-lg shadow-cyan-500/10">
+                      <div>
+                        <span className="font-bold text-white text-sm block">Selection Unlocked</span>
+                        <span className="text-cyan-200/80">
+                          Your submission page has been unlocked. You can now update your problem statement and Hardware/Software selection. Submitting will lock your changes again.
+                        </span>
+                      </div>
+                      <span className="px-3.5 py-1.5 rounded-lg bg-cyan-500/20 text-cyan-300 font-mono text-xs font-bold uppercase shrink-0 border border-cyan-500/40">
+                        UNLOCKED FOR EDITING
+                      </span>
+                    </div>
+                  )}
+
+                  <form onSubmit={handleSubmitProject} className="space-y-6">
+                    {/* Problem Statement Grid */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {allProblemStatements.map((ps) => {
                         const isSelected = selectedTrack === ps.id;
@@ -611,7 +619,20 @@ export default function ProfilePage() {
                           <div
                             key={ps.id}
                             onClick={() => {
-                              if (!isPhase1Locked) setSelectedTrack(ps.id);
+                              if (isPhase1Locked) return;
+                              setSelectedTrack(ps.id);
+                              if (ps.mode === "software") {
+                                setImplementationType("Software");
+                              } else if (ps.mode === "hardware") {
+                                setImplementationType("Hardware");
+                              } else {
+                                const savedMatchesPS = teamData?.team?.problemStatement === ps.id;
+                                setImplementationType(
+                                  savedMatchesPS && (teamData?.team?.implementationType === "Hardware" || teamData?.team?.implementationType === "Software")
+                                    ? teamData.team.implementationType
+                                    : ""
+                                );
+                              }
                             }}
                             className={`p-5 rounded-2xl border transition-all duration-200 flex flex-col justify-between space-y-3 ${isPhase1Locked ? "cursor-not-allowed" : "cursor-pointer"
                               } ${isSelected
@@ -652,186 +673,67 @@ export default function ProfilePage() {
                       })}
                     </div>
 
-                    <div className="flex items-center justify-end pt-3 border-t border-white/5">
-                      {isPhase1Locked ? (
-                        <div className="px-5 py-2.5 bg-white/5 border border-white/10 text-white/40 font-mono text-xs rounded-xl cursor-not-allowed">
-                          Track Locked with Idea Submission
-                        </div>
+                    {/* Conditional Hardware / Software Selection Below Problem Statements */}
+                    <div className="pt-4 border-t border-white/10 space-y-3">
+                      <label className="text-xs font-semibold text-white/80 uppercase tracking-wider block">
+                        Hardware or Software Selection <span className="text-cyan-400">*</span>
+                      </label>
+                      {!currentPS ? (
+                        <p className="text-xs font-mono text-white/50 py-2">
+                          Select a problem statement above to choose your implementation track.
+                        </p>
                       ) : (
-                        <button
-                          type="submit"
-                          disabled={!selectedTrack || trackStatus === "loading"}
-                          className="px-6 py-3 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 disabled:opacity-40 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg shadow-cyan-500/20 cursor-pointer"
-                        >
-                          {trackStatus === "loading" ? "Locking Track..." : "Confirm Problem Statement"}
-                        </button>
+                        <div className={`grid gap-3 max-w-md ${currentPS.mode === "both" ? "grid-cols-2" : "grid-cols-1"}`}>
+                          {(currentPS.mode === "hardware" || currentPS.mode === "both") && (
+                            <button
+                              type="button"
+                              disabled={isPhase1Locked}
+                              onClick={() => setImplementationType("Hardware")}
+                              className={`py-3 px-4 rounded-xl font-mono text-xs font-bold border transition-all flex items-center justify-center ${implementationType === "Hardware"
+                                ? "bg-amber-500/20 border-amber-500 text-amber-300 shadow-lg shadow-amber-500/10 ring-1 ring-amber-500/50"
+                                : isPhase1Locked
+                                  ? "bg-white/[0.02] border-white/5 text-white/25 cursor-not-allowed opacity-40"
+                                  : "bg-black/40 border-white/10 text-white/70 hover:text-white hover:border-white/30 cursor-pointer"
+                                }`}
+                            >
+                              Hardware
+                            </button>
+                          )}
+
+                          {(currentPS.mode === "software" || currentPS.mode === "both") && (
+                            <button
+                              type="button"
+                              disabled={isPhase1Locked}
+                              onClick={() => setImplementationType("Software")}
+                              className={`py-3 px-4 rounded-xl font-mono text-xs font-bold border transition-all flex items-center justify-center ${implementationType === "Software"
+                                ? "bg-blue-500/20 border-blue-500 text-blue-300 shadow-lg shadow-blue-500/10 ring-1 ring-blue-500/50"
+                                : isPhase1Locked
+                                  ? "bg-white/[0.02] border-white/5 text-white/25 cursor-not-allowed opacity-40"
+                                  : "bg-black/40 border-white/10 text-white/70 hover:text-white hover:border-white/30 cursor-pointer"
+                                }`}
+                            >
+                              Software
+                            </button>
+                          )}
+                        </div>
                       )}
                     </div>
 
-                    {trackMsg && (
-                      <div className={`p-3.5 rounded-xl text-center text-xs font-mono ${trackStatus === "error" ? 'bg-red-500/10 text-red-400 border border-red-500/20' : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
-                        }`}>
-                        {trackMsg}
-                      </div>
-                    )}
-                  </form>
-
-                  <p className="text-[10px] text-white/45 leading-relaxed pt-1">
-                    A reimbursement of actual project-related hardware expenses, subject to a maximum cap of ₹5,000 per team, will be provided to the three selected teams upon submission of valid purchase bills and approval by the organizing committee.
-                  </p>
-                </div>
-
-                {/* Phase 1: Presentation & Abstract Submission Form */}
-                <div className="bg-white/[0.03] border border-white/10 rounded-3xl p-6 md:p-8 backdrop-blur-2xl space-y-6">
-                  <div className="border-b border-white/10 pb-4 space-y-1">
-                    <div className="inline-flex items-center gap-2 text-xs font-mono text-cyan-400 uppercase tracking-widest font-semibold">
-                      STAGE 01: IDEA &amp; ABSTRACT SUBMISSION
-                    </div>
-                    <h3 className="text-xl font-bold text-white">Idea &amp; Presentation Submission</h3>
-                    <p className="text-xs text-white/60">
-                      Submit your team presentation link, problem statement understanding, and solution architecture.
+                    <p className="text-[10px] text-white/45 leading-relaxed">
+                      A reimbursement of actual project-related hardware expenses, subject to a maximum cap of ₹5,000 per team, will be provided to the three selected teams upon submission of valid purchase bills and approval by the organizing committee.
                     </p>
-                  </div>
 
-                  {/* Submission Status & Lock Banners */}
-                  {isPhase1Locked && (
-                    <div className="space-y-3">
-                      <div className="p-4 md:p-5 bg-amber-500/10 border border-amber-500/30 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono shadow-lg shadow-amber-500/5">
-                        <div>
-                          <span className="font-bold text-white text-sm block">Stage 1 Submission Locked</span>
-                          <span className="text-white/70">
-                            Recorded on {new Date(teamData.team.submittedAt).toLocaleString()}. Submissions are locked and cannot be edited.
-                          </span>
-                        </div>
-                        <div className="flex flex-wrap items-center gap-2">
-                          {submission.pptUrl && (
-                            <a
-                              href={submission.pptUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="px-3 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 font-mono text-xs font-bold transition-all"
-                            >
-                              View Slides ↗
-                            </a>
-                          )}
-                          <span className="px-3 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 font-mono text-xs font-bold uppercase shrink-0 border border-amber-500/30">
-                            Locked
-                          </span>
-                        </div>
-                      </div>
-                      <p className="text-[11px] text-amber-300/80 font-mono bg-amber-500/5 border border-amber-500/20 p-3 rounded-xl">
-                        Your team&apos;s submission is locked and cannot be changed. Please contact the hackathon administration if you require assistance.
-                      </p>
-                    </div>
-                  )}
-
-                  {isPhase1UnlockedByAdmin && (
-                    <div className="p-4 md:p-5 bg-cyan-500/10 border border-cyan-500/30 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono shadow-lg shadow-cyan-500/10">
-                      <div>
-                        <span className="font-bold text-white text-sm block">Submission Unlocked</span>
-                        <span className="text-cyan-200/80">
-                          Your submission page has been unlocked. You can now update your presentation link and abstract. Note: Submitting will lock your changes again.
-                        </span>
-                      </div>
-                      <span className="px-3.5 py-1.5 rounded-lg bg-cyan-500/20 text-cyan-300 font-mono text-xs font-bold uppercase shrink-0 border border-cyan-500/40">
-                        UNLOCKED FOR EDITING
-                      </span>
-                    </div>
-                  )}
-
-                  <form onSubmit={handleSubmitProject} className="space-y-5">
-                    {/* Implementation Type Selection */}
-                    <div className="space-y-2">
-                      <label className="text-xs font-semibold text-white/80 uppercase tracking-wider block">
-                        Implementation Type <span className="text-cyan-400">*</span>
-                      </label>
-                      <div className="grid grid-cols-2 gap-3 max-w-md">
-                        <button
-                          type="button"
-                          disabled={currentPS?.mode === "software"}
-                          onClick={() => setImplementationType("Hardware")}
-                          className={`py-2.5 px-4 rounded-xl font-mono text-xs font-bold border transition-all flex items-center justify-center ${implementationType === "Hardware"
-                            ? "bg-amber-500/20 border-amber-500 text-amber-300 shadow-lg shadow-amber-500/10 ring-1 ring-amber-500/50"
-                            : currentPS?.mode === "software"
-                              ? "bg-white/[0.02] border-white/5 text-white/20 cursor-not-allowed opacity-40"
-                              : "bg-black/40 border-white/10 text-white/60 hover:text-white hover:border-white/30 cursor-pointer"
-                            }`}
-                        >
-                          Hardware
-                        </button>
-
-                        <button
-                          type="button"
-                          disabled={currentPS?.mode === "hardware"}
-                          onClick={() => setImplementationType("Software")}
-                          className={`py-2.5 px-4 rounded-xl font-mono text-xs font-bold border transition-all flex items-center justify-center ${implementationType === "Software"
-                            ? "bg-blue-500/20 border-blue-500 text-blue-300 shadow-lg shadow-blue-500/10 ring-1 ring-blue-500/50"
-                            : currentPS?.mode === "hardware"
-                              ? "bg-white/[0.02] border-white/5 text-white/20 cursor-not-allowed opacity-40"
-                              : "bg-black/40 border-white/10 text-white/60 hover:text-white hover:border-white/30 cursor-pointer"
-                            }`}
-                        >
-                          Software
-                        </button>
-                      </div>
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <label className="text-xs font-semibold text-white/80 uppercase tracking-wider block">
-                        Presentation / PPT Link <span className="text-cyan-400">*</span>
-                      </label>
-                      <input
-                        type="url"
-                        required
-                        disabled={isPhase1Locked}
-                        value={submission.pptUrl}
-                        onChange={(e) => setSubmission({ ...submission, pptUrl: e.target.value })}
-                        placeholder="https://docs.google.com/presentation/d/... or Canva / Drive link"
-                        className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/30 focus:ring-2 focus:ring-cyan-500/50 outline-none font-mono text-sm disabled:opacity-50 disabled:cursor-not-allowed"
-                      />
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <label className="text-xs font-semibold text-white/80 uppercase tracking-wider block">
-                        Understanding of Problem Statement <span className="text-cyan-400">*</span>
-                      </label>
-                      <textarea
-                        required
-                        rows={3}
-                        disabled={isPhase1Locked}
-                        value={submission.understanding}
-                        onChange={(e) => setSubmission({ ...submission, understanding: e.target.value })}
-                        placeholder="Explain your team's understanding of the core issues and technical constraints..."
-                        className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/30 focus:ring-2 focus:ring-cyan-500/50 outline-none font-mono text-sm leading-relaxed disabled:opacity-50 disabled:cursor-not-allowed"
-                      />
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <label className="text-xs font-semibold text-white/80 uppercase tracking-wider block">
-                        Proposed Solution Architecture <span className="text-cyan-400">*</span>
-                      </label>
-                      <textarea
-                        required
-                        rows={3}
-                        disabled={isPhase1Locked}
-                        value={submission.solutionSummary}
-                        onChange={(e) => setSubmission({ ...submission, solutionSummary: e.target.value })}
-                        placeholder="Outline your tech stack, system architecture, and novelty of your idea..."
-                        className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/30 focus:ring-2 focus:ring-cyan-500/50 outline-none font-mono text-sm leading-relaxed disabled:opacity-50 disabled:cursor-not-allowed"
-                      />
-                    </div>
-
-                    <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="pt-2 border-t border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       {!isPhase1Submitted ? (
                         <p className="text-[11px] font-mono text-white/50">
-                          Once submitted, your presentation and abstract will be locked and cannot be changed.
+                          Once submitted, your problem statement and Hardware/Software selection will be locked.
                         </p>
                       ) : (
                         <div />
                       )}
                       {isPhase1Locked ? (
                         <div className="px-6 py-3.5 bg-white/5 border border-white/10 rounded-xl text-white/40 font-mono text-xs font-bold uppercase cursor-not-allowed">
-                          Submission Locked
+                          Selection Locked
                         </div>
                       ) : (
                         <button
@@ -845,10 +747,10 @@ export default function ProfilePage() {
                           {submitting ? (
                             <>
                               <span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin"></span>
-                              <span>Saving &amp; Locking...</span>
+                              <span>Submitting &amp; Locking...</span>
                             </>
                           ) : (
-                            <span>{isPhase1UnlockedByAdmin ? "Update & Re-lock Idea Submission" : "Submit Idea Deliverable"}</span>
+                            <span>{isPhase1UnlockedByAdmin ? "Update & Re-lock Selection" : "Submit Selection"}</span>
                           )}
                         </button>
                       )}

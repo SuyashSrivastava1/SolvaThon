@@ -416,9 +416,9 @@ export default function HostelTeamPage() {
         <footer className="pt-10 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-cyan-400"></span>
-            <span>Solve-a-thon 2026-27 · VIT Chennai</span>
+            <span>Solve-a-thon 2027 · VIT Chennai</span>
           </div>
-          <span>© 2026 SOLVE-A-THON. ALL RIGHTS RESERVED.</span>
+          <span>© 2027 SOLVE-A-THON. ALL RIGHTS RESERVED.</span>
         </footer>
       </div>
     </div>

@@ -550,7 +550,7 @@ const MESS_TYPES_BY_CATERER: Record<string, string[]> = {
               className="mt-0.5 w-4 h-4 accent-cyan-500 rounded cursor-pointer shrink-0"
             />
             <label htmlFor="consentAgreed" className="text-[11px] text-white/70 leading-snug cursor-pointer">
-              I verify that I am currently a residential student residing on the VIT campus. I agree to abide by all the hackathon guidelines, overnight attendance checks, and lab protocols.
+              I verify that I am currently a residential student residing on the VIT campus. I agree to abide by all the hackathon guidelines and overnight attendance checks.
             </label>
           </div>
 

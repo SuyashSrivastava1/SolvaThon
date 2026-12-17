@@ -1,11 +1,11 @@
 {
-  "totalPool": "₹1,00,000+ Prize Pool",
+  "totalPool": "₹22,000 Prize Pool",
   "disbursementNote": "Disbursed via instant direct bank transfer",
   "tiers": [
     {
-      "rank": "1ST · CHAMPION",
+      "rank": "1st Position",
       "icon": "trophy",
-      "amount": "₹50,000",
+      "amount": "₹10,000",
       "color": "#38bdf8",
       "order": "order-1 md:order-2",
       "desc": "Direct cash + V-TBI incubation interview + Rolling Championship Trophy.",
@@ -15,9 +15,9 @@
       ]
     },
     {
-      "rank": "2ND · RUNNER UP",
+      "rank": "2nd Position",
       "icon": "military_tech",
-      "amount": "₹30,000",
+      "amount": "₹7,000",
       "color": "#cbd5e1",
       "order": "order-2 md:order-1",
       "desc": "Direct cash + GPU Cloud Credits + Team Commendation Medal.",
@@ -27,9 +27,9 @@
       ]
     },
     {
-      "rank": "3RD · THIRD PLACE",
+      "rank": "3rd Position",
       "icon": "workspace_premium",
-      "amount": "₹20,000",
+      "amount": "₹5,000",
       "color": "#fbbf24",
       "order": "order-3",
       "desc": "Direct cash + Edge Vision Hardware Dev Kits for each team member.",

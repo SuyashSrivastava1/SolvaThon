@@ -327,7 +327,7 @@ function ThemeMarqueeCard({ theme }: { theme: (typeof themes)[number] }) {
         <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 12.5, lineHeight: 1.5, color: '#cbd5e1', marginBottom: '0.6rem' }} className="line-clamp-4">
           {theme.description}
         </p>
-        <span className="text-xs font-mono font-bold text-slate-200 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+        <span className="text-[12px] font-mono font-bold text-slate-200 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
           View Problem Statements →
         </span>
       </div>
@@ -464,11 +464,11 @@ export default function Home() {
                 className="w-8 h-8 sm:w-9 sm:h-9 object-contain transition-transform group-hover:scale-105 drop-shadow-[0_0_12px_rgba(255,100,80,0.3)]"
               />
               <div className="hidden sm:flex flex-col leading-none">
-                <span style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 700, fontSize: 14, color: '#e2e8f0', letterSpacing: '-0.02em' }}>
+                <span style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 700, fontSize: 16, color: '#e2e8f0', letterSpacing: '-0.02em' }}>
                   Solve-a-thon
                 </span>
-                <span style={{ fontFamily: "'JetBrains Mono', monospace", fontWeight: 500, fontSize: 10, color: '#64748b', letterSpacing: '0.05em' }}>
-                  2026-27
+                <span style={{ fontFamily: "'JetBrains Mono', monospace", fontWeight: 500, fontSize: 12, color: '#64748b', letterSpacing: '0.05em' }}>
+                  2027
                 </span>
               </div>
             </Link>
@@ -485,17 +485,17 @@ export default function Home() {
                   key={n.id}
                   href={`#${n.id}`}
                   onClick={e => scrollTo(e, n.id)}
-                  style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, fontWeight: 500, color: '#94a3b8', transition: 'color 0.2s', cursor: 'pointer' }}
+                  style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 14, fontWeight: 500, color: '#94a3b8', transition: 'color 0.2s', cursor: 'pointer' }}
                   onMouseEnter={e => (e.currentTarget.style.color = '#f1f5f9')}
                   onMouseLeave={e => (e.currentTarget.style.color = '#94a3b8')}
                 >
                   {n.l}
                 </a>
               ))}
-              <Link href="/hostel-team" style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, fontWeight: 500, color: '#94a3b8' }} className="hover:!text-slate-100 transition-colors">
+              <Link href="/hostel-team" style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 14, fontWeight: 500, color: '#94a3b8' }} className="hover:!text-slate-100 transition-colors">
                 Hostel Team
               </Link>
-              <Link href="/rules" style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, fontWeight: 500, color: '#94a3b8' }} className="hover:!text-slate-100 transition-colors">
+              <Link href="/rules" style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 14, fontWeight: 500, color: '#94a3b8' }} className="hover:!text-slate-100 transition-colors">
                 Rules
               </Link>
             </nav>
@@ -503,7 +503,7 @@ export default function Home() {
             <div className="flex items-center gap-3 shrink-0">
               <Link
                 href={isAdmin ? "/admin" : user ? "/profile" : "/register"}
-                className="inline-flex items-center justify-center px-4 sm:px-5 py-2 rounded-xl font-semibold text-[13px] transition-all hover:scale-[1.03] active:scale-[0.98]"
+                className="inline-flex items-center justify-center px-4 sm:px-5 py-2 rounded-xl font-semibold text-sm sm:text-[15px] transition-all hover:scale-[1.03] active:scale-[0.98]"
                 style={{
                   background: isAdmin
                     ? 'linear-gradient(135deg, #a855f7 0%, #ec4899 100%)'
@@ -538,26 +538,40 @@ export default function Home() {
                 {/* Left Side: Big Bold Text & CTAs shifted upwards */}
                 <div className="lg:col-span-7 flex flex-col items-start text-left gap-3.5 sm:gap-4 min-w-0">
                   {/* Eyebrow */}
-                  <motion.span variants={fadeItem} className="text-[11px] tracking-[0.14em]" style={{ fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, color: '#67e8f9', textTransform: 'uppercase' }}>
+                  <motion.span variants={fadeItem} className="text-xs sm:text-[13px] tracking-[0.14em]" style={{ fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, color: '#67e8f9', textTransform: 'uppercase' }}>
                     VIT Chennai · Hostellite Hackathon
                   </motion.span>
 
-                  {/* Massive Title */}
-                  <motion.div variants={fadeItem} className="flex flex-col max-w-full">
-                    <h1 style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 900, letterSpacing: '-0.04em', lineHeight: 1.02, fontSize: 'clamp(2.35rem, 8.2vw, 6.4rem)' }} className="flex flex-col">
-                      <span className="text-white">SOLVE</span>
-                      <div className="flex flex-wrap items-baseline gap-x-2 sm:gap-x-3 gap-y-1">
+                  {/* Massive Single-Line Title */}
+                  <motion.div variants={fadeItem} className="max-w-full">
+                    <h1
+                      style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 900, letterSpacing: '-0.03em', lineHeight: 1.05, fontSize: 'clamp(1.65rem, 4.6vw, 4rem)' }}
+                      className="whitespace-nowrap inline-flex items-baseline gap-x-2 sm:gap-x-3"
+                    >
+                      <span>
+                        <span className="text-white">SOLVE</span>
                         <span className="text-cyan-400">-A-</span>
                         <span className="text-white">THON</span>
-                        <span style={{ fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, color: '#64748b', letterSpacing: '0.15em' }} className="self-center text-xs sm:text-sm ml-1 sm:ml-2">
-                          2026-27
-                        </span>
-                      </div>
+                      </span>
+                      <span className="text-slate-300">2027</span>
                     </h1>
                   </motion.div>
 
+                  {/* Event Date, Time & Venue */}
+                  <motion.div
+                    variants={fadeItem}
+                    className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm sm:text-base font-medium text-slate-200"
+                    style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+                  >
+                    <span><span className="text-slate-400">Date:</span> January 8 and 9</span>
+                    <span className="text-slate-600 hidden sm:inline">·</span>
+                    <span><span className="text-slate-400">Time:</span> 4:00 PM onwards</span>
+                    <span className="text-slate-600 hidden sm:inline">·</span>
+                    <span><span className="text-slate-400">Venue:</span> MG Auditorium</span>
+                  </motion.div>
+
                   {/* Subtitle (24 hours!) */}
-                  <motion.p variants={fadeItem} className="max-w-xl text-sm sm:text-[15px]" style={{ fontFamily: "'Inter', sans-serif", lineHeight: 1.6, color: '#94a3b8' }}>
+                  <motion.p variants={fadeItem} className="max-w-xl text-sm sm:text-base" style={{ fontFamily: "'Inter', sans-serif", lineHeight: 1.6, color: '#94a3b8' }}>
                     VIT Chennai&apos;s premier hackathon exclusively for hostellites. 24 hours of nocturnal engineering, distributed systems, and real campus challenges.
                   </motion.p>
 
@@ -591,7 +605,7 @@ export default function Home() {
                     { val: `${Math.max(100, participantCount)}+`, label: 'Registered' },
                     { val: '24h', label: 'Hackathon' },
                     { val: 'VIT', label: 'Chennai' },
-                    { val: '₹1L+', label: 'Prizes' },
+                    { val: '₹22K', label: 'Prizes' },
                   ].map((s) => (
                     <motion.div
                       variants={popCard}
@@ -634,7 +648,7 @@ export default function Home() {
                 <motion.h2 variants={fadeItem} style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 900, fontSize: 'clamp(1.75rem, 5vw, 3.8rem)', color: '#f1f5f9', letterSpacing: '-0.03em', lineHeight: 1.15 }}>
                   <Link href="/themes" className="text-inherit no-underline">Themes</Link> &amp; Problem Statements
                 </motion.h2>
-                <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, color: '#94a3b8', maxWidth: 640 }} className="mt-1">
+                <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 16, color: '#94a3b8', maxWidth: 640 }} className="mt-1">
                   Hover to preview each theme, and click through to inspect its dedicated problem statements, technical requirements, and official dossier.
                 </p>
               </div>
@@ -856,7 +870,7 @@ export default function Home() {
                         <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: item.color }} />
                       </div>
 
-                      <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10, fontWeight: 700, color: item.color }}>
+                      <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11.5, fontWeight: 700, color: item.color }}>
                         {item.time}
                       </span>
                       <span
@@ -865,7 +879,7 @@ export default function Home() {
                       >
                         {item.title}
                       </span>
-                      <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: '#94a3b8' }}>
+                      <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 14.5, color: '#94a3b8' }}>
                         {item.desc}
                       </p>
                     </div>
@@ -907,16 +921,16 @@ export default function Home() {
                         />
                       </div>
                       <div
-                        className="absolute top-3 right-3 px-2 py-[3px] rounded-md"
-                        style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 9, fontWeight: 700, background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(8px)', color: '#38bdf8', border: '1px solid rgba(255,255,255,0.06)' }}
+                        className="absolute top-3 right-3 px-2.5 py-[3px] rounded-md"
+                        style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10.5, fontWeight: 700, background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(8px)', color: '#38bdf8', border: '1px solid rgba(255,255,255,0.06)' }}
                       >
                         {p.tag}
                       </div>
                     </div>
                     <div className="p-4 sm:p-5 flex flex-col gap-1.5 flex-1">
-                      <h4 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: 15, color: '#f1f5f9' }}>{p.name}</h4>
-                      <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10, fontWeight: 600, color: '#38bdf8' }}>{p.role}</span>
-                      <div className="mt-auto pt-3 flex flex-col gap-1" style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 9, color: '#475569' }}>
+                      <h4 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: 16, color: '#f1f5f9' }}>{p.name}</h4>
+                      <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11.5, fontWeight: 600, color: '#38bdf8' }}>{p.role}</span>
+                      <div className="mt-auto pt-3 flex flex-col gap-1" style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10.5, color: '#475569' }}>
                         <span>{p.jurisdiction}</span>
                         <span style={{ color: '#64748b' }}>{p.email}</span>
                       </div>
@@ -971,15 +985,15 @@ export default function Home() {
                   <motion.h3 variants={fadeItem} style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 900, fontSize: 'clamp(1.8rem, 4vw, 3rem)', color: '#f1f5f9', letterSpacing: '-0.03em', lineHeight: 1.15 }}>
                     {prizes.totalPool}
                   </motion.h3>
-                  <motion.p variants={fadeItem} style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10, color: '#64748b', letterSpacing: '0.15em', textTransform: 'uppercase' }}>
+                  <motion.p variants={fadeItem} style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, color: '#64748b', letterSpacing: '0.15em', textTransform: 'uppercase' }}>
                     {prizes.disbursementNote}
                   </motion.p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                   {prizes.tiers.map(tier => {
-                    const isFirst = tier.rank.includes('1ST');
-                    const isSecond = tier.rank.includes('2ND');
+                    const isFirst = tier.rank.toUpperCase().includes('1ST');
+                    const isSecond = tier.rank.toUpperCase().includes('2ND');
                     const medalStyle = isFirst
                       ? {
                           background: 'linear-gradient(135deg, rgba(250, 204, 21, 0.24) 0%, rgba(202, 138, 4, 0.12) 50%, rgba(15, 23, 42, 0.88) 100%)',
@@ -1014,7 +1028,7 @@ export default function Home() {
                       >
                         <div className="relative z-10 flex flex-col gap-3">
                           <div className="flex items-center justify-between">
-                            <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10, fontWeight: 700, color: medalStyle.labelColor }}>{tier.rank}</span>
+                            <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 13, fontWeight: 700, color: medalStyle.labelColor }}>{tier.rank}</span>
                           </div>
                           <div style={{ fontFamily: "'Outfit', sans-serif", fontWeight: isFirst ? 900 : 800, fontSize: isFirst ? 44 : 36, color: '#f1f5f9', letterSpacing: '-0.04em' }}>
                             {tier.amount}
@@ -1133,21 +1147,21 @@ export default function Home() {
                 alt="Solve-a-thon Logo"
                 className="w-7 h-7 object-contain"
               />
-              <span style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 600, fontSize: 13, color: '#64748b' }}>
-                Solve-a-thon 2026-27 · VIT Chennai
+              <span style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 600, fontSize: 15, color: '#64748b' }}>
+                Solve-a-thon 2027 · VIT Chennai
               </span>
             </div>
           </div>
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 pt-4" style={{ borderTop: '1px solid rgba(255,255,255,0.04)' }}>
             <div className="flex flex-col gap-1">
-              <p style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 13, color: '#94a3b8' }}>
+              <p style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 14.5, color: '#94a3b8' }}>
                 Organized by Solve-a-thon Technical Committee & Student Guild
               </p>
-              <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10, color: '#475569' }}>
+              <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11.5, color: '#475569' }}>
                 Direct Enquiries: 7351066433/9437155144
               </p>
             </div>
-            <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10, color: '#334155' }}>
+            <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11.5, color: '#334155' }}>
               © 2027 SOLVE-A-THON. ALL RIGHTS RESERVED.
             </p>
           </div>

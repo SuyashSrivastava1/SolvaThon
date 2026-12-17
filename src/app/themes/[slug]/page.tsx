@@ -42,7 +42,7 @@ export default function ThemePage({ params }: PageProps) {
         <div className="border-b border-white/10 pb-4 flex items-center justify-between">
           <Link
             href="/#problems"
-            className="inline-flex items-center gap-2 text-xs font-mono text-slate-300 hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-mono text-slate-300 hover:text-white transition-colors"
           >
             <span className="material-symbols-outlined text-base">arrow_back</span>
             Back to Themes
@@ -50,7 +50,7 @@ export default function ThemePage({ params }: PageProps) {
 
           <Link
             href="/themes"
-            className="text-xs font-mono text-slate-400 hover:text-white transition-colors"
+            className="text-sm font-mono text-slate-400 hover:text-white transition-colors"
           >
             All Themes
           </Link>
@@ -58,19 +58,19 @@ export default function ThemePage({ params }: PageProps) {
 
         {/* Theme Header */}
         <div className="space-y-3 pb-6 border-b border-white/10 min-w-0">
-          <span className="text-xs font-mono font-bold uppercase tracking-widest text-slate-400 block">
+          <span className="text-sm font-mono font-bold uppercase tracking-widest text-slate-400 block">
             Theme 0{theme.number}
           </span>
 
-          <h1 className="text-2xl sm:text-4xl font-bold text-white tracking-tight leading-snug">
+          <h1 className="text-3xl sm:text-4xl font-bold text-white tracking-tight leading-snug">
             {theme.title}
           </h1>
 
-          <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-4xl">
+          <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-4xl">
             {theme.detailedDescription}
           </p>
 
-          <div className="pt-1 flex flex-wrap items-center gap-4 text-xs text-slate-400">
+          <div className="pt-1 flex flex-wrap items-center gap-4 text-sm text-slate-400">
             <span>{theme.problemStatements.length} Problem Statements</span>
             <span>·</span>
             <span>Posters &amp; Official Dossiers Ready</span>
@@ -80,10 +80,10 @@ export default function ThemePage({ params }: PageProps) {
         {/* Problem Statements */}
         <div className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-white/10 pb-3 gap-2">
-            <h2 className="text-lg font-bold text-white">
+            <h2 className="text-xl sm:text-2xl font-bold text-white">
               Problem Statements
             </h2>
-            <span className="text-xs font-mono text-slate-400">
+            <span className="text-sm font-mono text-slate-400">
               Preview or download official posters below
             </span>
           </div>
@@ -102,11 +102,11 @@ export default function ThemePage({ params }: PageProps) {
                   {/* Top Bar with Badges and Download Buttons */}
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/5 pb-3">
                     <div className="flex items-center gap-3">
-                      <span className="font-mono text-xs font-bold text-cyan-400 px-2 py-0.5 rounded-md bg-cyan-500/10 border border-cyan-500/20">
+                      <span className="font-mono text-sm font-bold text-cyan-400 px-2.5 py-0.5 rounded-md bg-cyan-500/10 border border-cyan-500/20">
                         {ps.id}
                       </span>
-                      <span className="text-white/30 text-xs">•</span>
-                      <span className="text-xs font-mono text-white/50 uppercase tracking-wider">
+                      <span className="text-white/30 text-sm">•</span>
+                      <span className="text-sm font-mono text-white/60 uppercase tracking-wider">
                         {ps.track}
                       </span>
                     </div>
@@ -117,10 +117,10 @@ export default function ThemePage({ params }: PageProps) {
                       <button
                         type="button"
                         onClick={() => setPreviewPoster(poster)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 text-xs font-mono transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 text-xs sm:text-sm font-mono transition-colors cursor-pointer"
                         title="Preview infographic poster"
                       >
-                        <span className="material-symbols-outlined text-sm text-cyan-400">
+                        <span className="material-symbols-outlined text-base text-cyan-400">
                           visibility
                         </span>
                         <span>Preview</span>
@@ -129,11 +129,11 @@ export default function ThemePage({ params }: PageProps) {
                       {/* Download Poster */}
                       <a
                         href={poster.posterUrl}
-                        download={`Solve-A-Thon-2026-${ps.id}-Poster.${posterExt}`}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-mono text-xs font-bold transition-all shadow-md shadow-cyan-500/20 group cursor-pointer"
+                        download={`Solve-A-Thon-2027-${ps.id}-Poster.${posterExt}`}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-mono text-xs sm:text-sm font-bold transition-all shadow-md shadow-cyan-500/20 group cursor-pointer"
                         title="Download full infographic poster"
                       >
-                        <span className="material-symbols-outlined text-sm group-hover:translate-y-0.5 transition-transform">
+                        <span className="material-symbols-outlined text-base group-hover:translate-y-0.5 transition-transform">
                           image
                         </span>
                         <span>Download Poster</span>
@@ -142,21 +142,21 @@ export default function ThemePage({ params }: PageProps) {
                   </div>
 
                   {/* Title & Summary */}
-                  <div className="space-y-1.5">
-                    <h3 className="text-lg sm:text-xl font-bold text-white">
+                  <div className="space-y-2">
+                    <h3 className="text-xl sm:text-2xl font-bold text-white">
                       {ps.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-white/70 leading-relaxed">
+                    <p className="text-sm sm:text-base text-white/75 leading-relaxed">
                       {ps.description}
                     </p>
                   </div>
 
                   {/* Context */}
                   <div className="space-y-1.5 pt-1">
-                    <h4 className="text-xs font-semibold text-white/50 uppercase tracking-wider">
+                    <h4 className="text-xs sm:text-sm font-semibold text-white/55 uppercase tracking-wider">
                       Background &amp; Context
                     </h4>
-                    <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
+                    <p className="text-sm sm:text-base text-white/85 leading-relaxed">
                       {ps.detailedDescription}
                     </p>
                   </div>
@@ -164,10 +164,10 @@ export default function ThemePage({ params }: PageProps) {
                   {/* Challenges & Requirements */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
                     <div className="space-y-2">
-                      <h4 className="text-xs font-semibold text-white/60 uppercase tracking-wider">
+                      <h4 className="text-xs sm:text-sm font-semibold text-white/65 uppercase tracking-wider">
                         Challenges
                       </h4>
-                      <ul className="list-disc pl-4 space-y-1.5 text-xs text-white/70 leading-relaxed">
+                      <ul className="list-disc pl-4 space-y-2 text-sm sm:text-[15px] text-white/75 leading-relaxed">
                         {ps.challenges.map((c, idx) => (
                           <li key={idx}>{c}</li>
                         ))}
@@ -175,10 +175,10 @@ export default function ThemePage({ params }: PageProps) {
                     </div>
 
                     <div className="space-y-2">
-                      <h4 className="text-xs font-semibold text-white/60 uppercase tracking-wider">
+                      <h4 className="text-xs sm:text-sm font-semibold text-white/65 uppercase tracking-wider">
                         Key Requirements
                       </h4>
-                      <ul className="list-disc pl-4 space-y-1.5 text-xs text-white/70 leading-relaxed">
+                      <ul className="list-disc pl-4 space-y-2 text-sm sm:text-[15px] text-white/75 leading-relaxed">
                         {ps.requirements.map((r, idx) => (
                           <li key={idx}>{r}</li>
                         ))}
@@ -188,8 +188,8 @@ export default function ThemePage({ params }: PageProps) {
 
                   {/* Guidelines */}
                   {ps.guidelines && ps.guidelines.length > 0 && (
-                    <div className="pt-2 border-t border-white/5 text-xs text-white/60 leading-relaxed">
-                      <span className="font-semibold text-white/80">Guidelines: </span>
+                    <div className="pt-2 border-t border-white/5 text-sm text-white/65 leading-relaxed">
+                      <span className="font-semibold text-white/85">Guidelines: </span>
                       {ps.guidelines.join(" ")}
                     </div>
                   )}
@@ -204,12 +204,12 @@ export default function ThemePage({ params }: PageProps) {
           <a
             href={`/docs/Theme_${theme.number}.docx`}
             download={`Theme_${theme.number}.docx`}
-            className="px-5 sm:px-7 py-3.5 bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-mono text-xs font-bold uppercase tracking-wider rounded-xl transition-colors flex items-center justify-center text-center gap-2.5 sm:gap-3 cursor-pointer max-w-full"
+            className="px-5 sm:px-7 py-3.5 bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-mono text-xs sm:text-sm font-bold uppercase tracking-wider rounded-xl transition-colors flex items-center justify-center text-center gap-2.5 sm:gap-3 cursor-pointer max-w-full"
           >
             <span className="material-symbols-outlined text-lg shrink-0">download</span>
             <span>{`Download Official Theme ${theme.number} Dossier (.docx)`}</span>
           </a>
-          <p className="text-[11px] font-mono text-slate-400 text-center">
+          <p className="text-xs sm:text-sm font-mono text-slate-400 text-center">
             Includes Theme Rationale, Statement Index, and complete Problem Statement specifications in official format.
           </p>
         </div>
@@ -245,7 +245,7 @@ export default function ThemePage({ params }: PageProps) {
               <div className="flex items-center gap-2 shrink-0">
                 <a
                   href={previewPoster.posterUrl}
-                  download={`Solve-A-Thon-2026-${previewPoster.id}-Poster.${previewPoster.fileName.split('.').pop()}`}
+                  download={`Solve-A-Thon-2027-${previewPoster.id}-Poster.${previewPoster.fileName.split('.').pop()}`}
                   className="h-9 px-3 sm:px-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-mono text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <span className="material-symbols-outlined text-sm leading-none">download</span>
