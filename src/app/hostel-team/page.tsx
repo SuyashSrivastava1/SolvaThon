@@ -49,7 +49,7 @@ export default function HostelTeamPage() {
   const hostelTeam: HostelTeamColumn[] = rawHostelTeam as HostelTeamColumn[];
 
   return (
-    <div className="min-h-[calc(100vh-5rem)] sm:min-h-[calc(100vh-6rem)] bg-[#030712] text-white font-sans selection:bg-cyan-500/30 py-8 sm:py-12 px-4 sm:px-6 lg:px-8 overflow-x-hidden">
+    <div className="min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-5rem)] bg-[#030712] text-white font-sans selection:bg-cyan-500/30 py-8 sm:py-12 px-4 sm:px-6 lg:px-8 overflow-x-hidden">
       <div className="max-w-[1400px] mx-auto space-y-14">
         {/* Page Title */}
         <div className="text-center max-w-3xl mx-auto">

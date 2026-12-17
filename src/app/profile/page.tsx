@@ -307,7 +307,7 @@ export default function ProfilePage() {
 
   if (loading || fetching) {
     return (
-      <div className="min-h-[calc(100vh-5rem)] sm:min-h-[calc(100vh-6rem)] bg-[#030712] flex flex-col items-center justify-center text-white px-4">
+      <div className="min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-5rem)] bg-[#030712] flex flex-col items-center justify-center text-white px-4">
         <div className="w-12 h-12 border-4 border-cyan-500/20 border-t-cyan-400 rounded-full animate-spin mb-4"></div>
         <p className="text-white/60 font-mono text-xs tracking-widest uppercase">LOADING PROFILE...</p>
       </div>
@@ -316,7 +316,7 @@ export default function ProfilePage() {
 
   if (fetchError) {
     return (
-      <div className="min-h-[calc(100vh-5rem)] sm:min-h-[calc(100vh-6rem)] bg-[#030712] flex flex-col items-center justify-center text-white px-4">
+      <div className="min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-5rem)] bg-[#030712] flex flex-col items-center justify-center text-white px-4">
         <div className="max-w-md w-full bg-white/[0.04] border border-white/10 p-6 sm:p-8 rounded-3xl backdrop-blur-2xl text-center space-y-5 shadow-2xl">
           <div>
             <h2 className="text-xl font-bold text-white mb-1">Profile Data Unavailable</h2>
@@ -343,7 +343,7 @@ export default function ProfilePage() {
 
   if (!teamData || !teamData.participant) {
     return (
-      <div className="min-h-[calc(100vh-5rem)] sm:min-h-[calc(100vh-6rem)] bg-[#030712] flex flex-col items-center justify-center text-white px-4">
+      <div className="min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-5rem)] bg-[#030712] flex flex-col items-center justify-center text-white px-4">
         <div className="w-12 h-12 border-4 border-cyan-500/20 border-t-cyan-400 rounded-full animate-spin mb-4"></div>
         <p className="text-white/60 font-mono text-xs tracking-widest uppercase">LOADING PROFILE...</p>
       </div>
@@ -354,7 +354,7 @@ export default function ProfilePage() {
   const isFinalActive = teamData.submissionPhase === "FINAL";
 
   return (
-    <div className="min-h-[calc(100vh-5rem)] sm:min-h-[calc(100vh-6rem)] bg-[#030712] text-white font-sans selection:bg-cyan-500/30 py-8 sm:py-12 px-4 sm:px-6 lg:px-8 overflow-x-hidden">
+    <div className="min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-5rem)] bg-[#030712] text-white font-sans selection:bg-cyan-500/30 py-8 sm:py-12 px-4 sm:px-6 lg:px-8 overflow-x-hidden">
       <div className="max-w-[1400px] mx-auto space-y-10">
 
         {/* Navigation & Header */}

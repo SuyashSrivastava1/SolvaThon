@@ -438,7 +438,7 @@ export default function HomeClient({
           <ScrollFadeSection
             id="hero"
             initialVisible={true}
-            className="relative w-full min-h-[calc(100vh-5rem)] sm:min-h-[calc(100vh-6rem)] lg:h-[calc(100vh-6rem)] flex flex-col justify-between pt-4 sm:pt-7 pb-3 sm:pb-5 overflow-hidden"
+            className="relative w-full min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-5rem)] lg:h-[calc(100vh-5rem)] flex flex-col justify-between pt-4 sm:pt-7 pb-3 sm:pb-5 overflow-hidden"
           >
             {/* Subtle top surface tint */}
             <div className="absolute inset-x-0 top-0 h-[420px] pointer-events-none" style={{ background: 'radial-gradient(ellipse 65% 55% at 50% 0%, rgba(56,189,248,0.06) 0%, transparent 75%)' }} />
@@ -468,6 +468,11 @@ export default function HomeClient({
                     </h1>
                   </motion.div>
 
+                  {/* Subtitle / Tagline */}
+                  <motion.p variants={fadeItem} className="max-w-2xl text-sm sm:text-[16.5px]" style={{ fontFamily: "'Inter', sans-serif", lineHeight: 1.85, color: '#94a3b8' }}>
+                    VIT Chennai&apos;s premier hackathon exclusively for hostellites. 24 hours of nocturnal engineering, distributed systems, and real campus challenges.
+                  </motion.p>
+
                   {/* Event Date, Time & Venue */}
                   <motion.div
                     variants={fadeItem}
@@ -480,11 +485,6 @@ export default function HomeClient({
                     <span className="text-slate-600 hidden sm:inline">·</span>
                     <span><span className="text-slate-400">Venue:</span> MG Auditorium</span>
                   </motion.div>
-
-                  {/* Subtitle */}
-                  <motion.p variants={fadeItem} className="max-w-2xl text-sm sm:text-[16.5px]" style={{ fontFamily: "'Inter', sans-serif", lineHeight: 1.85, color: '#94a3b8' }}>
-                    VIT Chennai&apos;s premier hackathon exclusively for hostellites. 24 hours of nocturnal engineering, distributed systems, and real campus challenges.
-                  </motion.p>
 
                   {/* CTAs */}
                   <motion.div variants={fadeItem} className="flex flex-wrap items-center gap-3.5 sm:gap-4 pt-2">

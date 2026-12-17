@@ -7,7 +7,7 @@ export default function RulesPage() {
   const { user, isAdmin } = useAuth();
 
   return (
-    <div className="min-h-[calc(100vh-5rem)] sm:min-h-[calc(100vh-6rem)] bg-[#030712] text-white font-sans selection:bg-cyan-500/30 py-8 sm:py-12 px-4 sm:px-6 lg:px-8 overflow-x-hidden">
+    <div className="min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-5rem)] bg-[#030712] text-white font-sans selection:bg-cyan-500/30 py-8 sm:py-12 px-4 sm:px-6 lg:px-8 overflow-x-hidden">
       <div className="max-w-[1400px] mx-auto space-y-10">
         <div className="space-y-2.5">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white leading-snug">
