@@ -264,17 +264,17 @@ function ThemeMarqueeCard({ theme }: { theme: (typeof themes)[number] }) {
     >
       {/* Front state: Clean Title */}
       <div className="ps-front z-10">
-        <span className="text-xs font-mono font-bold tracking-[0.2em] uppercase mb-2 text-slate-400">
+        <span className="text-[11px] font-mono font-bold tracking-[0.2em] uppercase mb-2 text-slate-400">
           Theme 0{theme.number}
         </span>
         <h3
           style={{
             fontFamily: "'Plus Jakarta Sans', sans-serif",
             fontWeight: 800,
-            lineHeight: 1.25,
+            lineHeight: 1.32,
             color: '#f1f5f9',
           }}
-          className="px-1 line-clamp-4 text-center text-[19px] sm:text-[22px]"
+          className="px-2 line-clamp-4 text-center text-[15.5px] sm:text-[17.5px]"
         >
           {theme.title}
         </h3>

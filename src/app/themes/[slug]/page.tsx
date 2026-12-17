@@ -6,13 +6,6 @@ import { notFound } from "next/navigation";
 import { getThemeBySlug, ProblemStatement } from "@/data/themes";
 import { getPosterByPsId, PosterInfo } from "@/lib/posters";
 
-const THEME_PAGE_BACKGROUNDS: Record<number, string> = {
-  2: "linear-gradient(135deg, #0b3b26 0%, #051c13 42%, #030712 85%, #030712 100%)",
-  3: "linear-gradient(135deg, #3c210e 0%, #1d110c 42%, #030712 85%, #030712 100%)",
-  4: "linear-gradient(135deg, #420c14 0%, #20080d 42%, #030712 85%, #030712 100%)",
-  5: "linear-gradient(135deg, #31104d 0%, #180a29 42%, #030712 85%, #030712 100%)",
-};
-
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
@@ -42,18 +35,9 @@ export default function ThemePage({ params }: PageProps) {
     );
   };
 
-  const pageBackground = THEME_PAGE_BACKGROUNDS[theme.number];
-
   return (
-    <div className="min-h-screen bg-[#030712] relative text-white font-sans selection:bg-cyan-500/30 py-8 sm:py-12 px-4 sm:px-6 lg:px-8 overflow-x-hidden">
-      {pageBackground && (
-        <div
-          className="fixed inset-0 pointer-events-none z-0"
-          style={{ background: pageBackground }}
-          aria-hidden="true"
-        />
-      )}
-      <div className="max-w-[1400px] mx-auto space-y-8 relative z-10">
+    <div className="min-h-screen bg-[#030712] text-white font-sans selection:bg-cyan-500/30 py-8 sm:py-12 px-4 sm:px-6 lg:px-8 overflow-x-hidden">
+      <div className="max-w-[1400px] mx-auto space-y-8">
         {/* Navigation */}
         <div className="border-b border-white/10 pb-4 flex items-center justify-between">
           <Link
