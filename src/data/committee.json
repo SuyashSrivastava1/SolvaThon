@@ -70,14 +70,6 @@
       "gradient": "from-[#86efac] to-[#4ade80]",
       "email": "m.revathi@vit.ac.in",
       "img": "/team/image copy.png"
-    },
-    {
-      "name": "Harshitha K",
-      "role": "LH STUDENT COORDINATOR · 24BPS1003",
-      "category": "Organizers",
-      "initial": "H",
-      "gradient": "from-[#a5f3fc] to-[#2dd4bf]",
-      "phone": "+91-9344537811"
     }
   ],
   "studentCoordinators": [
@@ -104,29 +96,37 @@
       "initial": "P",
       "gradient": "from-[#fed7aa] to-[#fb923c]",
       "phone": "+91-9363734906"
+    },
+    {
+      "name": "Harshitha K",
+      "role": "STUDENT COORDINATOR",
+      "category": "Student Coordinators",
+      "initial": "H",
+      "gradient": "from-[#a5f3fc] to-[#2dd4bf]",
+      "phone": "+91-9344537811"
     }
   ],
   "volunteersAndMarketing": [
-    { "name": "Soumya Bhadviya", "regNo": "24BLC1135" },
-    { "name": "Atchaya V", "regNo": "24BLC1363" },
-    { "name": "Aneya Hycind", "regNo": "24BLC1339" },
-    { "name": "Nandhana S Ramesh", "regNo": "24BLC1295" },
-    { "name": "Oishi Hiya", "regNo": "24BLC1377" },
-    { "name": "P Vaishnavi", "regNo": "24BLC1122" },
-    { "name": "Prathicksha", "regNo": "24BLC1327" },
-    { "name": "Ananya Shandilya", "regNo": "24BAI1428" },
-    { "name": "Gupta Rupal", "regNo": "24BAI1245" },
-    { "name": "Koushitha Senthilkumar", "regNo": "24BPS1020" },
-    { "name": "Akshaya", "regNo": "24BYB1124" },
-    { "name": "Nehi Sahu", "regNo": "24BAI1250" },
-    { "name": "Bhavya Mishra", "regNo": "24BAI1251" },
-    { "name": "Sharanya Ahire", "regNo": "24BAI1257" },
-    { "name": "Dhankhar Shreya Devendra", "regNo": "24BAI1267" },
-    { "name": "Saumya Tripathi", "regNo": "24BAI1274" },
-    { "name": "Anshika Agrawal", "regNo": "24BAI1277" },
-    { "name": "Anushka Bhushan", "regNo": "25BDS1031" },
-    { "name": "Doulsy Bajaj", "regNo": "25BDS1123" },
-    { "name": "Garima", "regNo": "25BDS1180" },
-    { "name": "R K Krishni", "regNo": "24BDS1070" }
+    { "name": "Soumya Bhadviya" },
+    { "name": "Atchaya V" },
+    { "name": "Aneya Hycind" },
+    { "name": "Nandhana S Ramesh" },
+    { "name": "Oishi Hiya" },
+    { "name": "P Vaishnavi" },
+    { "name": "Prathicksha" },
+    { "name": "Ananya Shandilya" },
+    { "name": "Gupta Rupal" },
+    { "name": "Koushitha Senthilkumar" },
+    { "name": "Akshaya" },
+    { "name": "Nehi Sahu" },
+    { "name": "Bhavya Mishra" },
+    { "name": "Sharanya Ahire" },
+    { "name": "Dhankhar Shreya Devendra" },
+    { "name": "Saumya Tripathi" },
+    { "name": "Anshika Agrawal" },
+    { "name": "Anushka Bhushan" },
+    { "name": "Doulsy Bajaj" },
+    { "name": "Garima" },
+    { "name": "R K Krishni" }
   ]
 }

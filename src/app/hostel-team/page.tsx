@@ -40,7 +40,7 @@ export default function HostelTeamPage() {
     conveners?: PersonCard[];
     organizers?: PersonCard[];
     studentCoordinators?: PersonCard[];
-    volunteersAndMarketing?: { name: string; regNo: string }[];
+    volunteersAndMarketing?: { name: string }[];
   };
 
   const conveners: PersonCard[] = Array.isArray(rawCommitteeData)
@@ -243,16 +243,6 @@ export default function HostelTeamPage() {
                       <span className="break-all min-w-0">{organizer.email}</span>
                     </a>
                   )}
-
-                  {/* Phone */}
-                  {organizer.phone && (
-                    <a
-                      href={`tel:${organizer.phone.replace(/[^0-9+]/g, "")}`}
-                      className="mt-3.5 inline-flex items-center justify-center text-xs text-slate-300 hover:text-white font-mono transition-colors"
-                    >
-                      <span>{organizer.phone}</span>
-                    </a>
-                  )}
                 </motion.div>
               ))}
             </div>
@@ -344,11 +334,11 @@ export default function HostelTeamPage() {
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-14">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-12">
               {volunteersAndMarketing.map((member) => (
                 <div
-                  key={member.regNo}
-                  className="flex flex-col sm:flex-row sm:items-center sm:justify-between py-3 sm:py-3.5 border-b border-white/[0.04] hover:bg-white/[0.03] px-3 rounded-lg transition-colors gap-1 sm:gap-4"
+                  key={member.name}
+                  className="py-3 sm:py-3.5 border-b border-white/[0.04] hover:bg-white/[0.03] px-3 rounded-lg transition-colors"
                 >
                   <span
                     style={{
@@ -357,20 +347,9 @@ export default function HostelTeamPage() {
                       fontSize: "clamp(0.92rem, 1.15vw, 1.05rem)",
                       color: "#f8fafc",
                     }}
-                    className="break-words min-w-0"
+                    className="break-words"
                   >
                     {member.name}
-                  </span>
-                  <span
-                    style={{
-                      fontFamily: "'JetBrains Mono', monospace",
-                      fontSize: "clamp(0.78rem, 1vw, 0.88rem)",
-                      color: "#64748b",
-                      letterSpacing: "0.02em",
-                    }}
-                    className="sm:text-right sm:shrink-0"
-                  >
-                    {member.regNo}
                   </span>
                 </div>
               ))}
