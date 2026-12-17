@@ -219,35 +219,46 @@ function ScrollFadeSection({
 }
 
 /* ═══════════════════════════════════════════
-   GDG-STYLE LAYERED OUTLINE TIMER COMPONENT
+   COUNTDOWN TIMER COMPONENT
    ═══════════════════════════════════════════ */
 function GDGTimer({ timeLeft }: { timeLeft: { days: number; hours: number; minutes: number; seconds: number } }) {
-  const d = String(timeLeft.days).padStart(2, '0');
-  const h = String(timeLeft.hours).padStart(2, '0');
-  const m = String(timeLeft.minutes).padStart(2, '0');
-  const s = String(timeLeft.seconds).padStart(2, '0');
-
-  const timeDisplay = `${d}d : ${h}h : ${m}m : ${s}s`;
+  const units = [
+    { value: String(timeLeft.days).padStart(2, '0'), label: 'Days', accent: false },
+    { value: String(timeLeft.hours).padStart(2, '0'), label: 'Hours', accent: false },
+    { value: String(timeLeft.minutes).padStart(2, '0'), label: 'Minutes', accent: false },
+    { value: String(timeLeft.seconds).padStart(2, '0'), label: 'Seconds', accent: true },
+  ];
 
   return (
-    <div className="w-full flex flex-col items-center justify-center select-none py-2" suppressHydrationWarning>
-      <div
-        className="gdg-timer-stack w-full flex justify-center text-center tracking-tight whitespace-nowrap"
-        style={{
-          fontSize: 'clamp(1.25rem, 5.8vw, 7.5rem)',
-        }}
-        suppressHydrationWarning
-      >
-        {/* Top 2nd layered outline */}
-        <div className="gdg-timer-layer-top2" suppressHydrationWarning>{timeDisplay}</div>
-        {/* Top 1st layered outline */}
-        <div className="gdg-timer-layer-top1" suppressHydrationWarning>{timeDisplay}</div>
-        {/* Center Glowing Main Outline */}
-        <div className="gdg-timer-layer-center" suppressHydrationWarning>{timeDisplay}</div>
-        {/* Bottom 1st layered outline */}
-        <div className="gdg-timer-layer-bot1" suppressHydrationWarning>{timeDisplay}</div>
-        {/* Bottom 2nd layered outline */}
-        <div className="gdg-timer-layer-bot2" suppressHydrationWarning>{timeDisplay}</div>
+    <div className="w-full flex items-center justify-center select-none py-3 sm:py-4" suppressHydrationWarning>
+      <div className="inline-flex items-center justify-center gap-3 sm:gap-7 md:gap-10" suppressHydrationWarning>
+        {units.map((unit, idx) => (
+          <React.Fragment key={unit.label}>
+            <div className="flex flex-col items-center min-w-[3.25rem] sm:min-w-[5rem] md:min-w-[6.5rem]" suppressHydrationWarning>
+              <span
+                className={`font-black tabular-nums tracking-tight leading-none ${
+                  unit.accent ? 'text-cyan-400' : 'text-slate-100'
+                }`}
+                style={{
+                  fontFamily: "'Outfit', sans-serif",
+                  fontSize: 'clamp(2.25rem, 6.2vw, 5.25rem)',
+                }}
+                suppressHydrationWarning
+              >
+                {unit.value}
+              </span>
+              <span
+                className="mt-2 text-[10px] sm:text-xs font-medium uppercase tracking-[0.2em] text-slate-500"
+                style={{ fontFamily: "'Inter', sans-serif" }}
+              >
+                {unit.label}
+              </span>
+            </div>
+            {idx < units.length - 1 && (
+              <div className="h-8 sm:h-12 w-px bg-white/10 -mt-4" aria-hidden="true" />
+            )}
+          </React.Fragment>
+        ))}
       </div>
     </div>
   );
