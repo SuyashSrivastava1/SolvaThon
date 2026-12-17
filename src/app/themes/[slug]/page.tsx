@@ -7,10 +7,10 @@ import { getThemeBySlug, ProblemStatement } from "@/data/themes";
 import { getPosterByPsId, PosterInfo } from "@/lib/posters";
 
 const THEME_PAGE_BACKGROUNDS: Record<number, string> = {
-  2: "linear-gradient(180deg, #072818 0%, #051c11 50%, #030e09 100%)",
-  3: "linear-gradient(180deg, #2b180a 0%, #1d1007 50%, #100803 100%)",
-  4: "linear-gradient(180deg, #2f090e 0%, #1f0609 50%, #110305 100%)",
-  5: "linear-gradient(180deg, #250c3b 0%, #180726 50%, #0c0314 100%)",
+  2: "linear-gradient(180deg, #093522 0%, #051b14 38%, #030712 85%, #030712 100%)",
+  3: "linear-gradient(180deg, #361e0c 0%, #1b110d 38%, #030712 85%, #030712 100%)",
+  4: "linear-gradient(180deg, #3b0b12 0%, #1e080e 38%, #030712 85%, #030712 100%)",
+  5: "linear-gradient(180deg, #2d0f47 0%, #170a28 38%, #030712 85%, #030712 100%)",
 };
 
 interface PageProps {
@@ -69,7 +69,7 @@ export default function ThemePage({ params }: PageProps) {
         </div>
 
         {/* Theme Header */}
-        <div className="bg-[#090d16] border border-white/10 rounded-2xl p-5 sm:p-8 space-y-3 min-w-0">
+        <div className="bg-white/[0.02] border border-white/10 rounded-2xl p-5 sm:p-8 space-y-3 min-w-0">
           <span className="text-xs font-mono font-bold uppercase tracking-widest text-slate-400 block">
             Theme 0{theme.number}
           </span>
