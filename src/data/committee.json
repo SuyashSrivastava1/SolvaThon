@@ -59,7 +59,8 @@
       "category": "Organizers",
       "initial": "V",
       "gradient": "from-[#fed7aa] to-[#fb923c]",
-      "email": "softya.sebastian@vit.ac.in"
+      "email": "softya.sebastian@vit.ac.in",
+      "img": "/team/image.png"
     },
     {
       "name": "Dr. Revathi M",
@@ -67,7 +68,8 @@
       "category": "Organizers",
       "initial": "R",
       "gradient": "from-[#86efac] to-[#4ade80]",
-      "email": "m.revathi@vit.ac.in"
+      "email": "m.revathi@vit.ac.in",
+      "img": "/team/image copy.png"
     }
   ],
   "studentCoordinators": [

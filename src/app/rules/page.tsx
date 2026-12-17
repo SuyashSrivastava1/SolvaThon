@@ -127,7 +127,7 @@ export default function RulesPage() {
                 </div>
                 <h2 className="text-xl font-bold">Original Development &amp; GitHub Commits</h2>
                 <p className="text-white/70 text-sm leading-relaxed">
-                  All solution code, hardware firmware, and AI architectures must be created during the official hackathon hacking window. Pre-built entire applications are strictly disallowed. Strict commit freeze occurs at 8:00 AM on Day 2 before jury evaluations begin.
+                  All solution code, hardware firmware, and AI architectures must be created during the official hackathon hacking window. Pre-built entire applications are strictly disallowed. Strict commit freeze occurs at 1:00 PM on Day 2 before jury evaluations begin.
                 </p>
               </div>
             </div>

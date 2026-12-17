@@ -1,6 +1,6 @@
 [
   {
-    "time": "DAY 1 · 09:00",
+    "time": "DAY 1 · 16:00",
     "title": "Check-in & Team Verification",
     "desc": "DSW pass validation & biometrics",
     "icon": "badge",
@@ -10,7 +10,7 @@
     "pinDirection": "down"
   },
   {
-    "time": "DAY 1 · 11:00",
+    "time": "DAY 1 · 17:00",
     "title": "Problem Statements Released",
     "desc": "24-hour hackathon timer starts",
     "icon": "rocket_launch",
@@ -20,7 +20,7 @@
     "pinDirection": "up"
   },
   {
-    "time": "DAY 1 · 17:00",
+    "time": "DAY 1 · 22:00",
     "title": "Mentorship & Architecture Review",
     "desc": "Milestone-1 checkpoint",
     "icon": "groups",
@@ -40,7 +40,7 @@
     "pinDirection": "up"
   },
   {
-    "time": "DAY 2 · 08:00",
+    "time": "DAY 2 · 13:00",
     "title": "Code Freeze & Intranet Eval",
     "desc": "Submissions lock & judging",
     "icon": "gavel",
@@ -50,7 +50,7 @@
     "pinDirection": "down"
   },
   {
-    "time": "DAY 2 · 11:00",
+    "time": "DAY 2 · 16:00",
     "title": "Valedictory & Cash Awards",
     "desc": "Final pitches & prize ceremony",
     "icon": "trophy",
