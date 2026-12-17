@@ -361,7 +361,7 @@ export default function TeamEvaluationPage({ params }: PageProps) {
     <div className="min-h-screen bg-[#030712] relative text-white font-sans selection:bg-purple-500/30 pb-20">
 
       {/* ═════════ STICKY TOP NAVIGATION BAR ═════════ */}
-      <header className="sticky top-16 sm:top-20 z-40 bg-[#030712]/90 backdrop-blur-2xl border-b border-white/10 px-4 md:px-8 py-3.5 shadow-2xl">
+      <header className="sticky top-14 sm:top-16 z-40 bg-[#030712]/90 backdrop-blur-2xl border-b border-white/10 px-4 md:px-8 py-3.5 shadow-2xl">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
           {/* Left: Back Link & Counter */}
           <div className="flex items-center gap-3">

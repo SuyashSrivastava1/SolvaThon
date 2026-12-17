@@ -134,7 +134,7 @@ export default function RegisterPage() {
 
   if (loading || checkingReg || isRegistered) {
     return (
-      <div className="min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-5rem)] bg-[#050B14] flex flex-col items-center justify-center text-white">
+      <div className="min-h-[calc(100vh-3.5rem)] sm:min-h-[calc(100vh-4rem)] bg-[#050B14] flex flex-col items-center justify-center text-white">
         <div className="w-12 h-12 border-4 border-cyan-500/20 border-t-cyan-400 rounded-full animate-spin mb-4"></div>
         <p className="text-white/60 font-mono text-sm tracking-wider">
           {isRegistered ? "VERIFIED. REDIRECTING TO YOUR DASHBOARD..." : "INITIALIZING SESSION..."}
@@ -145,7 +145,7 @@ export default function RegisterPage() {
 
   if (!user) {
     return (
-      <div className="min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-5rem)] bg-[#030712] flex flex-col items-center justify-center text-white px-4 overflow-x-hidden">
+      <div className="min-h-[calc(100vh-3.5rem)] sm:min-h-[calc(100vh-4rem)] bg-[#030712] flex flex-col items-center justify-center text-white px-4 overflow-x-hidden">
         <div className="max-w-md w-full bg-[#090d16] border border-white/10 rounded-2xl p-8 text-center shadow-2xl">
           <h2 className="text-2xl font-bold mb-2">Authentication Required</h2>
           <p className="text-white/60 text-sm mb-6">
@@ -352,7 +352,7 @@ const MESS_TYPES_BY_CATERER: Record<string, string[]> = {
     formData.consentAgreed;
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-5rem)] overflow-x-hidden bg-[#030712] relative text-white font-sans selection:bg-cyan-500/30 flex flex-col justify-center items-center px-4 py-6 sm:py-8">
+    <div className="min-h-[calc(100vh-3.5rem)] sm:min-h-[calc(100vh-4rem)] overflow-x-hidden bg-[#030712] relative text-white font-sans selection:bg-cyan-500/30 flex flex-col justify-center items-center px-4 py-6 sm:py-8">
       <div className="w-full max-w-4xl relative z-10 flex flex-col items-center my-auto">
         {/* Header */}
         <div className="text-center max-w-xl mb-3">

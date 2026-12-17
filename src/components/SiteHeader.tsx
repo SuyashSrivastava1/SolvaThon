@@ -53,21 +53,21 @@ export default function SiteHeader() {
 
   return (
     <header data-site-header="true" className="sticky top-0 w-full z-50 bg-[#030712]/95 backdrop-blur-2xl border-b border-white/10">
-      <div className="h-16 sm:h-20 max-w-[1400px] mx-auto px-3 sm:px-6 flex items-center justify-between gap-3 sm:gap-4">
+      <div className="h-14 sm:h-16 max-w-[1400px] mx-auto px-3 sm:px-6 flex items-center justify-between gap-3 sm:gap-4">
         {/* Left: Solve-a-thon logo first, then VIT Chennai logo */}
-        <div className="flex items-center gap-2.5 sm:gap-3.5 shrink-0 min-w-0">
-          <Link href="/" className="flex items-center gap-2.5 sm:gap-3 shrink-0 group">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0 min-w-0">
+          <Link href="/" className="flex items-center gap-2 sm:gap-2.5 shrink-0 group">
             <img
               src="/logo.png"
               alt="Solve-a-thon Logo"
-              className="w-9 h-9 sm:w-12 sm:h-12 object-contain transition-transform group-hover:scale-105 shrink-0"
+              className="w-8 h-8 sm:w-10 sm:h-10 object-contain transition-transform group-hover:scale-105 shrink-0"
             />
             <div className="hidden sm:flex flex-col leading-none">
               <span
                 style={{
                   fontFamily: "'Outfit', sans-serif",
                   fontWeight: 700,
-                  fontSize: 16,
+                  fontSize: 15,
                   color: "#e2e8f0",
                   letterSpacing: "-0.02em",
                 }}
@@ -78,7 +78,7 @@ export default function SiteHeader() {
                 style={{
                   fontFamily: "'JetBrains Mono', monospace",
                   fontWeight: 600,
-                  fontSize: 11,
+                  fontSize: 10.5,
                   color: "#94a3b8",
                   letterSpacing: "0.05em",
                 }}
@@ -88,13 +88,13 @@ export default function SiteHeader() {
             </div>
           </Link>
 
-          <span className="h-7 sm:h-10 w-px bg-white/15 shrink-0" aria-hidden="true" />
+          <span className="h-6 sm:h-8 w-px bg-white/15 shrink-0" aria-hidden="true" />
 
           <Link href="/" className="flex items-center shrink-0">
             <img
               src="/vit-logo.png"
               alt="VIT Chennai Logo"
-              className="h-7 sm:h-10 md:h-12 w-auto object-contain shrink-0 opacity-95"
+              className="h-6 sm:h-8 md:h-9 w-auto object-contain shrink-0 opacity-95"
             />
           </Link>
         </div>

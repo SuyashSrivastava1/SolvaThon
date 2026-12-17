@@ -438,7 +438,7 @@ export default function HomeClient({
           <ScrollFadeSection
             id="hero"
             initialVisible={true}
-            className="relative w-full min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-5rem)] lg:h-[calc(100vh-5rem)] flex flex-col justify-between pt-4 sm:pt-7 pb-3 sm:pb-5 overflow-hidden"
+            className="relative w-full min-h-[calc(100vh-3.5rem)] sm:min-h-[calc(100vh-4rem)] lg:h-[calc(100vh-4rem)] flex flex-col justify-between pt-4 sm:pt-7 pb-3 sm:pb-5 overflow-hidden"
           >
             {/* Subtle top surface tint */}
             <div className="absolute inset-x-0 top-0 h-[420px] pointer-events-none" style={{ background: 'radial-gradient(ellipse 65% 55% at 50% 0%, rgba(56,189,248,0.06) 0%, transparent 75%)' }} />

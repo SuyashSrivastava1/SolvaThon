@@ -1,8 +1,8 @@
 [
   {
-    "time": "DAY 1 · 16:00",
-    "title": "Check-in & Team Verification",
-    "desc": "DSW pass validation & biometrics",
+    "time": "DAY 1 · 4:00 PM",
+    "title": "Inauguration & Hackathon Start",
+    "desc": "Opening ceremony & hackathon kickoff",
     "icon": "badge",
     "color": "#38bdf8",
     "x": 90,
@@ -10,9 +10,9 @@
     "pinDirection": "down"
   },
   {
-    "time": "DAY 1 · 17:00",
-    "title": "Problem Statements Released",
-    "desc": "24-hour hackathon timer starts",
+    "time": "DAY 1 · 10:00 PM",
+    "title": "Review Round 1",
+    "desc": "Initial progress & architecture evaluation",
     "icon": "rocket_launch",
     "color": "#22d3ee",
     "x": 295,
@@ -20,9 +20,9 @@
     "pinDirection": "up"
   },
   {
-    "time": "DAY 1 · 22:00",
-    "title": "Mentorship & Architecture Review",
-    "desc": "Milestone-1 checkpoint",
+    "time": "DAY 2 · 8:00 AM",
+    "title": "Review Round 2",
+    "desc": "Implementation milestone check",
     "icon": "groups",
     "color": "#34d399",
     "x": 515,
@@ -30,9 +30,9 @@
     "pinDirection": "down"
   },
   {
-    "time": "DAY 2 · 00:00",
-    "title": "Midnight Hack & Fuel Refuel",
-    "desc": "Energy boosters & nocturnal dev",
+    "time": "DAY 2 · 2:00 PM",
+    "title": "Review Round 3",
+    "desc": "Final jury & technical evaluation",
     "icon": "restaurant",
     "color": "#a855f7",
     "x": 725,
@@ -40,9 +40,9 @@
     "pinDirection": "up"
   },
   {
-    "time": "DAY 2 · 13:00",
-    "title": "Code Freeze & Intranet Eval",
-    "desc": "Submissions lock & judging",
+    "time": "DAY 2 · 4:00 PM",
+    "title": "Valedictory",
+    "desc": "Closing ceremony & address",
     "icon": "gavel",
     "color": "#f43f5e",
     "x": 935,
@@ -50,9 +50,9 @@
     "pinDirection": "down"
   },
   {
-    "time": "DAY 2 · 16:00",
-    "title": "Valedictory & Cash Awards",
-    "desc": "Final pitches & prize ceremony",
+    "time": "DAY 2 · 5:00 PM",
+    "title": "Winners Declaration",
+    "desc": "Final results & prize announcement",
     "icon": "trophy",
     "color": "#f59e0b",
     "x": 1115,

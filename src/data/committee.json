@@ -97,7 +97,17 @@
       "category": "Student Coordinators",
       "initial": "R",
       "gradient": "from-[#86efac] to-[#4ade80]",
-      "phone": "+91-8903939111"
+      "phone": "+91-8903939111",
+      "img": "/team/image copy 8.png"
+    },
+    {
+      "name": "Abhinav Shekhar",
+      "role": "STUDENT COORDINATOR",
+      "category": "Student Coordinators",
+      "initial": "A",
+      "gradient": "from-[#a5f3fc] to-[#2dd4bf]",
+      "phone": "+91-8905501680",
+      "img": "/team/image copy 7.png"
     },
     {
       "name": "Harshitha K",
@@ -161,7 +171,6 @@
     { "name": "Naman Loya" },
     { "name": "M Dhakshinram" },
     { "name": "Arv Sharda" },
-    { "name": "Abhinav Shekhar" },
     { "name": "Magizhan Doss" },
     { "name": "Rian Makkar" },
     { "name": "Aditya Dube" },
