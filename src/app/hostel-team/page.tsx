@@ -233,7 +233,7 @@ export default function HostelTeamPage() {
                         src={student.img}
                         alt={student.name}
                         className="w-full h-full object-cover"
-                        style={{ objectPosition: "50% 15%" }}
+                        style={{ objectPosition: "50% 25%" }}
                       />
                     ) : (
                       student.initial || student.name.charAt(0)
