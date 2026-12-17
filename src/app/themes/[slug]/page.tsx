@@ -57,23 +57,23 @@ export default function ThemePage({ params }: PageProps) {
         </div>
 
         {/* Theme Header */}
-        <div className="bg-white/[0.02] border border-white/10 rounded-2xl p-5 sm:p-8 space-y-3 min-w-0">
+        <div className="space-y-3 pb-6 border-b border-white/10 min-w-0">
           <span className="text-xs font-mono font-bold uppercase tracking-widest text-slate-400 block">
             Theme 0{theme.number}
           </span>
 
-          <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight leading-snug">
+          <h1 className="text-2xl sm:text-4xl font-bold text-white tracking-tight leading-snug">
             {theme.title}
           </h1>
 
-          <p className="text-white/70 text-sm leading-relaxed">
+          <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-4xl">
             {theme.detailedDescription}
           </p>
 
-          <div className="pt-2 flex flex-wrap items-center gap-4 text-xs font-mono text-white/50">
+          <div className="pt-1 flex flex-wrap items-center gap-4 text-xs text-slate-400">
             <span>{theme.problemStatements.length} Problem Statements</span>
-            <span>•</span>
-            <span className="text-cyan-400">Posters &amp; Official Dossiers Ready</span>
+            <span>·</span>
+            <span>Posters &amp; Official Dossiers Ready</span>
           </div>
         </div>
 

@@ -546,8 +546,8 @@ export default function Home() {
                   </motion.div>
                 </div>
 
-                {/* Right Side: Bigger, More Prominent Stat Cards */}
-                <div className="lg:col-span-5 grid grid-cols-2 gap-3 sm:gap-4 w-full max-w-[480px] mx-auto lg:ml-auto lg:mr-0">
+                {/* Right Side: Clean 2x2 Metric Grid */}
+                <div className="lg:col-span-5 grid grid-cols-2 gap-px bg-white/10 border border-white/10 rounded-xl overflow-hidden w-full max-w-[460px] mx-auto lg:ml-auto lg:mr-0">
                   {[
                     { val: `${Math.max(100, participantCount)}+`, label: 'Registered' },
                     { val: '24h', label: 'Hackathon' },
@@ -557,11 +557,10 @@ export default function Home() {
                     <motion.div
                       variants={popCard}
                       key={s.label}
-                      className="glass-card card-pop rounded-2xl p-5 sm:p-7 flex flex-col items-center justify-center gap-2 bg-[#090e1a]/85 group min-w-0"
-                      style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.06), 0 8px 32px rgba(0,0,0,0.5)' }}
+                      className="p-5 sm:p-7 flex flex-col items-center justify-center gap-1.5 bg-[#030712] min-w-0"
                     >
                       <span className="text-2xl sm:text-[34px]" style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 800, color: '#f1f5f9', letterSpacing: '-0.03em', lineHeight: 1 }}>{s.val}</span>
-                      <span className="text-[10px] sm:text-[11px] tracking-[0.1em] sm:tracking-[0.14em]" style={{ fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>{s.label}</span>
+                      <span className="text-[11px] sm:text-xs" style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, color: '#94a3b8' }}>{s.label}</span>
                     </motion.div>
                   ))}
                 </div>
@@ -573,15 +572,13 @@ export default function Home() {
                 className="w-full pt-2 sm:pt-3 pb-8 sm:pb-12 mt-auto"
                 style={{ opacity: timerReady ? 1 : 0, transition: 'opacity 0.4s ease-in-out' }}
               >
-                {/* Centered 'Registration Ends in' header with glowing cyan lines beside it */}
-                <div className="w-full flex items-center justify-center gap-2 sm:gap-5 pb-2 px-1 sm:px-2">
-                  <div className="h-[1px] flex-1 max-w-[280px] sm:max-w-md bg-gradient-to-r from-transparent via-cyan-400/50 to-cyan-400 shadow-[0_0_10px_rgba(56,189,248,0.5)]" />
-                  <div className="flex items-center shrink-0 px-2.5 sm:px-3 py-1 rounded-full bg-cyan-950/40 border border-cyan-500/30 backdrop-blur-md shadow-[0_0_15px_rgba(56,189,248,0.15)]">
-                    <span className="text-[9px] sm:text-[11px] tracking-[0.12em] sm:tracking-[0.16em]" style={{ fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, color: '#38bdf8', textTransform: 'uppercase' }}>
-                      Registration Ends in
-                    </span>
-                  </div>
-                  <div className="h-[1px] flex-1 max-w-[280px] sm:max-w-md bg-gradient-to-l from-transparent via-cyan-400/50 to-cyan-400 shadow-[0_0_10px_rgba(56,189,248,0.5)]" />
+                {/* Centered 'Registration Ends in' header */}
+                <div className="w-full flex items-center justify-center gap-3 sm:gap-5 pb-2 px-1 sm:px-2">
+                  <div className="h-[1px] flex-1 max-w-[280px] sm:max-w-md bg-white/15" />
+                  <span className="text-[11px] sm:text-xs tracking-[0.12em] uppercase shrink-0 text-slate-400" style={{ fontFamily: "'Inter', sans-serif", fontWeight: 600 }}>
+                    Registration Ends in
+                  </span>
+                  <div className="h-[1px] flex-1 max-w-[280px] sm:max-w-md bg-white/15" />
                 </div>
                 <GDGTimer timeLeft={timeLeft} />
               </motion.div>
@@ -898,43 +895,34 @@ export default function Home() {
           >
             <div className="max-w-[1400px] mx-auto flex flex-col gap-12 sm:gap-16">
 
-              {/* Distinguished Chief Guest */}
+              {/* Distinguished Alumnus */}
               <motion.div
-                variants={popCard}
-                className="glass-card card-pop rounded-3xl p-6 sm:p-8 lg:p-10 flex flex-col lg:flex-row items-center gap-8 lg:gap-12"
-                style={{ boxShadow: '0 0 60px rgba(56,189,248,0.06), 0 8px 40px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.04)' }}
+                variants={fadeItem}
+                className="flex flex-col lg:flex-row items-center gap-8 lg:gap-12 pb-12 border-b border-white/10"
               >
-                <div className="w-full lg:w-1/3 aspect-square max-w-[280px] rounded-2xl overflow-hidden relative shadow-2xl shrink-0" style={{ background: '#0f172a' }}>
+                <div className="w-full lg:w-1/3 aspect-square max-w-[260px] rounded-2xl overflow-hidden shrink-0 border border-white/10" style={{ background: '#0f172a' }}>
                   <img
                     className="w-full h-full object-cover"
                     src={chiefGuest.img}
                     alt={chiefGuest.name}
                   />
-                  <div className="absolute bottom-3 left-3 px-3 py-1 rounded-lg glass" style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 9, fontWeight: 700, color: '#38bdf8' }}>
-                    {chiefGuest.badge}
-                  </div>
                 </div>
-                <div className="flex flex-col gap-3 flex-1">
-                  <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10, fontWeight: 700, color: '#34d399', letterSpacing: '0.2em', textTransform: 'uppercase' }}>
+                <div className="flex flex-col gap-3 flex-1 text-center lg:text-left">
+                  <h2 style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 900, fontSize: 'clamp(1.8rem, 4vw, 3rem)', color: '#f1f5f9', letterSpacing: '-0.03em', lineHeight: 1.15 }}>
                     {chiefGuest.subtitle}
-                  </span>
-                  <h3 style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 900, fontSize: 'clamp(1.5rem, 3vw, 2.5rem)', color: '#f1f5f9', letterSpacing: '-0.03em' }}>
+                  </h2>
+                  <p className="text-xl sm:text-2xl font-bold text-slate-200" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
                     {chiefGuest.name}
-                  </h3>
-                  <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, fontWeight: 600, color: '#38bdf8' }}>
+                  </p>
+                  <p className="text-sm sm:text-base text-slate-400 font-medium" style={{ fontFamily: "'Inter', sans-serif" }}>
                     {chiefGuest.role}
                   </p>
-                  <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 15, color: '#94a3b8', lineHeight: 1.7 }}>
+                  <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0" style={{ fontFamily: "'Inter', sans-serif" }}>
                     {chiefGuest.bio}
                   </p>
-                  <div className="flex flex-wrap items-center gap-4 pt-1">
-                    {chiefGuest.highlights.map(b => (
-                      <div key={b.text} className="flex items-center gap-2" style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: '#e2e8f0' }}>
-                        <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: b.color }} />
-                        {b.text}
-                      </div>
-                    ))}
-                  </div>
+                  <p className="text-sm text-slate-400 pt-1" style={{ fontFamily: "'Inter', sans-serif" }}>
+                    {chiefGuest.highlights.map(b => b.text).join(' · ')}
+                  </p>
                 </div>
               </motion.div>
 
@@ -998,38 +986,13 @@ export default function Home() {
                   })}
                 </div>
 
-                {/* Certificate & Resume Enhancement Card */}
-                <motion.div
-                  variants={popCard}
-                  className="glass-card card-pop rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 border border-cyan-500/25 relative overflow-hidden"
-                  style={{
-                    background: 'linear-gradient(135deg, rgba(56, 189, 248, 0.06) 0%, rgba(10, 15, 26, 0.8) 100%)',
-                    boxShadow: '0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06)',
-                  }}
+                {/* Certificate & Resume Enhancement Note */}
+                <p
+                  className="text-center text-sm sm:text-base text-slate-300 pt-2 leading-relaxed"
+                  style={{ fontFamily: "'Inter', sans-serif" }}
                 >
-                  <div className="absolute top-0 right-0 w-64 h-full bg-cyan-400/5 blur-3xl pointer-events-none" />
-                  <div className="relative z-10 w-full sm:w-auto min-w-0">
-                    <div className="flex flex-col gap-0.5 text-center sm:text-left min-w-0">
-                      <span
-                        className="break-words"
-                        style={{
-                          fontFamily: "'Plus Jakarta Sans', sans-serif",
-                          fontWeight: 700,
-                          fontSize: 'clamp(0.92rem, 1.8vw, 1.12rem)',
-                          color: '#f8fafc',
-                          lineHeight: 1.45,
-                        }}
-                      >
-                        {prizes.certificate.title} <span className="text-cyan-400 font-extrabold">{prizes.certificate.organization}</span>.
-                      </span>
-                    </div>
-                  </div>
-                  <div className="shrink-0 relative z-10 flex items-center px-3.5 py-1.5 rounded-full bg-cyan-950/60 border border-cyan-500/30">
-                    <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10, fontWeight: 700, color: '#38bdf8', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
-                      {prizes.certificate.badge}
-                    </span>
-                  </div>
-                </motion.div>
+                  {prizes.certificate.title} <span className="text-white font-semibold">{prizes.certificate.organization}</span>.
+                </p>
               </div>
             </div>
           </ScrollFadeSection>
@@ -1057,24 +1020,20 @@ export default function Home() {
                 </motion.h2>
               </div>
 
-              <div className="flex flex-col gap-3.5 sm:gap-4 w-full">
+              <div className="divide-y divide-white/10 border-y border-white/10 w-full">
                 {faqs.map((faq) => {
                   const isOpen = openFaq === faq.id;
                   return (
-                    <motion.div
+                    <div
                       key={faq.id}
-                      variants={popCard}
                       onMouseEnter={() => setOpenFaq(faq.id)}
                       onMouseLeave={() => setOpenFaq(null)}
-                      className={`rounded-2xl border transition-all duration-300 overflow-hidden cursor-pointer ${isOpen
-                        ? 'border-emerald-500/40 bg-[#091120]/90 shadow-[0_0_30px_rgba(52,211,153,0.08)]'
-                        : 'border-white/[0.08] bg-[#070b14]/70 hover:border-emerald-500/30 hover:bg-[#0a0f1d]'
-                        }`}
+                      className="transition-colors hover:bg-white/[0.02]"
                     >
                       <button
                         type="button"
                         onClick={() => setOpenFaq(isOpen ? null : faq.id)}
-                        className="w-full px-4 sm:px-6 py-4 sm:py-6 flex items-center justify-between text-left cursor-pointer gap-3 sm:gap-4"
+                        className="w-full py-5 sm:py-6 flex items-center justify-between text-left cursor-pointer gap-4"
                         aria-expanded={isOpen}
                       >
                         <span
@@ -1087,7 +1046,7 @@ export default function Home() {
                         >
                           {faq.question}
                         </span>
-                        <span className="text-xs shrink-0 text-slate-400 select-none transition-transform duration-200">
+                        <span className="text-xs shrink-0 text-slate-400 select-none">
                           {isOpen ? '▲' : '▼'}
                         </span>
                       </button>
@@ -1100,7 +1059,7 @@ export default function Home() {
                             transition={{ duration: 0.25, ease: 'easeInOut' }}
                             className="overflow-hidden"
                           >
-                            <div className="px-4 sm:px-6 pb-5 sm:pb-6 pt-1 border-t border-white/[0.04]">
+                            <div className="pb-5 sm:pb-6">
                               <p
                                 style={{
                                   fontFamily: "'Inter', sans-serif",
@@ -1115,7 +1074,7 @@ export default function Home() {
                           </motion.div>
                         )}
                       </AnimatePresence>
-                    </motion.div>
+                    </div>
                   );
                 })}
               </div>
