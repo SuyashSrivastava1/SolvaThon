@@ -40,6 +40,7 @@ export default function HostelTeamPage() {
     conveners?: PersonCard[];
     organizers?: PersonCard[];
     studentCoordinators?: PersonCard[];
+    volunteersAndMarketing?: { name: string; regNo: string }[];
   };
 
   const conveners: PersonCard[] = Array.isArray(rawCommitteeData)
@@ -48,6 +49,7 @@ export default function HostelTeamPage() {
 
   const organizers: PersonCard[] = committee.organizers || [];
   const studentCoordinators: PersonCard[] = committee.studentCoordinators || [];
+  const volunteersAndMarketing = committee.volunteersAndMarketing || [];
   const hostelTeam: HostelTeamColumn[] = rawHostelTeam as HostelTeamColumn[];
 
   return (
@@ -241,6 +243,16 @@ export default function HostelTeamPage() {
                       <span className="break-all min-w-0">{organizer.email}</span>
                     </a>
                   )}
+
+                  {/* Phone */}
+                  {organizer.phone && (
+                    <a
+                      href={`tel:${organizer.phone.replace(/[^0-9+]/g, "")}`}
+                      className="mt-3.5 inline-flex items-center justify-center text-xs text-slate-300 hover:text-white font-mono transition-colors"
+                    >
+                      <span>{organizer.phone}</span>
+                    </a>
+                  )}
                 </motion.div>
               ))}
             </div>
@@ -315,6 +327,52 @@ export default function HostelTeamPage() {
                     </a>
                   )}
                 </motion.div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* ── SECTION 3B: VOLUNTEERS AND MARKETING TEAM ── */}
+        {volunteersAndMarketing.length > 0 && (
+          <div className="space-y-6 pt-6 border-t border-white/10">
+            <div className="flex flex-col items-center sm:items-start gap-1">
+              <h2
+                style={{ fontFamily: "'Outfit', sans-serif" }}
+                className="text-2xl sm:text-3xl font-black text-slate-100 tracking-tight"
+              >
+                Volunteers and Marketing Team
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-14">
+              {volunteersAndMarketing.map((member) => (
+                <div
+                  key={member.regNo}
+                  className="flex flex-col sm:flex-row sm:items-center sm:justify-between py-3 sm:py-3.5 border-b border-white/[0.04] hover:bg-white/[0.03] px-3 rounded-lg transition-colors gap-1 sm:gap-4"
+                >
+                  <span
+                    style={{
+                      fontFamily: "'Plus Jakarta Sans', sans-serif",
+                      fontWeight: 600,
+                      fontSize: "clamp(0.92rem, 1.15vw, 1.05rem)",
+                      color: "#f8fafc",
+                    }}
+                    className="break-words min-w-0"
+                  >
+                    {member.name}
+                  </span>
+                  <span
+                    style={{
+                      fontFamily: "'JetBrains Mono', monospace",
+                      fontSize: "clamp(0.78rem, 1vw, 0.88rem)",
+                      color: "#64748b",
+                      letterSpacing: "0.02em",
+                    }}
+                    className="sm:text-right sm:shrink-0"
+                  >
+                    {member.regNo}
+                  </span>
+                </div>
               ))}
             </div>
           </div>
