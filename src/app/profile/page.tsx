@@ -683,7 +683,7 @@ export default function ProfilePage() {
                           Select a problem statement above to choose your implementation track.
                         </p>
                       ) : (
-                        <div className={`grid gap-3 max-w-md ${currentPS.mode === "both" ? "grid-cols-2" : "grid-cols-1"}`}>
+                        <div className="grid grid-cols-2 gap-3 max-w-md">
                           {(currentPS.mode === "hardware" || currentPS.mode === "both") && (
                             <button
                               type="button"

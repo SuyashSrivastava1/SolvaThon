@@ -20,7 +20,8 @@
       "tag": "CO-CONVENER",
       "email": "warden.mh@vit.ac.in",
       "jurisdiction": "Men's Hostel (Blocks A, D, E, F)",
-      "img": "/team/dr-felix-a.png"
+      "img": "/team/dr-felix-a.jpg",
+      "imgPosition": "50% 4%"
     },
     {
       "name": "Dr. Vijayalakshmi V",
@@ -54,7 +55,7 @@
       "img": "/team/dr-mansoor-hussain-d.jpg"
     },
     {
-      "name": "Dr. SOFTYA SEBASTIAN",
+      "name": "Dr. Softya Sebastian",
       "role": "EVENT COORDINATOR",
       "category": "Organizers",
       "initial": "V",
@@ -92,7 +93,7 @@
       "img": "/team/_JIG0611.JPG"
     },
     {
-      "name": "Ryan",
+      "name": "Ryan Samuel",
       "role": "STUDENT COORDINATOR",
       "category": "Student Coordinators",
       "initial": "R",
@@ -129,60 +130,170 @@
     }
   ],
   "volunteersAndMarketing": [
-    { "name": "Soumya Bhadviya" },
-    { "name": "Atchaya V" },
-    { "name": "Aneya Hycind" },
-    { "name": "Nandhana S Ramesh" },
-    { "name": "Oishi Hiya" },
-    { "name": "P Vaishnavi" },
-    { "name": "Prathicksha" },
-    { "name": "Ananya Shandilya" },
-    { "name": "Gupta Rupal" },
-    { "name": "Koushitha Senthilkumar" },
-    { "name": "Akshaya" },
-    { "name": "Nehi Sahu" },
-    { "name": "Bhavya Mishra" },
-    { "name": "Sharanya Ahire" },
-    { "name": "Dhankhar Shreya Devendra" },
-    { "name": "Saumya Tripathi" },
-    { "name": "Anshika Agrawal" },
-    { "name": "Anushka Bhushan" },
-    { "name": "Garima" },
-    { "name": "R K Krishni" },
-    { "name": "Mathesh K" },
-    { "name": "Rishi Parthiban" },
-    { "name": "Rooban Chakravarthi R" },
-    { "name": "Ishan J" },
-    { "name": "Rudra Abhishek Sahoo" },
-    { "name": "Somisetty Nikhil" },
-    { "name": "J N Boojith" },
-    { "name": "Ayush Vaish" },
-    { "name": "Tarun U" },
-    { "name": "Krishna Mishra" },
-    { "name": "Pranav Adithya V M" },
-    { "name": "Jothir Vishal R" },
-    { "name": "Vurakaranam Lalith Aditya" },
-    { "name": "Mukku Vamsi Madhav" },
-    { "name": "Vishesh Bhati" },
-    { "name": "Varun Rao" },
-    { "name": "Promotth M" },
-    { "name": "Harriston Joe S" },
-    { "name": "Rakh Mayur Sanjay" },
-    { "name": "Mugilan R" },
-    { "name": "Naman Loya" },
-    { "name": "M Dhakshinram" },
-    { "name": "Arv Sharda" },
-    { "name": "Magizhan Doss" },
-    { "name": "Rian Makkar" },
-    { "name": "Aditya Dube" },
-    { "name": "Aayush Agrawal" },
-    { "name": "Manas Vijay Sirsikar" },
-    { "name": "Richee Jerald" },
-    { "name": "Adarsh Raj" },
-    { "name": "Rohan Sam" },
-    { "name": "Krish Kanyal" },
-    { "name": "Rishabh Adithya B" },
-    { "name": "Asutosh Singh Deo" },
-    { "name": "Shashanka Shekhar Nayak" }
+    {
+      "name": "Soumya Bhadviya"
+    },
+    {
+      "name": "Atchaya V"
+    },
+    {
+      "name": "Aneya Hycind"
+    },
+    {
+      "name": "Nandhana S Ramesh"
+    },
+    {
+      "name": "Oishi Hiya"
+    },
+    {
+      "name": "P Vaishnavi"
+    },
+    {
+      "name": "Prathicksha"
+    },
+    {
+      "name": "Ananya Shandilya"
+    },
+    {
+      "name": "Gupta Rupal"
+    },
+    {
+      "name": "Koushitha Senthilkumar"
+    },
+    {
+      "name": "Akshaya"
+    },
+    {
+      "name": "Nehi Sahu"
+    },
+    {
+      "name": "Bhavya Mishra"
+    },
+    {
+      "name": "Sharanya Ahire"
+    },
+    {
+      "name": "Dhankhar Shreya Devendra"
+    },
+    {
+      "name": "Saumya Tripathi"
+    },
+    {
+      "name": "Anshika Agrawal"
+    },
+    {
+      "name": "Anushka Bhushan"
+    },
+    {
+      "name": "Garima"
+    },
+    {
+      "name": "R K Krishni"
+    },
+    {
+      "name": "Mathesh K"
+    },
+    {
+      "name": "Rishi Parthiban"
+    },
+    {
+      "name": "Rooban Chakravarthi R"
+    },
+    {
+      "name": "Ishan J"
+    },
+    {
+      "name": "Rudra Abhisek Sahoo"
+    },
+    {
+      "name": "Somisetty Nikhil"
+    },
+    {
+      "name": "J N Boojith"
+    },
+    {
+      "name": "Ayush Vaish"
+    },
+    {
+      "name": "Tarun U"
+    },
+    {
+      "name": "Krishna Mishra"
+    },
+    {
+      "name": "Pranav Adithya V M"
+    },
+    {
+      "name": "Jothir Vishal R"
+    },
+    {
+      "name": "Vurakaranam Lalith Aditya"
+    },
+    {
+      "name": "Mukku Vamsi Madhav"
+    },
+    {
+      "name": "Vishesh Bhati"
+    },
+    {
+      "name": "Varun Rao"
+    },
+    {
+      "name": "Promotth M"
+    },
+    {
+      "name": "Harriston Joe S"
+    },
+    {
+      "name": "Rakh Mayur Sanjay"
+    },
+    {
+      "name": "Mugilan R"
+    },
+    {
+      "name": "Naman Loya"
+    },
+    {
+      "name": "M Dhakshinram"
+    },
+    {
+      "name": "Arv Sharda"
+    },
+    {
+      "name": "Magizhan Doss"
+    },
+    {
+      "name": "Rian Makkar"
+    },
+    {
+      "name": "Aditya Dube"
+    },
+    {
+      "name": "Aayush Agrawal"
+    },
+    {
+      "name": "Manas Vijay Sirsikar"
+    },
+    {
+      "name": "Richee Jerald"
+    },
+    {
+      "name": "Adarsh Raj"
+    },
+    {
+      "name": "Rohan Sam"
+    },
+    {
+      "name": "Krish Kanyal"
+    },
+    {
+      "name": "Rishabh Adithya B"
+    },
+    {
+      "name": "Asutosh Singh Deo"
+    },
+    {
+      "name": "Shashanka Shekhar Nayak"
+    }
   ]
 }

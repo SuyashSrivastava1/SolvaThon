@@ -799,7 +799,7 @@ export default function HomeClient({
                       >
                         <img
                           className="w-full h-full object-cover"
-                          style={{ objectPosition: '50% 15%' }}
+                          style={{ objectPosition: ('imgPosition' in p && typeof p.imgPosition === 'string') ? p.imgPosition : '50% 15%' }}
                           src={p.img}
                           alt={p.name}
                         />
@@ -869,6 +869,15 @@ export default function HomeClient({
                   <motion.h3 variants={fadeItem} style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 900, fontSize: 'clamp(1.8rem, 4vw, 3rem)', color: '#f1f5f9', letterSpacing: '-0.03em', lineHeight: 1.15 }}>
                     {prizes.totalPool}
                   </motion.h3>
+                  {prizes.disbursementNote && (
+                    <motion.p
+                      variants={fadeItem}
+                      className="text-xs sm:text-sm uppercase tracking-[0.2em] font-semibold text-cyan-400/90"
+                      style={{ fontFamily: "'JetBrains Mono', monospace" }}
+                    >
+                      {prizes.disbursementNote}
+                    </motion.p>
+                  )}
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-5">

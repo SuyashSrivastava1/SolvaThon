@@ -15,6 +15,7 @@ interface PersonCard {
   desc?: string;
   jurisdiction?: string;
   img?: string;
+  imgPosition?: string;
 }
 
 interface HostelTeamColumn {
@@ -98,7 +99,7 @@ export default function HostelTeamPage() {
                       src={convener.img}
                       alt={convener.name}
                       className="w-full h-full object-cover"
-                      style={{ objectPosition: "50% 15%" }}
+                      style={{ objectPosition: convener.imgPosition || "50% 15%" }}
                     />
                   ) : (
                     convener.initial || convener.name.charAt(0)

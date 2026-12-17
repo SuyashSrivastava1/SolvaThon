@@ -22,6 +22,7 @@ import { auth } from "@/lib/firebase/config";
 import { clearParticipantSession } from "@/lib/authSession";
 import ExcelJS from "exceljs";
 import eventConfig from "@/data/eventConfig.json";
+import { themes, allProblemStatements, type ProblemStatement } from "@/data/themes";
 
 function toDatetimeLocal(dateStr: string) {
   try {
@@ -460,97 +461,308 @@ export default function AdminPortalPage() {
     setTogglingSubLockId(null);
   };
 
-  // Export full evaluation report in native Excel (.xlsx) using ExcelJS
-  // Strictly contains: Team Name, Team Leader Name, Review 1 Rubrics & Total, Review 2 Rubrics & Total, Review 3 Rubrics & Total, Rubric Averages, and Total Average Marks
+  // Resolve a team's stored problemStatement value (e.g. "PS-004", "PS 04", title) to its ProblemStatement metadata
+  const resolveTeamProblemStatement = (rawValue?: string | null): ProblemStatement | null => {
+    if (!rawValue) return null;
+    const trimmed = String(rawValue).trim();
+    if (!trimmed || trimmed.toLowerCase() === "not selected" || trimmed.toLowerCase() === "unassigned") {
+      return null;
+    }
+
+    const byId = allProblemStatements.find((ps) => ps.id.toLowerCase() === trimmed.toLowerCase());
+    if (byId) return byId;
+
+    const psNumMatch = trimmed.match(/\bps[\s\-_]*0*(\d+)\b/i);
+    if (psNumMatch) {
+      const num = parseInt(psNumMatch[1], 10);
+      const byNum = allProblemStatements.find((ps) => ps.psNumber === num);
+      if (byNum) return byNum;
+    }
+
+    const lower = trimmed.toLowerCase();
+    const byTitle = allProblemStatements.find((ps) => ps.title.toLowerCase() === lower);
+    return byTitle || null;
+  };
+
+  // Export theme-wise participating teams workbook in native Excel (.xlsx) using ExcelJS
   const exportEvaluationsExcel = async () => {
     if (!data?.teams) return;
 
     try {
       const workbook = new ExcelJS.Workbook();
-      workbook.creator = "Hostel Solvathon Evaluation System";
+      workbook.creator = "VIT Chennai Hostel Solve-A-Thon";
       workbook.created = new Date();
 
-      const worksheet = workbook.addWorksheet("Review Evaluations & Averages");
+      const thinBlackBorder: Partial<ExcelJS.Borders> = {
+        top: { style: "thin", color: { argb: "FF000000" } },
+        left: { style: "thin", color: { argb: "FF000000" } },
+        bottom: { style: "thin", color: { argb: "FF000000" } },
+        right: { style: "thin", color: { argb: "FF000000" } },
+      };
 
-      worksheet.columns = [
-        { header: "Team Name", key: "teamName", width: 25 },
-        { header: "Team Leader Name", key: "leaderName", width: 25 },
-        { header: "Review 1 - Innovation", key: "r1Innovation", width: 24 },
-        { header: "Review 1 - Problem Understanding", key: "r1Understanding", width: 32 },
-        { header: "Review 1 - Progress & Execution", key: "r1Progress", width: 30 },
-        { header: "Review 1 - Total Marks", key: "r1Total", width: 22 },
-        { header: "Review 2 - Innovation", key: "r2Innovation", width: 24 },
-        { header: "Review 2 - Problem Understanding", key: "r2Understanding", width: 32 },
-        { header: "Review 2 - Progress & Execution", key: "r2Progress", width: 30 },
-        { header: "Review 2 - Total Marks", key: "r2Total", width: 22 },
-        { header: "Review 3 - Innovation", key: "r3Innovation", width: 24 },
-        { header: "Review 3 - Problem Understanding", key: "r3Understanding", width: 32 },
-        { header: "Review 3 - Progress & Execution", key: "r3Progress", width: 30 },
-        { header: "Review 3 - Total Marks", key: "r3Total", width: 22 },
-        { header: "Average - Innovation", key: "avgInnovation", width: 24 },
-        { header: "Average - Problem Understanding", key: "avgUnderstanding", width: 32 },
-        { header: "Average - Progress & Execution", key: "avgProgress", width: 30 },
-        { header: "Total Average Marks", key: "avgTotal", width: 22 },
-      ];
+      const bannerFill: ExcelJS.Fill = {
+        type: "pattern",
+        pattern: "solid",
+        fgColor: { argb: "FFDCEBF7" },
+      };
 
-      // Format header row
-      const headerRow = worksheet.getRow(1);
-      headerRow.font = { bold: true };
-      headerRow.alignment = { vertical: "middle", horizontal: "center" };
+      const headerFill: ExcelJS.Fill = {
+        type: "pattern",
+        pattern: "solid",
+        fgColor: { argb: "FF244062" },
+      };
+
+      const inputYellowFill: ExcelJS.Fill = {
+        type: "pattern",
+        pattern: "solid",
+        fgColor: { argb: "FFFFF2CC" },
+      };
+
+      const whiteFill: ExcelJS.Fill = {
+        type: "pattern",
+        pattern: "solid",
+        fgColor: { argb: "FFFFFFFF" },
+      };
+
+      const formatPsCode = (psNumber: number) => `PS ${String(psNumber).padStart(2, "0")}`;
+      const formatPsCompact = (psNumber: number) => `PS${String(psNumber).padStart(2, "0")}`;
+
+      // Group teams by theme number (1..5) and track unassigned teams separately
+      const teamsByTheme = new Map<number, Array<{ team: any; ps: ProblemStatement }>>();
+      themes.forEach((th) => teamsByTheme.set(th.number, []));
+      const unassignedTeams: any[] = [];
 
       data.teams.forEach((t: any) => {
-        const leaderName = t.leaderName || "N/A";
-
-        const evals = t.evaluations || [];
-        const r1 = evals.find((e: any) => e.round === 1) || (t.scoreTotal !== null && t.scoreTotal !== undefined ? {
-          scoreInnovation: t.scoreInnovation,
-          scoreUnderstanding: t.scoreUnderstanding,
-          scoreProgress: t.scoreProgress,
-          scoreTotal: t.scoreTotal,
-        } : null);
-        const r2 = evals.find((e: any) => e.round === 2) || null;
-        const r3 = evals.find((e: any) => e.round === 3) || null;
-
-        const scoredRounds = [r1, r2, r3].filter((r) => r && r.scoreTotal !== null && r.scoreTotal !== undefined);
-        const count = scoredRounds.length;
-
-        const avgInnovation = count > 0
-          ? Number((scoredRounds.reduce((acc, r) => acc + (parseFloat(r.scoreInnovation) || 0), 0) / count).toFixed(2))
-          : "N/A";
-
-        const avgUnderstanding = count > 0
-          ? Number((scoredRounds.reduce((acc, r) => acc + (parseFloat(r.scoreUnderstanding) || 0), 0) / count).toFixed(2))
-          : "N/A";
-
-        const avgProgress = count > 0
-          ? Number((scoredRounds.reduce((acc, r) => acc + (parseFloat(r.scoreProgress) || 0), 0) / count).toFixed(2))
-          : "N/A";
-
-        const avgTotal = count > 0
-          ? Number((scoredRounds.reduce((acc, r) => acc + (parseFloat(r.scoreTotal) || 0), 0) / count).toFixed(2))
-          : "N/A";
-
-        worksheet.addRow({
-          teamName: t.name,
-          leaderName,
-          r1Innovation: r1 && r1.scoreInnovation !== null && r1.scoreInnovation !== undefined ? r1.scoreInnovation : "Pending",
-          r1Understanding: r1 && r1.scoreUnderstanding !== null && r1.scoreUnderstanding !== undefined ? r1.scoreUnderstanding : "Pending",
-          r1Progress: r1 && r1.scoreProgress !== null && r1.scoreProgress !== undefined ? r1.scoreProgress : "Pending",
-          r1Total: r1 && r1.scoreTotal !== null && r1.scoreTotal !== undefined ? r1.scoreTotal : "Pending",
-          r2Innovation: r2 && r2.scoreInnovation !== null && r2.scoreInnovation !== undefined ? r2.scoreInnovation : "Pending",
-          r2Understanding: r2 && r2.scoreUnderstanding !== null && r2.scoreUnderstanding !== undefined ? r2.scoreUnderstanding : "Pending",
-          r2Progress: r2 && r2.scoreProgress !== null && r2.scoreProgress !== undefined ? r2.scoreProgress : "Pending",
-          r2Total: r2 && r2.scoreTotal !== null && r2.scoreTotal !== undefined ? r2.scoreTotal : "Pending",
-          r3Innovation: r3 && r3.scoreInnovation !== null && r3.scoreInnovation !== undefined ? r3.scoreInnovation : "Pending",
-          r3Understanding: r3 && r3.scoreUnderstanding !== null && r3.scoreUnderstanding !== undefined ? r3.scoreUnderstanding : "Pending",
-          r3Progress: r3 && r3.scoreProgress !== null && r3.scoreProgress !== undefined ? r3.scoreProgress : "Pending",
-          r3Total: r3 && r3.scoreTotal !== null && r3.scoreTotal !== undefined ? r3.scoreTotal : "Pending",
-          avgInnovation,
-          avgUnderstanding,
-          avgProgress,
-          avgTotal,
-        });
+        const matchedPs = resolveTeamProblemStatement(t.problemStatement);
+        if (matchedPs && teamsByTheme.has(matchedPs.themeNumber)) {
+          teamsByTheme.get(matchedPs.themeNumber)!.push({ team: t, ps: matchedPs });
+        } else {
+          unassignedTeams.push(t);
+        }
       });
+
+      const buildThemeSheet = (
+        sheetName: string,
+        bannerText: string,
+        rowsData: Array<{
+          teamId: string;
+          teamName: string;
+          psCode: string;
+          leaderContact: string;
+          registrationNotes: string;
+        }>,
+        psDropdownCodes?: string[]
+      ) => {
+        const worksheet = workbook.addWorksheet(sheetName, {
+          pageSetup: {
+            paperSize: 9, // A4
+            orientation: "landscape",
+            fitToPage: true,
+            fitToWidth: 1,
+            fitToHeight: 0,
+            horizontalCentered: true,
+            printTitlesRow: "1:4",
+            margins: {
+              left: 0.3,
+              right: 0.3,
+              top: 0.4,
+              bottom: 0.4,
+              header: 0.2,
+              footer: 0.2,
+            },
+          },
+          views: [{ state: "frozen", ySplit: 4 }],
+        });
+
+        worksheet.columns = [
+          { width: 22 }, // Col A: Team ID (unique)
+          { width: 28 }, // Col B: Team Name
+          { width: 22 }, // Col C: Problem Statement
+          { width: 32 }, // Col D: Team Leader / Contact
+          { width: 36 }, // Col E: Registration Notes
+        ];
+
+        // Row 1: Merged instruction banner
+        worksheet.mergeCells("A1:E1");
+        const row1 = worksheet.getRow(1);
+        row1.height = 24;
+        for (let col = 1; col <= 5; col++) {
+          const cell = row1.getCell(col);
+          cell.fill = bannerFill;
+          cell.border = thinBlackBorder;
+        }
+        const bannerCell = worksheet.getCell("A1");
+        bannerCell.value = bannerText;
+        bannerCell.font = {
+          name: "Times New Roman",
+          size: 10.5,
+          italic: true,
+          color: { argb: "FF1F4E78" },
+        };
+        bannerCell.alignment = { vertical: "middle", horizontal: "left", wrapText: true };
+
+        // Rows 2 & 3: Blank bordered spacer rows matching the template layout
+        for (const spacerRowNum of [2, 3]) {
+          const spacerRow = worksheet.getRow(spacerRowNum);
+          spacerRow.height = 18;
+          for (let col = 1; col <= 5; col++) {
+            const cell = spacerRow.getCell(col);
+            cell.value = "";
+            cell.fill = whiteFill;
+            cell.border = thinBlackBorder;
+          }
+        }
+
+        // Row 4: Navy header row
+        const headers = [
+          "Team ID (unique)",
+          "Team Name",
+          "Problem Statement",
+          "Team Leader / Contact",
+          "Registration Notes",
+        ];
+        const headerRow = worksheet.getRow(4);
+        headerRow.height = 34;
+        headers.forEach((label, idx) => {
+          const cell = headerRow.getCell(idx + 1);
+          cell.value = label;
+          cell.font = {
+            name: "Times New Roman",
+            size: 10.5,
+            bold: true,
+            color: { argb: "FFFFFFFF" },
+          };
+          cell.fill = headerFill;
+          cell.alignment = { vertical: "middle", horizontal: "center", wrapText: true };
+          cell.border = thinBlackBorder;
+        });
+
+        // Rows 5+: Team data rows + blank pre-formatted template rows
+        const totalDataRows = Math.max(15, rowsData.length + 5);
+        for (let i = 0; i < totalDataRows; i++) {
+          const rowNum = 5 + i;
+          const row = worksheet.getRow(rowNum);
+          row.height = 22;
+          const entry = rowsData[i];
+
+          const values = entry
+            ? [
+                entry.teamId,
+                entry.teamName,
+                entry.psCode,
+                entry.leaderContact,
+                entry.registrationNotes,
+              ]
+            : ["", "", "", "", ""];
+
+          for (let col = 1; col <= 5; col++) {
+            const cell = row.getCell(col);
+            cell.value = values[col - 1];
+            cell.font = {
+              name: "Times New Roman",
+              size: 10.5,
+              bold: col >= 4,
+              color: { argb: "FF000000" },
+            };
+            cell.fill = col <= 3 ? inputYellowFill : whiteFill;
+            cell.border = thinBlackBorder;
+            cell.alignment = { vertical: "middle", horizontal: "left", wrapText: true };
+
+            if (col === 3 && psDropdownCodes && psDropdownCodes.length > 0) {
+              cell.dataValidation = {
+                type: "list",
+                allowBlank: true,
+                formulae: [`"${psDropdownCodes.join(",")}"`],
+              };
+            }
+          }
+        }
+
+        const lastRow = 4 + totalDataRows;
+        worksheet.pageSetup.printArea = `A1:E${lastRow}`;
+      };
+
+      const buildRowMeta = (t: any) => {
+        const leaderName = t.leaderName && t.leaderName !== "N/A" ? String(t.leaderName).trim() : "";
+        const leaderPhone = t.leaderPhone && t.leaderPhone !== "N/A" ? String(t.leaderPhone).trim() : "";
+        const leaderEmail = t.leaderEmail && t.leaderEmail !== "N/A" ? String(t.leaderEmail).trim() : "";
+        const leaderContact = [leaderName, leaderPhone || leaderEmail].filter(Boolean).join(" / ") || "N/A";
+
+        const noteParts: string[] = [];
+        if (t.teamCode) noteParts.push(`Code: ${t.teamCode}`);
+        if (t.memberCount) noteParts.push(`${t.memberCount} members`);
+        if (t.implementationType) noteParts.push(t.implementationType);
+        if (leaderEmail && leaderPhone) noteParts.push(leaderEmail);
+
+        return {
+          teamName: t.name || "",
+          leaderContact,
+          registrationNotes: noteParts.join(" | "),
+        };
+      };
+
+      // Create Theme 1 .. Theme 5 worksheets
+      themes.forEach((th) => {
+        const themePsList = [...th.problemStatements].sort((a, b) => a.psNumber - b.psNumber);
+        const psCodes = themePsList.map((ps) => formatPsCode(ps.psNumber));
+        const firstPsCompact = themePsList[0] ? formatPsCompact(themePsList[0].psNumber) : "PS01";
+        const psListText =
+          psCodes.length > 1
+            ? `${psCodes.slice(0, -1).join(", ")} or ${psCodes[psCodes.length - 1]}`
+            : psCodes[0] || "";
+
+        const bannerText = `Enter each Theme ${th.number} participating team once. Use a unique Team ID (e.g., TH-${th.number}-${firstPsCompact}-01). Select ${psListText}.`;
+
+        const entries = (teamsByTheme.get(th.number) || []).sort((a, b) => {
+          if (a.ps.psNumber !== b.ps.psNumber) return a.ps.psNumber - b.ps.psNumber;
+          const timeA = a.team.createdAt ? new Date(a.team.createdAt).getTime() : 0;
+          const timeB = b.team.createdAt ? new Date(b.team.createdAt).getTime() : 0;
+          if (timeA !== timeB) return timeA - timeB;
+          return String(a.team.name || "").localeCompare(String(b.team.name || ""), undefined, {
+            sensitivity: "base",
+          });
+        });
+
+        const psCounters = new Map<number, number>();
+        const rowsData = entries.map(({ team, ps }) => {
+          const seq = (psCounters.get(ps.psNumber) || 0) + 1;
+          psCounters.set(ps.psNumber, seq);
+          const teamId = `TH-${th.number}-${formatPsCompact(ps.psNumber)}-${String(seq).padStart(2, "0")}`;
+          const meta = buildRowMeta(team);
+          return {
+            teamId,
+            teamName: meta.teamName,
+            psCode: formatPsCode(ps.psNumber),
+            leaderContact: meta.leaderContact,
+            registrationNotes: meta.registrationNotes,
+          };
+        });
+
+        buildThemeSheet(`Theme ${th.number}`, bannerText, rowsData, psCodes);
+      });
+
+      // Include Unassigned tab only if there are teams without a selected problem statement
+      if (unassignedTeams.length > 0) {
+        const sortedUnassigned = [...unassignedTeams].sort((a, b) =>
+          String(a.name || "").localeCompare(String(b.name || ""), undefined, { sensitivity: "base" })
+        );
+        const unassignedRows = sortedUnassigned.map((team, idx) => {
+          const meta = buildRowMeta(team);
+          return {
+            teamId: `UNASSIGNED-${String(idx + 1).padStart(2, "0")}`,
+            teamName: meta.teamName,
+            psCode: team.problemStatement && team.problemStatement !== "Not Selected" ? String(team.problemStatement) : "Not Selected",
+            leaderContact: meta.leaderContact,
+            registrationNotes: meta.registrationNotes,
+          };
+        });
+
+        buildThemeSheet(
+          "Unassigned",
+          "Teams that have not yet selected a Problem Statement. Assign a Theme and Problem Statement before evaluation.",
+          unassignedRows
+        );
+      }
 
       const buffer = await workbook.xlsx.writeBuffer();
       const blob = new Blob([buffer], {
@@ -559,7 +771,7 @@ export default function AdminPortalPage() {
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `Hostel_Solvathon_Evaluations_Summary_${new Date().toISOString().slice(0, 10)}.xlsx`;
+      a.download = `Hostel_Solvathon_Theme_Teams_${new Date().toISOString().slice(0, 10)}.xlsx`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
