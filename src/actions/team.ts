@@ -141,7 +141,7 @@ export async function joinTeam(firebaseUid: string, teamCode: string) {
     if (!team) return { success: false, error: "Invalid Team Code." };
 
     const memberCount = await prisma.participant.count({ where: { teamId: team.id } });
-    if (memberCount >= 4) return { success: false, error: "This team has reached the maximum limit of 4 members." };
+    if (memberCount >= 5) return { success: false, error: "This team has reached the maximum limit of 5 members." };
 
     await prisma.participant.update({
       where: { id: participant.id },

@@ -1461,7 +1461,7 @@ export default function AdminPortalPage() {
           <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-5 backdrop-blur-xl space-y-1">
             <span className="text-[11px] font-mono text-white/40 uppercase">Teams Formed</span>
             <div className="text-3xl font-black text-blue-400 tracking-tight">{stats.totalTeams}</div>
-            <p className="text-[10px] text-white/50">{stats.fullTeams} at full 4/4 cap</p>
+            <p className="text-[10px] text-white/50">{stats.fullTeams} at full 5/5 cap</p>
           </div>
 
           <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-5 backdrop-blur-xl space-y-1">

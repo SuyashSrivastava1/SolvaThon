@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Inter, Plus_Jakarta_Sans, JetBrains_Mono, Outfit } from 'next/font/google';
 import { AuthProvider } from "@/context/AuthContext";
+import SiteHeader from "@/components/SiteHeader";
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 const plusJakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-plus-jakarta', display: 'swap' });
@@ -33,6 +34,7 @@ export default function RootLayout({
       </head>
       <body className="bg-[#030712] text-slate-100 min-h-screen font-sans selection:bg-cyan-500/30 selection:text-cyan-200 antialiased">
         <AuthProvider>
+          <SiteHeader />
           {children}
         </AuthProvider>
       </body>

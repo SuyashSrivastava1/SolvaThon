@@ -43,7 +43,7 @@ model Team {
   evaluationNotes     String?
   evaluatedAt         DateTime?
   
-  participants Participant[] // Hard max limit of 4 enforced in logic
+  participants Participant[] // Hard max limit of 5 enforced in logic
   evaluations  TeamEvaluation[]
 }
 

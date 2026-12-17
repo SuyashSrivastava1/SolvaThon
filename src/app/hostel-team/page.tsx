@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { useAuth } from "@/context/AuthContext";
 import rawCommitteeData from "@/data/committee.json";
 import rawHostelTeam from "@/data/hostelTeam.json";
 
@@ -34,8 +33,6 @@ function getAvatarGradient(initial?: string, gradient?: string): string {
 }
 
 export default function HostelTeamPage() {
-  const { user, isAdmin } = useAuth();
-
   const committee = rawCommitteeData as unknown as {
     conveners?: PersonCard[];
     organizers?: PersonCard[];
@@ -53,53 +50,16 @@ export default function HostelTeamPage() {
   const hostelTeam: HostelTeamColumn[] = rawHostelTeam as HostelTeamColumn[];
 
   return (
-    <div className="min-h-screen bg-[#030712] text-white font-sans selection:bg-cyan-500/30 py-10 sm:py-12 px-4 sm:px-6 lg:px-8 overflow-x-hidden">
+    <div className="min-h-[calc(100vh-5rem)] sm:min-h-[calc(100vh-6rem)] bg-[#030712] text-white font-sans selection:bg-cyan-500/30 py-8 sm:py-12 px-4 sm:px-6 lg:px-8 overflow-x-hidden">
       <div className="max-w-[1400px] mx-auto space-y-14">
-        {/* Navigation & Header */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-6">
+        {/* Back Link */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
           <Link
             href="/"
             className="inline-flex items-center gap-1.5 text-sm text-cyan-400 hover:text-cyan-300 transition-colors font-mono font-medium"
           >
             ← Back to Home
           </Link>
-
-          <div className="flex items-center gap-4">
-            <Link
-              href="/#faq"
-              className="hidden sm:inline-flex text-xs font-mono text-slate-400 hover:text-white transition-colors"
-            >
-              FAQs
-            </Link>
-            <Link
-              href="/rules"
-              className="hidden sm:inline-flex text-xs font-mono text-slate-400 hover:text-white transition-colors"
-            >
-              Rules
-            </Link>
-            {isAdmin ? (
-              <Link
-                href="/admin"
-                className="px-5 py-2 bg-gradient-to-r from-purple-500 to-pink-600 hover:from-purple-400 hover:to-pink-500 font-semibold text-xs rounded-xl transition-all shadow-md shadow-purple-500/20 text-white font-mono"
-              >
-                Admin Portal
-              </Link>
-            ) : user ? (
-              <Link
-                href="/profile"
-                className="px-4 py-2 bg-white/10 hover:bg-white/15 rounded-xl text-xs font-mono transition-all text-white"
-              >
-                Team Dashboard
-              </Link>
-            ) : (
-              <Link
-                href="/register"
-                className="px-5 py-2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 font-semibold text-xs rounded-xl transition-all shadow-md shadow-cyan-500/20 text-white font-mono"
-              >
-                Register
-              </Link>
-            )}
-          </div>
         </div>
 
         {/* Page Title */}

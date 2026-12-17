@@ -307,7 +307,7 @@ export default function ProfilePage() {
 
   if (loading || fetching) {
     return (
-      <div className="min-h-screen bg-[#030712] flex flex-col items-center justify-center text-white px-4">
+      <div className="min-h-[calc(100vh-5rem)] sm:min-h-[calc(100vh-6rem)] bg-[#030712] flex flex-col items-center justify-center text-white px-4">
         <div className="w-12 h-12 border-4 border-cyan-500/20 border-t-cyan-400 rounded-full animate-spin mb-4"></div>
         <p className="text-white/60 font-mono text-xs tracking-widest uppercase">LOADING PROFILE...</p>
       </div>
@@ -316,7 +316,7 @@ export default function ProfilePage() {
 
   if (fetchError) {
     return (
-      <div className="min-h-screen bg-[#030712] flex flex-col items-center justify-center text-white px-4">
+      <div className="min-h-[calc(100vh-5rem)] sm:min-h-[calc(100vh-6rem)] bg-[#030712] flex flex-col items-center justify-center text-white px-4">
         <div className="max-w-md w-full bg-white/[0.04] border border-white/10 p-6 sm:p-8 rounded-3xl backdrop-blur-2xl text-center space-y-5 shadow-2xl">
           <div>
             <h2 className="text-xl font-bold text-white mb-1">Profile Data Unavailable</h2>
@@ -343,7 +343,7 @@ export default function ProfilePage() {
 
   if (!teamData || !teamData.participant) {
     return (
-      <div className="min-h-screen bg-[#030712] flex flex-col items-center justify-center text-white px-4">
+      <div className="min-h-[calc(100vh-5rem)] sm:min-h-[calc(100vh-6rem)] bg-[#030712] flex flex-col items-center justify-center text-white px-4">
         <div className="w-12 h-12 border-4 border-cyan-500/20 border-t-cyan-400 rounded-full animate-spin mb-4"></div>
         <p className="text-white/60 font-mono text-xs tracking-widest uppercase">LOADING PROFILE...</p>
       </div>
@@ -354,7 +354,7 @@ export default function ProfilePage() {
   const isFinalActive = teamData.submissionPhase === "FINAL";
 
   return (
-    <div className="min-h-screen bg-[#030712] text-white font-sans selection:bg-cyan-500/30 py-8 sm:py-12 px-4 sm:px-6 lg:px-8 overflow-x-hidden">
+    <div className="min-h-[calc(100vh-5rem)] sm:min-h-[calc(100vh-6rem)] bg-[#030712] text-white font-sans selection:bg-cyan-500/30 py-8 sm:py-12 px-4 sm:px-6 lg:px-8 overflow-x-hidden">
       <div className="max-w-[1400px] mx-auto space-y-10">
 
         {/* Navigation & Header */}
@@ -470,7 +470,7 @@ export default function ProfilePage() {
                         {copiedCode ? (
                           <span className="text-cyan-400 font-bold">Code copied!</span>
                         ) : (
-                          `${teamData.team.members.length}/4 Members Joined`
+                          `${teamData.team.members.length}/5 Members Joined`
                         )}
                       </p>
                     </div>
@@ -478,7 +478,7 @@ export default function ProfilePage() {
                     <div className="bg-black/60 border border-white/10 rounded-2xl p-3 sm:p-4 text-center min-w-[170px] shadow-lg">
                       <p className="text-[10px] uppercase font-mono text-white/50 tracking-widest mb-0.5">TEAM ROSTER</p>
                       <p className="font-mono text-xl font-bold text-cyan-400 my-1">
-                        {teamData.team.members.length} / 4 Members
+                        {teamData.team.members.length} / 5 Members
                       </p>
                       <p className="text-[10px] text-white/40 font-mono">
                         Active Team Cluster
@@ -513,7 +513,7 @@ export default function ProfilePage() {
               )}
 
               {/* Roster Members */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3">
                 {teamData.team.members.map((m: any, idx: number) => (
                   <div key={idx} className="flex items-center justify-between bg-black/40 p-3.5 rounded-2xl border border-white/10 group">
                     <div className="flex items-center gap-3 overflow-hidden">
@@ -1011,7 +1011,7 @@ export default function ProfilePage() {
                 <div>
                   <h3 className="text-xl font-bold mb-1 text-white">Create a New Team</h3>
                   <p className="text-white/60 text-xs leading-relaxed">
-                    Form a new team cluster, receive your unique 6-character team invite code, and invite up to 3 hostellite peers.
+                    Form a new team cluster, receive your unique 6-character team invite code, and invite up to 4 hostellite peers.
                   </p>
                 </div>
 

@@ -7,31 +7,13 @@ export default function RulesPage() {
   const { user, isAdmin } = useAuth();
 
   return (
-    <div className="min-h-screen bg-[#030712] text-white font-sans selection:bg-cyan-500/30 py-10 sm:py-14 px-4 sm:px-6 lg:px-8 overflow-x-hidden">
+    <div className="min-h-[calc(100vh-5rem)] sm:min-h-[calc(100vh-6rem)] bg-[#030712] text-white font-sans selection:bg-cyan-500/30 py-8 sm:py-12 px-4 sm:px-6 lg:px-8 overflow-x-hidden">
       <div className="max-w-[1400px] mx-auto space-y-10">
-        {/* Navigation & Header */}
+        {/* Navigation Back Link */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
           <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-slate-300 hover:text-white transition-colors">
             ← Back to Home
           </Link>
-          <div className="flex items-center gap-4">
-            {isAdmin ? (
-              <Link href="/admin" className="px-4 py-2 bg-purple-500 hover:bg-purple-400 font-semibold text-sm rounded-xl transition-colors text-white">
-                Admin Portal
-              </Link>
-            ) : user ? (
-              <Link href="/profile" className="px-4 py-2 bg-white/10 hover:bg-white/15 rounded-xl text-sm transition-colors">
-                Team Dashboard
-              </Link>
-            ) : (
-              <Link
-                href="/register"
-                className="px-4 py-2 bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-sm rounded-xl transition-colors"
-              >
-                Register / Login
-              </Link>
-            )}
-          </div>
         </div>
 
         <div className="space-y-2.5">
@@ -59,7 +41,7 @@ export default function RulesPage() {
             <span className="text-xs font-mono text-slate-400 uppercase tracking-wider block">RULE 02</span>
             <h2 className="text-xl font-bold text-white leading-snug">2 to 5 Members Cap per Team</h2>
             <p className="text-slate-400 text-sm leading-relaxed">
-              Teams must consist of at least 2 member and no more than 5 members. Inter-block teams across Men&apos;s and Ladies&apos; blocks are permitted for collaborative development, but overnight lodging remains strictly confined to the allotted hackathon venue and respective hostel rooms.
+              Teams must consist of at least 2 members and no more than 5 members. Inter-block teams across Men&apos;s and Ladies&apos; blocks are permitted for collaborative development, but overnight lodging remains strictly confined to the allotted hackathon venue and respective hostel rooms.
             </p>
           </div>
 

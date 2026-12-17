@@ -222,7 +222,7 @@ export async function getAdminData(tokenOrEmail?: string | null) {
       stats: {
         totalParticipants: participants.length,
         totalTeams: teams.length,
-        fullTeams: teams.filter((t: any) => t.participants.length >= 4).length,
+        fullTeams: teams.filter((t: any) => t.participants.length >= 5).length,
         ideaSubmissionsCount,
         finalSubmissionsCount,
         evaluatedTeamsCount,
