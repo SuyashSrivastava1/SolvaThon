@@ -225,13 +225,13 @@ function GDGTimer({ timeLeft }: { timeLeft: { days: number; hours: number; minut
   const units = [
     { value: String(timeLeft.days).padStart(2, '0'), label: 'Days' },
     { value: String(timeLeft.hours).padStart(2, '0'), label: 'Hours' },
-    { value: String(timeLeft.minutes).padStart(2, '0'), label: 'Min' },
-    { value: String(timeLeft.seconds).padStart(2, '0'), label: 'Sec' },
+    { value: String(timeLeft.minutes).padStart(2, '0'), label: 'Minutes' },
+    { value: String(timeLeft.seconds).padStart(2, '0'), label: 'Seconds' },
   ];
 
   return (
     <div className="w-full flex items-center justify-center select-none py-5 sm:py-7 px-2" suppressHydrationWarning>
-      <div className="relative inline-flex max-w-full" suppressHydrationWarning>
+      <div className="relative w-full max-w-[1040px]" suppressHydrationWarning>
         {/* Multi-directional clockwise + anti-clockwise radiating light perimeter */}
         <div className="timer-aura-shell" aria-hidden="true">
           <div className="timer-aura-clip">
@@ -242,47 +242,50 @@ function GDGTimer({ timeLeft }: { timeLeft: { days: number; hours: number; minut
           </div>
         </div>
 
-        {/* Crisp matte dark box */}
-        <div
-          className="relative z-10 rounded-2xl sm:rounded-3xl px-5 py-4 sm:px-10 sm:py-6 md:px-14 md:py-7 border border-white/15 flex items-center justify-center gap-2 sm:gap-5 md:gap-7"
-          style={{
-            background: 'linear-gradient(165deg, #0b0e17 0%, #05070c 100%)',
-            boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08), 0 16px 40px rgba(0,0,0,0.6)',
-          }}
-          suppressHydrationWarning
-        >
-          {units.map((unit, idx) => (
-            <React.Fragment key={unit.label}>
-              <div className="flex flex-col items-center" suppressHydrationWarning>
-                <div
-                  className="tabular-nums tracking-tight leading-none flex items-baseline font-light"
-                  style={{
-                    fontFamily: "'Inter', 'Plus Jakarta Sans', sans-serif",
-                    fontSize: 'clamp(1.85rem, 5.4vw, 4.4rem)',
-                  }}
-                  suppressHydrationWarning
-                >
-                  <span className="text-slate-100" suppressHydrationWarning>{unit.value[0]}</span>
-                  <span className="text-slate-400" suppressHydrationWarning>{unit.value[1]}</span>
+        {/* Crisp luminous 1.5px gradient rim around matte dark box */}
+        <div className="timer-rim-shell relative z-10 shadow-[0_20px_50px_rgba(0,0,0,0.65)]" suppressHydrationWarning>
+          <div className="timer-rim-glow" aria-hidden="true" />
+          <div
+            className="relative z-10 rounded-[calc(1.5rem-1.5px)] sm:rounded-[calc(1.75rem-1.5px)] px-4 py-5 sm:px-12 sm:py-7 md:px-16 md:py-9 flex items-center justify-evenly gap-1 sm:gap-4"
+            style={{
+              background: 'linear-gradient(165deg, #0b0e17 0%, #05070c 100%)',
+              boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08)',
+            }}
+            suppressHydrationWarning
+          >
+            {units.map((unit, idx) => (
+              <React.Fragment key={unit.label}>
+                <div className="flex flex-col items-center min-w-[3.2rem] sm:min-w-[6.5rem] md:min-w-[8rem]" suppressHydrationWarning>
+                  <div
+                    className="tabular-nums tracking-tight leading-none flex items-baseline font-light"
+                    style={{
+                      fontFamily: "'Inter', 'Plus Jakarta Sans', sans-serif",
+                      fontSize: 'clamp(2.1rem, 6.8vw, 5.75rem)',
+                    }}
+                    suppressHydrationWarning
+                  >
+                    <span className="text-slate-100" suppressHydrationWarning>{unit.value[0]}</span>
+                    <span className="text-slate-400" suppressHydrationWarning>{unit.value[1]}</span>
+                  </div>
+                  <span
+                    className="mt-2 text-[9px] sm:text-[11px] font-medium uppercase tracking-[0.2em] text-slate-500"
+                    style={{ fontFamily: "'Inter', sans-serif" }}
+                  >
+                    {unit.label}
+                  </span>
                 </div>
-                <span
-                  className="mt-1.5 text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.2em] text-slate-500"
-                  style={{ fontFamily: "'Inter', sans-serif" }}
-                >
-                  {unit.label}
-                </span>
-              </div>
-              {idx < units.length - 1 && (
-                <span
-                  className="text-slate-500/80 font-light leading-none -mt-4"
-                  style={{ fontSize: 'clamp(1.5rem, 4.2vw, 3.25rem)' }}
-                  aria-hidden="true"
-                >
-                  :
-                </span>
-              )}
-            </React.Fragment>
-          ))}
+                {idx < units.length - 1 && (
+                  <span
+                    className="text-slate-500/75 font-light leading-none -mt-4 sm:-mt-5 select-none"
+                    style={{ fontSize: 'clamp(1.65rem, 5vw, 4.25rem)' }}
+                    aria-hidden="true"
+                  >
+                    :
+                  </span>
+                )}
+              </React.Fragment>
+            ))}
+          </div>
         </div>
       </div>
     </div>
