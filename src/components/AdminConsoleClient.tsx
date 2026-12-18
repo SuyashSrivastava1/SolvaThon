@@ -22,7 +22,7 @@ import { auth } from "@/lib/firebase/config";
 import { clearParticipantSession } from "@/lib/authSession";
 import ExcelJS from "exceljs";
 import eventConfig from "@/data/eventConfig.json";
-import { themes, allProblemStatements, type ProblemStatement } from "@/data/themes";
+import { allProblemStatements, type ProblemStatement } from "@/data/themes";
 
 function toDatetimeLocal(dateStr: string) {
   try {
@@ -527,21 +527,22 @@ export default function AdminPortalPage() {
       const formatPsCode = (psNumber: number) => `PS ${String(psNumber).padStart(2, "0")}`;
       const formatPsCompact = (psNumber: number) => `PS${String(psNumber).padStart(2, "0")}`;
 
-      // Group teams by theme number (1..5) and track unassigned teams separately
-      const teamsByTheme = new Map<number, Array<{ team: any; ps: ProblemStatement }>>();
-      themes.forEach((th) => teamsByTheme.set(th.number, []));
+      // Split teams into assigned (matched to a Theme/PS) and unassigned
+      const assignedTeams: Array<{ team: any; ps: ProblemStatement }> = [];
       const unassignedTeams: any[] = [];
 
       data.teams.forEach((t: any) => {
         const matchedPs = resolveTeamProblemStatement(t.problemStatement);
-        if (matchedPs && teamsByTheme.has(matchedPs.themeNumber)) {
-          teamsByTheme.get(matchedPs.themeNumber)!.push({ team: t, ps: matchedPs });
+        if (matchedPs) {
+          assignedTeams.push({ team: t, ps: matchedPs });
         } else {
           unassignedTeams.push(t);
         }
       });
 
-      const buildThemeSheet = (
+      const colWidths = [20, 26, 20, 38, 48];
+
+      const buildTeamSheet = (
         sheetName: string,
         bannerText: string,
         rowsData: Array<{
@@ -574,13 +575,7 @@ export default function AdminPortalPage() {
           views: [{ state: "frozen", ySplit: 4 }],
         });
 
-        worksheet.columns = [
-          { width: 22 }, // Col A: Team ID (unique)
-          { width: 28 }, // Col B: Team Name
-          { width: 22 }, // Col C: Problem Statement
-          { width: 32 }, // Col D: Team Leader / Contact
-          { width: 36 }, // Col E: Registration Notes
-        ];
+        worksheet.columns = colWidths.map((width) => ({ width }));
 
         // Row 1: Merged instruction banner
         worksheet.mergeCells("A1:E1");
@@ -642,7 +637,6 @@ export default function AdminPortalPage() {
         for (let i = 0; i < totalDataRows; i++) {
           const rowNum = 5 + i;
           const row = worksheet.getRow(rowNum);
-          row.height = 22;
           const entry = rowsData[i];
 
           const values = entry
@@ -654,6 +648,18 @@ export default function AdminPortalPage() {
                 entry.registrationNotes,
               ]
             : ["", "", "", "", ""];
+
+          if (entry) {
+            const maxLines = values.reduce((max, val, idx) => {
+              const str = String(val || "");
+              const approxCharsPerLine = Math.max(12, colWidths[idx] - 4);
+              const lines = Math.max(1, Math.ceil(str.length / approxCharsPerLine));
+              return Math.max(max, lines);
+            }, 1);
+            row.height = Math.max(24, maxLines * 16 + 8);
+          } else {
+            row.height = 22;
+          }
 
           for (let col = 1; col <= 5; col++) {
             const cell = row.getCell(col);
@@ -690,7 +696,7 @@ export default function AdminPortalPage() {
 
         const noteParts: string[] = [];
         if (t.teamCode) noteParts.push(`Code: ${t.teamCode}`);
-        if (t.memberCount) noteParts.push(`${t.memberCount} members`);
+        if (t.memberCount) noteParts.push(`${t.memberCount} ${t.memberCount === 1 ? "member" : "members"}`);
         if (t.implementationType) noteParts.push(t.implementationType);
         if (leaderEmail && leaderPhone) noteParts.push(leaderEmail);
 
@@ -701,68 +707,65 @@ export default function AdminPortalPage() {
         };
       };
 
-      // Create Theme 1 .. Theme 5 worksheets
-      themes.forEach((th) => {
-        const themePsList = [...th.problemStatements].sort((a, b) => a.psNumber - b.psNumber);
-        const psCodes = themePsList.map((ps) => formatPsCode(ps.psNumber));
-        const firstPsCompact = themePsList[0] ? formatPsCompact(themePsList[0].psNumber) : "PS01";
-        const psListText =
-          psCodes.length > 1
-            ? `${psCodes.slice(0, -1).join(", ")} or ${psCodes[psCodes.length - 1]}`
-            : psCodes[0] || "";
+      const allPsCodes = [...allProblemStatements]
+        .sort((a, b) => a.psNumber - b.psNumber)
+        .map((ps) => formatPsCode(ps.psNumber));
 
-        const bannerText = `Enter each Theme ${th.number} participating team once. Use a unique Team ID (e.g., TH-${th.number}-${firstPsCompact}-01). Select ${psListText}.`;
-
-        const entries = (teamsByTheme.get(th.number) || []).sort((a, b) => {
-          if (a.ps.psNumber !== b.ps.psNumber) return a.ps.psNumber - b.ps.psNumber;
-          const timeA = a.team.createdAt ? new Date(a.team.createdAt).getTime() : 0;
-          const timeB = b.team.createdAt ? new Date(b.team.createdAt).getTime() : 0;
-          if (timeA !== timeB) return timeA - timeB;
-          return String(a.team.name || "").localeCompare(String(b.team.name || ""), undefined, {
-            sensitivity: "base",
-          });
+      // Sheet 1: All Themes combined (ordered by Theme 1..5, then PS 01..15, then registration time)
+      const sortedAssigned = [...assignedTeams].sort((a, b) => {
+        if (a.ps.themeNumber !== b.ps.themeNumber) return a.ps.themeNumber - b.ps.themeNumber;
+        if (a.ps.psNumber !== b.ps.psNumber) return a.ps.psNumber - b.ps.psNumber;
+        const timeA = a.team.createdAt ? new Date(a.team.createdAt).getTime() : 0;
+        const timeB = b.team.createdAt ? new Date(b.team.createdAt).getTime() : 0;
+        if (timeA !== timeB) return timeA - timeB;
+        return String(a.team.name || "").localeCompare(String(b.team.name || ""), undefined, {
+          sensitivity: "base",
         });
-
-        const psCounters = new Map<number, number>();
-        const rowsData = entries.map(({ team, ps }) => {
-          const seq = (psCounters.get(ps.psNumber) || 0) + 1;
-          psCounters.set(ps.psNumber, seq);
-          const teamId = `TH-${th.number}-${formatPsCompact(ps.psNumber)}-${String(seq).padStart(2, "0")}`;
-          const meta = buildRowMeta(team);
-          return {
-            teamId,
-            teamName: meta.teamName,
-            psCode: formatPsCode(ps.psNumber),
-            leaderContact: meta.leaderContact,
-            registrationNotes: meta.registrationNotes,
-          };
-        });
-
-        buildThemeSheet(`Theme ${th.number}`, bannerText, rowsData, psCodes);
       });
 
-      // Include Unassigned tab only if there are teams without a selected problem statement
-      if (unassignedTeams.length > 0) {
-        const sortedUnassigned = [...unassignedTeams].sort((a, b) =>
-          String(a.name || "").localeCompare(String(b.name || ""), undefined, { sensitivity: "base" })
-        );
-        const unassignedRows = sortedUnassigned.map((team, idx) => {
-          const meta = buildRowMeta(team);
-          return {
-            teamId: `UNASSIGNED-${String(idx + 1).padStart(2, "0")}`,
-            teamName: meta.teamName,
-            psCode: team.problemStatement && team.problemStatement !== "Not Selected" ? String(team.problemStatement) : "Not Selected",
-            leaderContact: meta.leaderContact,
-            registrationNotes: meta.registrationNotes,
-          };
-        });
+      const psCounters = new Map<number, number>();
+      const allThemesRows = sortedAssigned.map(({ team, ps }) => {
+        const seq = (psCounters.get(ps.psNumber) || 0) + 1;
+        psCounters.set(ps.psNumber, seq);
+        const teamId = `TH-${ps.themeNumber}-${formatPsCompact(ps.psNumber)}-${String(seq).padStart(2, "0")}`;
+        const meta = buildRowMeta(team);
+        return {
+          teamId,
+          teamName: meta.teamName,
+          psCode: formatPsCode(ps.psNumber),
+          leaderContact: meta.leaderContact,
+          registrationNotes: meta.registrationNotes,
+        };
+      });
 
-        buildThemeSheet(
-          "Unassigned",
-          "Teams that have not yet selected a Problem Statement. Assign a Theme and Problem Statement before evaluation.",
-          unassignedRows
-        );
-      }
+      buildTeamSheet(
+        "All Themes",
+        "Enter each participating team once. Use a unique Team ID (e.g., TH-1-PS01-01). Select PS 01 through PS 15.",
+        allThemesRows,
+        allPsCodes
+      );
+
+      // Sheet 2: Unassigned teams (no Problem Statement selected yet)
+      const sortedUnassigned = [...unassignedTeams].sort((a, b) =>
+        String(a.name || "").localeCompare(String(b.name || ""), undefined, { sensitivity: "base" })
+      );
+      const unassignedRows = sortedUnassigned.map((team, idx) => {
+        const meta = buildRowMeta(team);
+        return {
+          teamId: `UNASSIGNED-${String(idx + 1).padStart(2, "0")}`,
+          teamName: meta.teamName,
+          psCode: team.problemStatement && team.problemStatement !== "Not Selected" ? String(team.problemStatement) : "Not Selected",
+          leaderContact: meta.leaderContact,
+          registrationNotes: meta.registrationNotes,
+        };
+      });
+
+      buildTeamSheet(
+        "Unassigned",
+        "Teams that have not yet selected a Problem Statement. Assign a Theme and Problem Statement before evaluation.",
+        unassignedRows,
+        allPsCodes
+      );
 
       const buffer = await workbook.xlsx.writeBuffer();
       const blob = new Blob([buffer], {
