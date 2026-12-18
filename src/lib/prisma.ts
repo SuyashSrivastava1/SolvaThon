@@ -11,9 +11,10 @@ export function getDatabaseConfig(): { connectionString: string; isHyperdrive: b
   try {
     const { getCloudflareContext } = require("@opennextjs/cloudflare");
     const cfCtx = getCloudflareContext();
-    if (cfCtx?.env?.HYPERDRIVE?.connectionString) {
+    const hdConn = cfCtx?.env?.HYPERDRIVE?.connectionString;
+    if (hdConn && !hdConn.includes("127.0.0.1:5432/placeholder")) {
       return {
-        connectionString: cleanDatabaseUrl(cfCtx.env.HYPERDRIVE.connectionString),
+        connectionString: cleanDatabaseUrl(hdConn),
         isHyperdrive: true,
       };
     }
