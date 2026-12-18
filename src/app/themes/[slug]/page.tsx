@@ -1,7 +1,6 @@
 "use client";
 
 import { use, useState } from "react";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getThemeBySlug, ProblemStatement } from "@/data/themes";
 import { getPosterByPsId, PosterInfo } from "@/lib/posters";
@@ -38,24 +37,6 @@ export default function ThemePage({ params }: PageProps) {
   return (
     <div className="min-h-screen bg-[#030712] text-white font-sans selection:bg-cyan-500/30 py-8 sm:py-12 px-4 sm:px-6 lg:px-8 overflow-x-hidden">
       <div className="max-w-[1400px] mx-auto space-y-8">
-        {/* Navigation */}
-        <div className="border-b border-white/10 pb-4 flex items-center justify-between">
-          <Link
-            href="/#problems"
-            className="inline-flex items-center gap-2 text-sm font-mono text-slate-300 hover:text-white transition-colors"
-          >
-            <span className="material-symbols-outlined text-base">arrow_back</span>
-            Back to Themes
-          </Link>
-
-          <Link
-            href="/themes"
-            className="text-sm font-mono text-slate-400 hover:text-white transition-colors"
-          >
-            All Themes
-          </Link>
-        </div>
-
         {/* Theme Header */}
         <div className="space-y-3 pb-6 border-b border-white/10 min-w-0">
           <span className="text-sm font-mono font-bold uppercase tracking-widest text-slate-400 block">
