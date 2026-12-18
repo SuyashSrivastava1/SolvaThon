@@ -38,10 +38,11 @@ export function saveParticipantSession(
 
   try {
     localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(session));
+    const secureAttr = window.location.protocol === "https:" ? "; Secure" : "";
     // Also store token in browser cookies for 1 hour
     document.cookie = `${SESSION_COOKIE_NAME}=${encodeURIComponent(
       token
-    )}; path=/; max-age=${SESSION_MAX_AGE_SECONDS}; SameSite=Lax`;
+    )}; path=/; max-age=${SESSION_MAX_AGE_SECONDS}; SameSite=Lax${secureAttr}`;
   } catch (err) {
     console.warn("Failed to persist participant session:", err);
   }
@@ -56,10 +57,11 @@ export function saveAdminSession(token: string): void {
   if (typeof window === "undefined") return;
   try {
     localStorage.removeItem(SESSION_STORAGE_KEY);
-    // Admin cookie valid for 7 days (or session)
+    const secureAttr = window.location.protocol === "https:" ? "; Secure" : "";
+    // Admin cookie aligned to 1-hour Firebase ID token lifetime
     document.cookie = `${SESSION_COOKIE_NAME}=${encodeURIComponent(
       token
-    )}; path=/; max-age=604800; SameSite=Lax`;
+    )}; path=/; max-age=${SESSION_MAX_AGE_SECONDS}; SameSite=Lax${secureAttr}`;
   } catch (err) {
     console.warn("Failed to persist admin session cookie:", err);
   }
@@ -117,7 +119,8 @@ export function clearParticipantSession(): void {
 
   try {
     localStorage.removeItem(SESSION_STORAGE_KEY);
-    document.cookie = `${SESSION_COOKIE_NAME}=; path=/; max-age=0; SameSite=Lax`;
+    const secureAttr = window.location.protocol === "https:" ? "; Secure" : "";
+    document.cookie = `${SESSION_COOKIE_NAME}=; path=/; max-age=0; SameSite=Lax${secureAttr}`;
   } catch (err) {
     console.warn("Failed to clear participant session:", err);
   }

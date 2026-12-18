@@ -3,29 +3,22 @@
 import prisma, { getDatabaseUrl } from "@/lib/prisma";
 import { createHash, timingSafeEqual } from "crypto";
 import { isAdminEmail, isSuperAdminEmail } from "@/config/admin";
+import { checkRateLimit } from "@/lib/rateLimit";
 import { cookies, headers } from "next/headers";
 import { verifyFirebaseIdToken } from "@/lib/firebase/admin";
 import eventConfig from "@/data/eventConfig.json";
 
-// Strictly require configured environment variable without any hardcoded backdoor fallback (HIGH-01)
-const ADMIN_KEY = process.env.ADMIN_ACCESS_KEY;
-
 /**
  * Resolves whether the caller has administrator privileges by verifying
- * their Firebase ID token or server-side session credentials.
+ * their Firebase ID token cryptographically.
  */
 async function resolveAdminCaller(
   tokenOrEmail?: string | null
 ): Promise<{ email: string; isSuperAdmin: boolean } | null> {
-  // 1. Check if ADMIN_ACCESS_KEY is supplied (legacy/breakglass admin mechanism)
-  if (tokenOrEmail && ADMIN_KEY && tokenOrEmail.trim() === ADMIN_KEY) {
-    return { email: "key_admin@solvathon.internal", isSuperAdmin: true };
-  }
-
-  // 2. Check if a JWT token was passed directly
+  // 1. Check if a JWT token was passed directly
   let token = tokenOrEmail && tokenOrEmail.includes(".") && tokenOrEmail.split(".").length === 3 ? tokenOrEmail.trim() : null;
 
-  // 3. Check Authorization header
+  // 2. Check Authorization header
   if (!token) {
     try {
       const headerList = await headers();
@@ -36,7 +29,7 @@ async function resolveAdminCaller(
     } catch {}
   }
 
-  // 4. Check auth_token cookie
+  // 3. Check auth_token cookie
   if (!token) {
     try {
       const cookieStore = await cookies();
@@ -49,22 +42,13 @@ async function resolveAdminCaller(
 
   if (token) {
     const decoded = await verifyFirebaseIdToken(token);
-    if (decoded && decoded.email && isAdminEmail(decoded.email)) {
+    if (decoded && decoded.email && decoded.email_verified === true && isAdminEmail(decoded.email)) {
       const normalizedEmail = decoded.email.trim().toLowerCase();
       return {
         email: normalizedEmail,
         isSuperAdmin: isSuperAdminEmail(normalizedEmail),
       };
     }
-  }
-
-  // 5. Fallback for server-side evaluation calls if email matches registered admin list
-  if (tokenOrEmail && isAdminEmail(tokenOrEmail)) {
-    const normalizedEmail = tokenOrEmail.trim().toLowerCase();
-    return {
-      email: normalizedEmail,
-      isSuperAdmin: isSuperAdminEmail(normalizedEmail),
-    };
   }
 
   return null;
@@ -95,18 +79,10 @@ export async function getAdminData(tokenOrEmail?: string | null) {
 
   const dbUrl = getDatabaseUrl();
   if (!dbUrl) {
-    let cfEnvKeys: string[] = [];
-    try {
-      const { getCloudflareContext } = require("@opennextjs/cloudflare");
-      const ctx = getCloudflareContext();
-      if (ctx?.env) {
-        cfEnvKeys = Object.keys(ctx.env);
-      }
-    } catch (e) {}
-
+    console.error("DATABASE_URL / HYPERDRIVE not found in runtime bindings.");
     return {
       success: false,
-      error: `DATABASE_URL not found in Runtime Bindings (Current keys: [${cfEnvKeys.join(", ")}]). In your Cloudflare Worker Settings sidebar, click "Bindings" (above Observability) and add DATABASE_URL there.`
+      error: "Database configuration unavailable.",
     };
   }
 
@@ -351,8 +327,7 @@ export async function getAdminData(tokenOrEmail?: string | null) {
     };
   } catch (error: any) {
     console.error("Admin Data Fetch Error:", error);
-    const detail = error?.message || (typeof error === "string" ? error : JSON.stringify(error));
-    return { success: false, error: `Failed to load admin records from database: ${detail}` };
+    return { success: false, error: "Failed to load admin records from database." };
   }
 }
 
@@ -521,7 +496,7 @@ export async function saveTeamEvaluation(
   const adminEmail = caller.email;
 
   // Super Admin should NOT mark teams
-  if (caller.isSuperAdmin && adminEmail !== "key_admin@solvathon.internal") {
+  if (caller.isSuperAdmin) {
     return {
       success: false,
       error: "Admins cannot mark teams directly. Marking is strictly reserved for Evaluators. Admins can unfreeze teams to allow evaluators to edit."
@@ -856,7 +831,20 @@ export async function controlHackathonTimer(
       }
 
       case "SET_SYNC_INTERVAL": {
-        const expectedPassword = (process.env.TIMER_SYNC_PASSWORD || "1522").trim();
+        const rl = checkRateLimit(`timer_sync_${caller.email}`, 5, 60000);
+        if (!rl.allowed) {
+          return {
+            success: false,
+            error: "Too many password attempts. Please wait a minute.",
+          };
+        }
+        const expectedPassword = (process.env.TIMER_SYNC_PASSWORD || "").trim();
+        if (!expectedPassword) {
+          return {
+            success: false,
+            error: "Timer sync password is not configured on the server.",
+          };
+        }
         const providedPassword = (payload.syncPassword || "").trim();
         const expectedDigest = createHash("sha256").update(expectedPassword).digest();
         const providedDigest = createHash("sha256").update(providedPassword).digest();

@@ -55,8 +55,8 @@ export async function registerParticipant(
       };
     }
 
-    // Validate email matches token
-    if (authResult.user.email && data.emailId && authResult.user.email.toLowerCase() !== data.emailId.toLowerCase()) {
+    // Validate email matches token (require non-null verified email)
+    if (!authResult.user.email || !data.emailId || authResult.user.email.toLowerCase() !== data.emailId.toLowerCase()) {
       return {
         success: false,
         error: "Registration email must match your verified Google account.",
@@ -109,16 +109,20 @@ export async function registerParticipant(
       return { success: false, error: error.issues[0]?.message || "Validation failed" };
     }
     console.error("Registration Error:", error?.message || error);
-    const detail = error?.message ? `: ${error.message}` : "";
-    return { success: false, error: `Something went wrong during registration${detail}` };
+    return { success: false, error: "Something went wrong during registration. Please try again." };
   }
 }
 
-export async function checkIsRegistered(firebaseUid: string) {
+export async function checkIsRegistered(firebaseUid: string, clientToken?: string) {
+  const authResult = await getAuthenticatedUser(clientToken || firebaseUid);
+  if (!authResult.user) {
+    return false;
+  }
+  const verifiedUid = authResult.user.uid;
+
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      const user = await prisma.participant.findUnique({ where: { firebaseUid } });
-      // Removed PII / UID console logging (HIGH-05)
+      const user = await prisma.participant.findUnique({ where: { firebaseUid: verifiedUid } });
       return !!user;
     } catch (error) {
       console.error(`Check Registration Error (attempt ${attempt + 1}):`, error);

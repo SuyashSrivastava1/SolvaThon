@@ -16,16 +16,16 @@ export default function EvaluateIndexPage() {
     setLoading(true);
     setErrorMsg("");
 
-    let tokenOrEmail = user?.email || "";
+    let token = "";
     try {
       if (user) {
-        tokenOrEmail = (await user.getIdToken()) || user.email || "";
+        token = (await user.getIdToken()) || "";
       }
     } catch {}
 
     for (let attempt = 0; attempt < 3; attempt++) {
       try {
-        const res = await getAdminData(tokenOrEmail);
+        const res = await getAdminData(token);
         if (res.success && res.teams && res.teams.length > 0) {
           const pending = res.teams.find((t: any) => t.scoreTotal === null || t.scoreTotal === undefined);
           const targetId = pending ? pending.id : res.teams[0].id;

@@ -5,6 +5,7 @@ import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
 import { getAdminData, saveTeamEvaluation, toggleTeamFreezeStatus, toggleTeamSubmissionLock } from "@/actions/admin";
 import { RUBRICS, getRoundInfo } from "@/config/rubrics";
+import { saveAdminSession } from "@/lib/authSession";
 import Link from "next/link";
 
 interface PageProps {
@@ -41,20 +42,26 @@ export default function TeamEvaluationPage({ params }: PageProps) {
   const adminIdentifier = user?.email || "unknown_admin";
   const isCurrentUserSuperAdmin = isSuperAdmin;
 
+  const getAdminToken = async (): Promise<string> => {
+    if (!user) return "";
+    try {
+      const tok = await user.getIdToken();
+      if (tok) saveAdminSession(tok);
+      return tok || "";
+    } catch {
+      return "";
+    }
+  };
+
   const loadEvaluationData = async () => {
     setLoading(true);
     setErrorMsg("");
 
-    let tokenOrEmail = user?.email || "";
-    try {
-      if (user) {
-        tokenOrEmail = (await user.getIdToken()) || user.email || "";
-      }
-    } catch {}
+    const token = await getAdminToken();
 
     for (let attempt = 0; attempt < 3; attempt++) {
       try {
-        const res = await getAdminData(tokenOrEmail);
+        const res = await getAdminData(token);
         if (res.success && res.teams) {
           setIsSuperAdmin(Boolean(res.isSuperAdmin));
           const currentRound = res.systemSettings?.activeReviewRound || 1;
@@ -181,7 +188,8 @@ export default function TeamEvaluationPage({ params }: PageProps) {
     setSaving(true);
     setSaveSuccessMsg("");
 
-    const res = await saveTeamEvaluation(adminIdentifier, currentTeam.id, activeReviewRound, {
+    const token = await getAdminToken();
+    const res = await saveTeamEvaluation(token, currentTeam.id, activeReviewRound, {
       scoreInnovation: innVal,
       scoreUnderstanding: undVal,
       scoreProgress: proVal,
@@ -242,7 +250,8 @@ export default function TeamEvaluationPage({ params }: PageProps) {
     setTogglingFreeze(true);
     setFreezeMsg("");
 
-    const res = await toggleTeamFreezeStatus(adminIdentifier, currentTeam.id, activeReviewRound, targetFreeze);
+    const token = await getAdminToken();
+    const res = await toggleTeamFreezeStatus(token, currentTeam.id, activeReviewRound, targetFreeze);
     if (res.success) {
       setFreezeMsg(targetFreeze ? "✓ Marks are now LOCKED." : "✓ Marks are now UNLOCKED. Evaluators may now modify and resubmit.");
 
@@ -290,7 +299,8 @@ export default function TeamEvaluationPage({ params }: PageProps) {
     setTogglingSubLock(phase);
     setSubLockMsg("");
 
-    const res = await toggleTeamSubmissionLock(adminIdentifier, currentTeam.id, phase, unlock);
+    const token = await getAdminToken();
+    const res = await toggleTeamSubmissionLock(token, currentTeam.id, phase, unlock);
     if (res.success) {
       setSubLockMsg(
         unlock

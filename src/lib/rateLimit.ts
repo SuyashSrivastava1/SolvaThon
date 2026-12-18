@@ -9,19 +9,6 @@ interface RateLimitRecord {
 
 const rateLimitStore = new Map<string, RateLimitRecord>();
 
-// Clean up old entries periodically to prevent memory leaks
-if (typeof setInterval !== "undefined") {
-  setInterval(() => {
-    const now = Date.now();
-    for (const [key, record] of rateLimitStore.entries()) {
-      record.timestamps = record.timestamps.filter((ts) => now - ts < 300000); // 5 min max window
-      if (record.timestamps.length === 0) {
-        rateLimitStore.delete(key);
-      }
-    }
-  }, 60000); // Sweep every 1 minute
-}
-
 /**
  * Checks if a request key has exceeded its allowed limit within windowMs.
  */
@@ -31,6 +18,16 @@ export function checkRateLimit(
   windowMs: number = 60000
 ): { allowed: boolean; remaining: number; resetMs: number } {
   const now = Date.now();
+
+  // Lazy pruning to keep memory bounded in serverless/Workers isolates
+  if (rateLimitStore.size > 500) {
+    for (const [k, rec] of rateLimitStore.entries()) {
+      rec.timestamps = rec.timestamps.filter((ts) => now - ts < 300000);
+      if (rec.timestamps.length === 0) {
+        rateLimitStore.delete(k);
+      }
+    }
+  }
   let record = rateLimitStore.get(key);
 
   if (!record) {

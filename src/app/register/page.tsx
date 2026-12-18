@@ -66,7 +66,7 @@ export default function RegisterPage() {
       // Tokenize participant login (1 hour session)
       saveParticipantSession(result.user, token, false);
 
-      const alreadyReg = await checkIsRegistered(result.user.uid);
+      const alreadyReg = await checkIsRegistered(result.user.uid, token);
       if (alreadyReg) {
         setIsRegistered(true);
         window.location.replace("/profile");
@@ -100,24 +100,20 @@ export default function RegisterPage() {
         return;
       }
 
-      // Ensure session is active and cookies set for middleware
-      user.getIdToken().then((tok) => {
+      // Ensure session is active and cookies set for middleware before checking registration
+      user.getIdToken().then(async (tok) => {
         saveParticipantSession(user, tok, false);
-      }).catch((e) => console.warn("Failed to save session on register page load:", e));
-
-      checkIsRegistered(user.uid)
-        .then((alreadyReg) => {
-          if (alreadyReg) {
-            setIsRegistered(true);
-            window.location.replace("/profile");
-          } else {
-            setCheckingReg(false);
-          }
-        })
-        .catch((err) => {
-          console.error("checkIsRegistered Error:", err);
+        const alreadyReg = await checkIsRegistered(user.uid, tok);
+        if (alreadyReg) {
+          setIsRegistered(true);
+          window.location.replace("/profile");
+        } else {
           setCheckingReg(false);
-        });
+        }
+      }).catch((err) => {
+        console.warn("Failed to verify session on register page load:", err);
+        setCheckingReg(false);
+      });
     } else if (!loading) {
       setCheckingReg(false);
     }

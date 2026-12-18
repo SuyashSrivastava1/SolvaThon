@@ -5,7 +5,6 @@ import {
   getAdminData,
   toggleSubmissionPhase,
   updateHackathonTimer,
-  saveTeamEvaluation,
   setActiveReviewRound,
   toggleTeamFreezeStatus,
   toggleTeamSubmissionLock,
@@ -24,7 +23,7 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { REVIEW_ROUNDS, getRoundInfo } from "@/config/rubrics";
 import { auth } from "@/lib/firebase/config";
-import { clearParticipantSession } from "@/lib/authSession";
+import { clearParticipantSession, saveAdminSession } from "@/lib/authSession";
 import ExcelJS from "exceljs";
 import eventConfig from "@/data/eventConfig.json";
 import { allProblemStatements, type ProblemStatement } from "@/data/themes";
@@ -98,7 +97,16 @@ export default function AdminPortalPage() {
   // Super Admin status is securely determined server-side
   const isCurrentUserSuperAdmin = Boolean(data?.isSuperAdmin);
 
-  const adminIdentifier = user?.email || "admin";
+  const getAdminToken = async (): Promise<string> => {
+    if (!user) return "";
+    try {
+      const tok = await user.getIdToken();
+      if (tok) saveAdminSession(tok);
+      return tok || "";
+    } catch {
+      return "";
+    }
+  };
 
   const loadData = async () => {
     setLoading(true);
@@ -365,7 +373,8 @@ export default function AdminPortalPage() {
     }
     setPhaseUpdating(true);
     setPhaseMsg("");
-    const res = await toggleSubmissionPhase(adminIdentifier, targetPhase);
+    const token = await getAdminToken();
+    const res = await toggleSubmissionPhase(token, targetPhase);
     if (res.success) {
       setData((prev: any) => ({
         ...prev,
@@ -389,7 +398,8 @@ export default function AdminPortalPage() {
     }
     setTimerUpdating(true);
     setTimerMsg("");
-    const res = await updateHackathonTimer(adminIdentifier, newDateISO, isPaused);
+    const token = await getAdminToken();
+    const res = await updateHackathonTimer(token, newDateISO, isPaused);
     if (res.success) {
       setData((prev: any) => ({
         ...prev,
@@ -430,7 +440,8 @@ export default function AdminPortalPage() {
     }
     setRoundUpdating(true);
     setRoundMsg("");
-    const res = await setActiveReviewRound(adminIdentifier, roundNum);
+    const token = await getAdminToken();
+    const res = await setActiveReviewRound(token, roundNum);
     if (res.success) {
       setData((prev: any) => ({
         ...prev,
@@ -452,7 +463,8 @@ export default function AdminPortalPage() {
     const currentRound = data?.systemSettings?.activeReviewRound || 1;
     setTogglingFreezeId(teamId);
 
-    const res = await toggleTeamFreezeStatus(adminIdentifier, teamId, currentRound, targetFrozen);
+    const token = await getAdminToken();
+    const res = await toggleTeamFreezeStatus(token, teamId, currentRound, targetFrozen);
     if (res.success) {
       setData((prev: any) => ({
         ...prev,
@@ -484,7 +496,8 @@ export default function AdminPortalPage() {
     if (!isCurrentUserSuperAdmin) return;
     setTogglingSubLockId(`${teamId}_${phase}`);
 
-    const res = await toggleTeamSubmissionLock(adminIdentifier, teamId, phase, unlock);
+    const token = await getAdminToken();
+    const res = await toggleTeamSubmissionLock(token, teamId, phase, unlock);
     if (res.success) {
       setData((prev: any) => ({
         ...prev,
@@ -505,6 +518,12 @@ export default function AdminPortalPage() {
       alert(res.error || "Failed to update team submission lock status.");
     }
     setTogglingSubLockId(null);
+  };
+
+  // Neutralize spreadsheet formula triggers (=, +, -, @, tab, CR) on user-controlled cells
+  const sanitizeExcelCell = (value: unknown): string => {
+    const str = value === null || value === undefined ? "" : String(value);
+    return /^[=+\-@\t\r]/.test(str) ? `'${str}` : str;
   };
 
   // Resolve a team's stored problemStatement value (e.g. "PS-004", "PS 04", title) to its ProblemStatement metadata
@@ -687,11 +706,11 @@ export default function AdminPortalPage() {
 
           const values = entry
             ? [
-                entry.teamId,
-                entry.teamName,
-                entry.psCode,
-                entry.leaderContact,
-                entry.registrationNotes,
+                sanitizeExcelCell(entry.teamId),
+                sanitizeExcelCell(entry.teamName),
+                sanitizeExcelCell(entry.psCode),
+                sanitizeExcelCell(entry.leaderContact),
+                sanitizeExcelCell(entry.registrationNotes),
               ]
             : ["", "", "", "", ""];
 
@@ -942,15 +961,15 @@ export default function AdminPortalPage() {
 
       sortedParticipants.forEach((p: any, index: number) => {
         const row = worksheet.addRow({
-          fullName: p.fullName || "",
-          email: p.emailId || "",
-          phone: p.mobileNumber ? String(p.mobileNumber).trim() : "",
-          gender: p.gender || "N/A",
-          hostelBlock: p.hostelBlock || "N/A",
-          roomNumber: p.roomNumber ? String(p.roomNumber).trim() : "N/A",
-          messCaterer: p.messCaterer || "N/A",
-          messType: p.messType || "N/A",
-          teamName: p.teamName || "No Team",
+          fullName: sanitizeExcelCell(p.fullName || ""),
+          email: sanitizeExcelCell(p.emailId || ""),
+          phone: sanitizeExcelCell(p.mobileNumber ? String(p.mobileNumber).trim() : ""),
+          gender: sanitizeExcelCell(p.gender || "N/A"),
+          hostelBlock: sanitizeExcelCell(p.hostelBlock || "N/A"),
+          roomNumber: sanitizeExcelCell(p.roomNumber ? String(p.roomNumber).trim() : "N/A"),
+          messCaterer: sanitizeExcelCell(p.messCaterer || "N/A"),
+          messType: sanitizeExcelCell(p.messType || "N/A"),
+          teamName: sanitizeExcelCell(p.teamName || "No Team"),
           signature: "",
         });
 

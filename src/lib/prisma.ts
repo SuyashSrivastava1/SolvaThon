@@ -64,7 +64,11 @@ function createPrismaClientFor(connectionString: string, isHyperdrive: boolean):
     connectionString: connectionString || undefined,
     // Hyperdrive connects locally over Cloudflare internal network and terminates SSL itself.
     // Setting ssl: false prevents pg from requesting SSL from Hyperdrive.
-    ssl: isHyperdrive ? false : { rejectUnauthorized: false },
+    ssl: isHyperdrive
+      ? false
+      : process.env.DATABASE_CA_CERT
+        ? { ca: process.env.DATABASE_CA_CERT, rejectUnauthorized: true }
+        : { rejectUnauthorized: false },
     // With Hyperdrive, edge pooling is handled by Cloudflare. 1 connection per request
     // prevents pooling stale, dead TCP sockets across worker requests.
     max: 1,

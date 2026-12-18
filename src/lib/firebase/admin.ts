@@ -107,6 +107,13 @@ export async function getAuthenticatedUser(
     };
   }
 
+  if (!decoded.email || decoded.email_verified !== true) {
+    return {
+      user: null,
+      error: "Verified email account required. Please sign in with Google.",
+    };
+  }
+
   // If a specific UID was claimed by the caller, verify it matches the cryptographically verified token
   if (tokenOrUid && !tokenOrUid.includes(".") && tokenOrUid !== decoded.uid) {
     return {

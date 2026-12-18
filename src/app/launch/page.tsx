@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 
 export default function TimerLaunchPage() {
   const router = useRouter();
-  const [checkingUrlKey, setCheckingUrlKey] = useState(true);
   const [unlocked, setUnlocked] = useState(false);
   const [secretKey, setSecretKey] = useState("");
   const [pinInput, setPinInput] = useState("");
@@ -51,36 +50,6 @@ export default function TimerLaunchPage() {
       document.removeEventListener("mozfullscreenchange", handleFsChange);
       document.removeEventListener("MSFullscreenChange", handleFsChange);
     };
-  }, []);
-
-  useEffect(() => {
-    const verifyUrlKey = async () => {
-      try {
-        const params = new URLSearchParams(window.location.search);
-        const key = params.get("key");
-        if (key) {
-          window.history.replaceState({}, "", window.location.pathname);
-          const res = await fetch("/api/timer/launch", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ action: "VERIFY", key }),
-          });
-          const data = await res.json().catch(() => ({}));
-          if (res.ok && data.success) {
-            setSecretKey(key);
-            setUnlocked(true);
-          } else {
-            setAuthError(data.error || "Invalid launch key.");
-          }
-        }
-      } catch {
-        setAuthError("Unable to verify launch key.");
-      } finally {
-        setCheckingUrlKey(false);
-      }
-    };
-
-    verifyUrlKey();
   }, []);
 
   const handleUnlock = async (e: FormEvent) => {
@@ -139,14 +108,6 @@ export default function TimerLaunchPage() {
       setLaunching(false);
     }
   };
-
-  if (checkingUrlKey) {
-    return (
-      <div className="min-h-screen bg-[#07090E]">
-        <style>{`header[data-site-header="true"] { display: none !important; }`}</style>
-      </div>
-    );
-  }
 
   if (!unlocked) {
     return (

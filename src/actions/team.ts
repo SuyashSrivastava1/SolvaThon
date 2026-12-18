@@ -33,7 +33,7 @@ function normalizeTeamName(name: string): string {
   return (name || "").toLowerCase().replace(/[^a-z0-9]/g, "");
 }
 
-export async function cleanupEmptyTeams() {
+async function cleanupEmptyTeams() {
   try {
     const emptyTeams = await prisma.team.findMany({
       where: {
@@ -97,13 +97,17 @@ export async function createTeam(firebaseUid: string, teamName: string) {
       if (!existingCode) isUnique = true;
     }
 
-    const team = await prisma.team.create({
-      data: { name: trimmed, teamCode: newTeamCode, leaderId: participant.id },
-    });
+    const team = await prisma.$transaction(async (tx) => {
+      const created = await tx.team.create({
+        data: { name: trimmed, teamCode: newTeamCode, leaderId: participant.id },
+      });
 
-    await prisma.participant.update({
-      where: { id: participant.id },
-      data: { teamId: team.id },
+      await tx.participant.update({
+        where: { id: participant.id },
+        data: { teamId: created.id },
+      });
+
+      return created;
     });
 
     return { success: true, teamCode: team.teamCode };
@@ -133,22 +137,39 @@ export async function joinTeam(firebaseUid: string, teamCode: string) {
       return { success: false, error: "Invalid Team Code format." };
     }
 
-    const participant = await prisma.participant.findUnique({ where: { firebaseUid: verifiedUid } });
-    if (!participant) return { success: false, error: "Participant not found." };
-    if (participant.teamId) return { success: false, error: "You are already in a team." };
+    const joinResult = await prisma.$transaction(async (tx) => {
+      const team = await tx.team.findUnique({ where: { teamCode: cleanCode } });
+      if (!team) {
+        return { success: false as const, error: "Invalid Team Code." };
+      }
 
-    const team = await prisma.team.findUnique({ where: { teamCode: cleanCode } });
-    if (!team) return { success: false, error: "Invalid Team Code." };
+      // Lock the team row to prevent concurrent joins from exceeding the 5-member cap
+      await tx.$executeRaw`SELECT 1 FROM "Team" WHERE id = ${team.id} FOR UPDATE`;
 
-    const memberCount = await prisma.participant.count({ where: { teamId: team.id } });
-    if (memberCount >= 5) return { success: false, error: "This team has reached the maximum limit of 5 members." };
+      const currentParticipant = await tx.participant.findUnique({
+        where: { firebaseUid: verifiedUid },
+      });
+      if (!currentParticipant) {
+        return { success: false as const, error: "Participant not found." };
+      }
+      if (currentParticipant.teamId) {
+        return { success: false as const, error: "You are already in a team." };
+      }
 
-    await prisma.participant.update({
-      where: { id: participant.id },
-      data: { teamId: team.id },
+      const memberCount = await tx.participant.count({ where: { teamId: team.id } });
+      if (memberCount >= 5) {
+        return { success: false as const, error: "This team has reached the maximum limit of 5 members." };
+      }
+
+      await tx.participant.update({
+        where: { id: currentParticipant.id },
+        data: { teamId: team.id },
+      });
+
+      return { success: true as const, teamId: team.id };
     });
 
-    return { success: true, teamId: team.id };
+    return joinResult;
   } catch (error) {
     console.error("joinTeam error:", error);
     return { success: false, error: "Failed to join team." };
@@ -239,55 +260,7 @@ export async function getTeamDetails(firebaseUid: string, clientToken?: string) 
       }
     }
   }
-  return { success: false, error: "Failed to fetch team details: " + (lastError?.message || "connection error") };
-}
-
-export async function selectProblemStatement(firebaseUid: string, problemStatement: string) {
-  try {
-    // 1. Server-Side Identity Verification (CRIT-01)
-    const authResult = await getAuthenticatedUser(firebaseUid);
-    if (!authResult.user) {
-      return { success: false, error: authResult.error || "Authentication required." };
-    }
-    const verifiedUid = authResult.user.uid;
-
-    const participant = await prisma.participant.findUnique({
-      where: { firebaseUid: verifiedUid },
-      include: { team: { include: { participants: { orderBy: { registrationTime: "asc" } } } } }
-    });
-    if (!participant || !participant.team) {
-      return { success: false, error: "You must be in a team to choose a problem statement." };
-    }
-
-    const leader = getTeamLeader(participant.team);
-    if (leader && leader.id !== participant.id && leader.firebaseUid !== participant.firebaseUid) {
-      return { success: false, error: `Only the team leader (${leader.fullName}) can select the problem statement.` };
-    }
-
-    // Submission Lock Guard: If Phase 1 is submitted and locked, track cannot be modified
-    const isLocked = Boolean(participant.team.submittedAt && participant.team.phase1Unlocked !== true);
-    if (isLocked) {
-      return {
-        success: false,
-        error: "Problem Statement is locked because your team's submission has been finalized."
-      };
-    }
-
-    const cleanStatement = problemStatement?.trim();
-    if (!cleanStatement || cleanStatement.length < 3 || cleanStatement.length > 200) {
-      return { success: false, error: "Please choose a valid problem statement track." };
-    }
-
-    await prisma.team.update({
-      where: { id: participant.team.id },
-      data: { problemStatement: cleanStatement },
-    });
-
-    return { success: true };
-  } catch (error) {
-    console.error("Select problem statement error:", error);
-    return { success: false, error: "Failed to update problem statement." };
-  }
+  return { success: false, error: "Failed to fetch team details. Please try again." };
 }
 
 export async function submitProject(
@@ -412,6 +385,22 @@ export async function submitFinalProject(
       return {
         success: false,
         error: "Final project submission is locked. Once submitted, changes cannot be undone."
+      };
+    }
+
+    // Enforce active Phase 2 submission window
+    const phaseConfig = await prisma.systemConfig.findUnique({ where: { key: "submission_phase" } });
+    if ((phaseConfig?.value || "IDEA") !== "FINAL") {
+      return {
+        success: false,
+        error: "Final project submissions are not open yet.",
+      };
+    }
+
+    if (data.finalSummary && data.finalSummary.trim().length > 5000) {
+      return {
+        success: false,
+        error: "Final summary must be 5000 characters or fewer.",
       };
     }
 
@@ -613,6 +602,6 @@ export async function leaveTeam(firebaseUid: string) {
     };
   } catch (error: any) {
     console.error("leaveTeam error:", error);
-    return { success: false, error: "Failed to leave the team: " + (error?.message || "Unknown error") };
+    return { success: false, error: "Failed to leave the team. Please try again." };
   }
 }
