@@ -339,6 +339,25 @@ const MESS_TYPES_BY_CATERER: Record<string, string[]> = {
     }
   };
 
+  const selectChevron = (disabled?: boolean) => (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 20 20"
+      fill="none"
+      className={`pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 ${
+        disabled ? "text-white/25" : "text-white/60"
+      }`}
+    >
+      <path
+        d="M5.5 7.75L10 12.25L14.5 7.75"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+
   const effectiveFullName = isNameLocked ? detectedFullName : formData.fullName.trim();
 
   const isFormValid =
@@ -425,18 +444,19 @@ const MESS_TYPES_BY_CATERER: Record<string, string[]> = {
               <label className="text-[11px] font-semibold text-white/80 uppercase tracking-wider block">
                 Gender <span className="text-cyan-400">*</span>
               </label>
-              <div>
+              <div className="relative">
                 <select
                   name="gender"
                   required
                   value={formData.gender}
                   onChange={(e) => handleGenderSelect(e.target.value as "Male" | "Female")}
-                  className="w-full h-11 bg-black/40 border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white focus:ring-2 focus:ring-cyan-500/50 outline-none transition-all cursor-pointer [&>option]:bg-[#050B14]"
+                  className="w-full h-11 appearance-none bg-black/40 border border-white/10 rounded-xl pl-3.5 pr-10 py-2 text-sm text-white focus:ring-2 focus:ring-cyan-500/50 outline-none transition-all cursor-pointer [&>option]:bg-[#050B14]"
                 >
                   <option value="" disabled>Select Gender</option>
                   <option value="Male">Male</option>
                   <option value="Female">Female</option>
                 </select>
+                {selectChevron()}
               </div>
             </div>
 
@@ -444,14 +464,14 @@ const MESS_TYPES_BY_CATERER: Record<string, string[]> = {
               <label className="text-[11px] font-semibold text-white/80 uppercase tracking-wider block">
                 Hostel Block <span className="text-cyan-400">*</span>
               </label>
-              <div>
+              <div className="relative">
                 <select
                   name="hostelBlock"
                   required
                   disabled={!formData.gender}
                   value={formData.hostelBlock}
                   onChange={handleInputChange}
-                  className="w-full h-11 bg-black/40 border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white focus:ring-2 focus:ring-cyan-500/50 outline-none transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed [&>option]:bg-[#050B14]"
+                  className="w-full h-11 appearance-none bg-black/40 border border-white/10 rounded-xl pl-3.5 pr-10 py-2 text-sm text-white focus:ring-2 focus:ring-cyan-500/50 outline-none transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed [&>option]:bg-[#050B14]"
                 >
                   <option value="" disabled>
                     {!formData.gender ? "Select Gender first" : "Select assigned block"}
@@ -462,6 +482,7 @@ const MESS_TYPES_BY_CATERER: Record<string, string[]> = {
                     </option>
                   ))}
                 </select>
+                {selectChevron(!formData.gender)}
               </div>
             </div>
 
@@ -491,14 +512,14 @@ const MESS_TYPES_BY_CATERER: Record<string, string[]> = {
               <label className="text-[11px] font-semibold text-white/80 uppercase tracking-wider block">
                 Mess Caterer <span className="text-cyan-400">*</span>
               </label>
-              <div>
+              <div className="relative">
                 <select
                   name="messCaterer"
                   required
                   disabled={!formData.hostelBlock}
                   value={formData.messCaterer}
                   onChange={handleInputChange}
-                  className="w-full h-11 bg-black/40 border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white focus:ring-2 focus:ring-cyan-500/50 outline-none transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed [&>option]:bg-[#050B14]"
+                  className="w-full h-11 appearance-none bg-black/40 border border-white/10 rounded-xl pl-3.5 pr-10 py-2 text-sm text-white focus:ring-2 focus:ring-cyan-500/50 outline-none transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed [&>option]:bg-[#050B14]"
                 >
                   <option value="" disabled>
                     {!formData.gender
@@ -513,6 +534,7 @@ const MESS_TYPES_BY_CATERER: Record<string, string[]> = {
                     </option>
                   ))}
                 </select>
+                {selectChevron(!formData.hostelBlock)}
               </div>
             </div>
 
@@ -520,14 +542,14 @@ const MESS_TYPES_BY_CATERER: Record<string, string[]> = {
               <label className="text-[11px] font-semibold text-white/80 uppercase tracking-wider block">
                 Mess Type <span className="text-cyan-400">*</span>
               </label>
-              <div>
+              <div className="relative">
                 <select
                   name="messType"
                   required
                   disabled={!formData.messCaterer}
                   value={formData.messType}
                   onChange={handleInputChange}
-                  className="w-full h-11 bg-black/40 border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white focus:ring-2 focus:ring-cyan-500/50 outline-none transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed [&>option]:bg-[#050B14]"
+                  className="w-full h-11 appearance-none bg-black/40 border border-white/10 rounded-xl pl-3.5 pr-10 py-2 text-sm text-white focus:ring-2 focus:ring-cyan-500/50 outline-none transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed [&>option]:bg-[#050B14]"
                 >
                   <option value="" disabled>
                     {!formData.gender
@@ -542,6 +564,7 @@ const MESS_TYPES_BY_CATERER: Record<string, string[]> = {
                     </option>
                   ))}
                 </select>
+                {selectChevron(!formData.messCaterer)}
               </div>
             </div>
           </div>

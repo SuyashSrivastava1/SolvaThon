@@ -14,9 +14,13 @@ const SECTION_LINKS = [
 ];
 
 export default function SiteHeader() {
-  const { user, isAdmin } = useAuth();
+  const { user, isAdmin, logout } = useAuth();
   const pathname = usePathname();
   const [isMinimalSubdomain, setIsMinimalSubdomain] = useState(false);
+
+  const handleSignOut = async () => {
+    await logout();
+  };
 
   useEffect(() => {
     const host = window.location.hostname.toLowerCase();
@@ -146,8 +150,8 @@ export default function SiteHeader() {
           </nav>
         )}
 
-        {/* Right Primary Action (Landing Page Only) */}
-        {isHomePage && (
+        {/* Right Action: CTA on Landing Page, Plain-Text Sign Out on Signed-In Register Page */}
+        {isHomePage ? (
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <Link
               href={isAdmin ? "/admin" : user ? "/profile" : "/register"}
@@ -166,7 +170,15 @@ export default function SiteHeader() {
               {isAdmin ? "Admin Portal" : user ? "Dashboard" : "Register / Login"}
             </Link>
           </div>
-        )}
+        ) : pathname === "/register" && user ? (
+          <button
+            type="button"
+            onClick={handleSignOut}
+            className="text-sm font-medium text-slate-300 hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
+          >
+            Sign Out
+          </button>
+        ) : null}
       </div>
     </header>
   );
