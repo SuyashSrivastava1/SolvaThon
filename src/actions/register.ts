@@ -63,8 +63,15 @@ export async function registerParticipant(
       };
     }
 
-    // 3. Schema Input Validation
-    const parsedData = registrationSchema.parse(data);
+    // 3. Schema Input Validation (enforce immutable display name from verified token when available)
+    const verifiedName =
+      authResult.user.name && authResult.user.name.trim().length >= 2
+        ? authResult.user.name.trim()
+        : undefined;
+    const parsedData = registrationSchema.parse({
+      ...data,
+      fullName: verifiedName || data.fullName,
+    });
 
     // Check if user already exists based on UID, email or mobile
     const existing = await prisma.participant.findFirst({

@@ -123,14 +123,8 @@ export default function RegisterPage() {
     }
   }, [user, loading, router]);
 
-  useEffect(() => {
-    if (user?.displayName && !formData.fullName) {
-      setFormData((prev) => ({
-        ...prev,
-        fullName: prev.fullName || user.displayName || "",
-      }));
-    }
-  }, [user]);
+  const detectedFullName = user?.displayName?.trim() || "";
+  const isNameLocked = detectedFullName.length >= 2;
 
   if (loading || checkingReg || isRegistered) {
     return (
@@ -251,6 +245,9 @@ const MESS_TYPES_BY_CATERER: Record<string, string[]> = {
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value, type } = e.target;
+    if (name === "fullName" && isNameLocked) {
+      return;
+    }
     if (name === "roomNumber") {
       const digitsOnly = value.replace(/\D/g, "").slice(0, 4);
       setFormData((prev) => ({ ...prev, roomNumber: digitsOnly }));
@@ -321,6 +318,7 @@ const MESS_TYPES_BY_CATERER: Record<string, string[]> = {
       firebaseUid: user.uid,
       emailId: user.email!,
       ...formData,
+      fullName: isNameLocked ? detectedFullName : formData.fullName.trim(),
       gender: formData.gender as "Male" | "Female",
     }, clientToken);
 
@@ -341,8 +339,10 @@ const MESS_TYPES_BY_CATERER: Record<string, string[]> = {
     }
   };
 
+  const effectiveFullName = isNameLocked ? detectedFullName : formData.fullName.trim();
+
   const isFormValid =
-    formData.fullName.trim().length >= 2 &&
+    effectiveFullName.length >= 2 &&
     /^\d{10}$/.test(formData.mobileNumber.trim()) &&
     (formData.gender === "Male" || formData.gender === "Female") &&
     formData.hostelBlock !== "" &&
@@ -385,10 +385,17 @@ const MESS_TYPES_BY_CATERER: Record<string, string[]> = {
                 type="text"
                 name="fullName"
                 required
-                value={formData.fullName}
+                readOnly={isNameLocked}
+                disabled={isNameLocked}
+                aria-readonly={isNameLocked}
+                value={isNameLocked ? detectedFullName : formData.fullName}
                 onChange={handleInputChange}
-                className="w-full h-11 bg-black/40 border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white placeholder-white/30 focus:ring-2 focus:ring-cyan-500/50 outline-none transition-all"
-                placeholder="e.g. Rahul Sharma"
+                className={
+                  isNameLocked
+                    ? "w-full h-11 bg-white/[0.04] border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white/50 outline-none cursor-not-allowed select-none"
+                    : "w-full h-11 bg-black/40 border border-white/10 rounded-xl px-3.5 py-2 text-sm text-white placeholder-white/30 focus:ring-2 focus:ring-cyan-500/50 outline-none transition-all"
+                }
+                placeholder="Auto-detected from VIT email"
               />
             </div>
 

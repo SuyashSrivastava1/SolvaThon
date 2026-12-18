@@ -35,6 +35,7 @@ export function getAdminAuth() {
 export interface AuthenticatedUser {
   uid: string;
   email: string | null;
+  name?: string | null;
 }
 
 /**
@@ -118,6 +119,7 @@ export async function getAuthenticatedUser(
     user: {
       uid: decoded.uid,
       email: decoded.email || null,
+      name: typeof decoded.name === "string" ? decoded.name.trim() || null : null,
     },
     error: null,
   };
