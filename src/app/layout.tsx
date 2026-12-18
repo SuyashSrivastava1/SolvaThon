@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import './globals.css';
 import { Inter, Plus_Jakarta_Sans, JetBrains_Mono, Outfit } from 'next/font/google';
 import { AuthProvider } from "@/context/AuthContext";
@@ -8,6 +9,7 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'sw
 const plusJakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-plus-jakarta', display: 'swap' });
 const jetbrainsMono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains', display: 'swap' });
 const outfit = Outfit({ subsets: ['latin'], variable: '--font-outfit', display: 'swap' });
+const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_ID || 'G-LPXG4EMD3V';
 
 export const metadata: Metadata = {
   title: 'Solve-a-thon 2027 | VIT Chennai Hackathon',
@@ -37,6 +39,18 @@ export default function RootLayout({
           <SiteHeader />
           {children}
         </AuthProvider>
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', ${JSON.stringify(GA_MEASUREMENT_ID)});
+          `}
+        </Script>
       </body>
     </html>
   );
