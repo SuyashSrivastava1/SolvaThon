@@ -456,8 +456,8 @@ export default function HomeClient({
                   {/* Larger Single-Line Title */}
                   <motion.div variants={fadeItem} className="max-w-full">
                     <h1
-                      style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 900, letterSpacing: '-0.03em', lineHeight: 1.06, fontSize: 'clamp(1.7rem, 5.1vw, 4.65rem)' }}
-                      className="whitespace-nowrap inline-flex items-baseline gap-x-2.5 sm:gap-x-3.5"
+                      style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 900, letterSpacing: '-0.035em', lineHeight: 1.06 }}
+                      className="hero-main-title whitespace-nowrap inline-flex items-baseline gap-x-1.5 sm:gap-x-3.5"
                     >
                       <span>
                         <span className="text-white">SOLVE</span>

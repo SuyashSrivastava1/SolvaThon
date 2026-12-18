@@ -393,3 +393,13 @@
   animation: ambient-drift 25s ease-in-out infinite;
   animation-delay: -8s;
 }
+
+.hero-main-title {
+  font-size: clamp(1.65rem, 8.65vw, 4.35rem);
+}
+
+@media (min-width: 1024px) {
+  .hero-main-title {
+    font-size: clamp(1.7rem, 5.1vw, 4.65rem);
+  }
+}

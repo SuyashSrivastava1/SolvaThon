@@ -15,7 +15,7 @@ export default function ThemesCatalogPage() {
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-snug">
             Hackathon Themes
           </h1>
-          <p className="text-slate-400 text-base sm:text-lg leading-relaxed">
+          <p className="text-slate-400 text-base sm:text-lg leading-relaxed text-justify">
             Select a theme below to view all assigned problem statements, technical requirements, implementation tracks, and download the official theme dossier.
           </p>
         </div>
@@ -37,7 +37,7 @@ export default function ThemesCatalogPage() {
                   <h2 className="text-2xl sm:text-[26px] font-bold text-white transition-colors mb-2 break-words leading-snug">
                     {theme.title}
                   </h2>
-                  <p className="text-base sm:text-[17px] text-white/75 leading-relaxed">
+                  <p className="text-base sm:text-[17px] text-white/75 leading-relaxed text-justify">
                     {theme.description}
                   </p>
                 </div>

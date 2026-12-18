@@ -66,7 +66,7 @@ export default function ThemePage({ params }: PageProps) {
             {theme.title}
           </h1>
 
-          <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-4xl">
+          <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-4xl text-justify">
             {theme.detailedDescription}
           </p>
 
@@ -146,7 +146,7 @@ export default function ThemePage({ params }: PageProps) {
                     <h3 className="text-xl sm:text-2xl font-bold text-white">
                       {ps.title}
                     </h3>
-                    <p className="text-sm sm:text-base text-white/75 leading-relaxed">
+                    <p className="text-sm sm:text-base text-white/75 leading-relaxed text-justify">
                       {ps.description}
                     </p>
                   </div>
@@ -156,7 +156,7 @@ export default function ThemePage({ params }: PageProps) {
                     <h4 className="text-xs sm:text-sm font-semibold text-white/55 uppercase tracking-wider">
                       Background &amp; Context
                     </h4>
-                    <p className="text-sm sm:text-base text-white/85 leading-relaxed">
+                    <p className="text-sm sm:text-base text-white/85 leading-relaxed text-justify">
                       {ps.detailedDescription}
                     </p>
                   </div>
@@ -167,7 +167,7 @@ export default function ThemePage({ params }: PageProps) {
                       <h4 className="text-xs sm:text-sm font-semibold text-white/65 uppercase tracking-wider">
                         Challenges
                       </h4>
-                      <ul className="list-disc pl-4 space-y-2 text-sm sm:text-[15px] text-white/75 leading-relaxed">
+                      <ul className="list-disc pl-4 space-y-2 text-sm sm:text-[15px] text-white/75 leading-relaxed text-justify">
                         {ps.challenges.map((c, idx) => (
                           <li key={idx}>{c}</li>
                         ))}
@@ -178,7 +178,7 @@ export default function ThemePage({ params }: PageProps) {
                       <h4 className="text-xs sm:text-sm font-semibold text-white/65 uppercase tracking-wider">
                         Key Requirements
                       </h4>
-                      <ul className="list-disc pl-4 space-y-2 text-sm sm:text-[15px] text-white/75 leading-relaxed">
+                      <ul className="list-disc pl-4 space-y-2 text-sm sm:text-[15px] text-white/75 leading-relaxed text-justify">
                         {ps.requirements.map((r, idx) => (
                           <li key={idx}>{r}</li>
                         ))}
@@ -188,7 +188,7 @@ export default function ThemePage({ params }: PageProps) {
 
                   {/* Guidelines */}
                   {ps.guidelines && ps.guidelines.length > 0 && (
-                    <div className="pt-2 border-t border-white/5 text-sm text-white/65 leading-relaxed">
+                    <div className="pt-2 border-t border-white/5 text-sm text-white/65 leading-relaxed text-justify">
                       <span className="font-semibold text-white/85">Guidelines: </span>
                       {ps.guidelines.join(" ")}
                     </div>

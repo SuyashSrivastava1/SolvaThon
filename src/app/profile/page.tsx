@@ -563,7 +563,7 @@ export default function ProfilePage() {
                         STAGE 01: PROBLEM STATEMENT SELECTION
                       </div>
                       <h3 className="text-xl font-bold text-white">Select Problem Statement &amp; Mode</h3>
-                      <p className="text-xs text-white/60">
+                      <p className="text-xs text-white/60 text-justify">
                         Choose your team&apos;s problem statement and select Hardware or Software below based on the problem requirements.
                       </p>
                     </div>
@@ -659,7 +659,7 @@ export default function ProfilePage() {
                             </div>
                             <div>
                               <h4 className="font-bold text-sm text-white mb-1">{ps.title}</h4>
-                              <p className="text-xs text-white/60 leading-relaxed line-clamp-2">{ps.description}</p>
+                              <p className="text-xs text-white/60 leading-relaxed line-clamp-2 text-justify">{ps.description}</p>
                             </div>
                             <div className="flex flex-wrap gap-1.5 pt-1">
                               {ps.tags.map((t, idx) => (
