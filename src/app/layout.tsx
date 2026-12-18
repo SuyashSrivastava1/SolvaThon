@@ -15,8 +15,13 @@ export const metadata: Metadata = {
   title: 'Solve-a-thon 2027 | VIT Chennai Hackathon',
   description: 'VIT Chennai\'s premier hackathon exclusively for hostellites. Register now for Solve-a-thon 2027!',
   icons: {
-    icon: '/logo.png',
-    apple: '/logo.png',
+    icon: [
+      { url: '/logo.png?v=2', type: 'image/png' },
+      { url: '/favicon.png?v=2', type: 'image/png', sizes: '48x48' },
+      { url: '/favicon.ico?v=2', type: 'image/x-icon' },
+    ],
+    shortcut: '/favicon.ico?v=2',
+    apple: '/logo.png?v=2',
   },
 };
 
@@ -28,8 +33,6 @@ export default function RootLayout({
   return (
     <html lang="en" className={`dark ${inter.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} ${outfit.variable}`}>
       <head>
-        <link rel="icon" type="image/png" href="/logo.png" />
-        <link rel="apple-touch-icon" href="/logo.png" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" />
