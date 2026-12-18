@@ -73,6 +73,12 @@ export default function AdminPortalPage() {
   const [customDurationMinutes, setCustomDurationMinutes] = useState(0);
   const [phaseLabelInput, setPhaseLabelInput] = useState("Official Hackathon Countdown");
   const [liveDisplaySeconds, setLiveDisplaySeconds] = useState<number>(24 * 3600);
+  const [syncAuthModal, setSyncAuthModal] = useState<{ open: boolean; targetMs: number | null }>({
+    open: false,
+    targetMs: null,
+  });
+  const [syncPasswordInput, setSyncPasswordInput] = useState("");
+  const [syncPasswordError, setSyncPasswordError] = useState("");
 
   // Evaluator Marks State (by teamId)
   const [evalForms, setEvalForms] = useState<
@@ -277,11 +283,13 @@ export default function AdminPortalPage() {
       phaseLabel?: string;
       title?: string;
       syncIntervalMs?: number;
+      syncPassword?: string;
     } = {}
-  ) => {
+  ): Promise<{ success: boolean; error?: string }> => {
     if (!isCurrentUserSuperAdmin) {
-      setTimerCtrlMsg("Access Denied: Only Admins can control the hackathon countdown timer.");
-      return;
+      const msg = "Access Denied: Only Admins can control the hackathon countdown timer.";
+      setTimerCtrlMsg(msg);
+      return { success: false, error: msg };
     }
     setTimerCtrlLoading(true);
     setTimerCtrlMsg("");
@@ -301,10 +309,42 @@ export default function AdminPortalPage() {
         setPhaseLabelInput(payload.phaseLabel);
       }
       setTimerCtrlMsg(`✓ ${res.message || "Timer command executed successfully!"}`);
+      setTimerCtrlLoading(false);
+      return { success: true };
     } else {
-      setTimerCtrlMsg(res.error || "Failed to update timer.");
+      const errMsg = res.error || "Failed to update timer.";
+      setTimerCtrlMsg(errMsg);
+      setTimerCtrlLoading(false);
+      return { success: false, error: errMsg };
     }
-    setTimerCtrlLoading(false);
+  };
+
+  const requestSyncIntervalChange = (targetMs: number) => {
+    if (!isCurrentUserSuperAdmin || timerCtrlLoading) return;
+    setSyncPasswordInput("");
+    setSyncPasswordError("");
+    setSyncAuthModal({ open: true, targetMs });
+  };
+
+  const handleConfirmSyncChange = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!syncAuthModal.targetMs) return;
+    if (!syncPasswordInput.trim()) {
+      setSyncPasswordError("Please enter the password.");
+      return;
+    }
+    setSyncPasswordError("");
+    const res = await handleTimerControl("SET_SYNC_INTERVAL", {
+      syncIntervalMs: syncAuthModal.targetMs,
+      syncPassword: syncPasswordInput.trim(),
+    });
+    if (res.success) {
+      setSyncAuthModal({ open: false, targetMs: null });
+      setSyncPasswordInput("");
+      setSyncPasswordError("");
+    } else {
+      setSyncPasswordError(res.error || "Incorrect password.");
+    }
   };
 
   const handleFullSignOut = async () => {
@@ -1631,9 +1671,9 @@ export default function AdminPortalPage() {
                           aria-label="Toggle Timer Fast Sync Mode"
                           disabled={timerCtrlLoading || !isCurrentUserSuperAdmin}
                           onClick={() =>
-                            handleTimerControl("SET_SYNC_INTERVAL", {
-                              syncIntervalMs: isFastSync ? NORMAL_SYNC_INTERVAL_MS : FAST_SYNC_INTERVAL_MS,
-                            })
+                            requestSyncIntervalChange(
+                              isFastSync ? NORMAL_SYNC_INTERVAL_MS : FAST_SYNC_INTERVAL_MS
+                            )
                           }
                           style={{ borderRadius: "9999px" }}
                           className={`relative inline-flex h-7 w-12 shrink-0 items-center transition-colors duration-200 cursor-pointer disabled:opacity-40 border ${
@@ -1662,9 +1702,11 @@ export default function AdminPortalPage() {
                               key={opt.ms}
                               type="button"
                               disabled={timerCtrlLoading || !isCurrentUserSuperAdmin}
-                              onClick={() =>
-                                handleTimerControl("SET_SYNC_INTERVAL", { syncIntervalMs: opt.ms })
-                              }
+                              onClick={() => {
+                                if (!active) {
+                                  requestSyncIntervalChange(opt.ms);
+                                }
+                              }}
                               className={`px-2 py-0.5 rounded-lg text-[11px] font-mono transition-colors cursor-pointer disabled:opacity-40 border ${
                                 active
                                   ? "bg-cyan-500/25 border-cyan-400/60 text-cyan-200 font-bold"
@@ -2283,6 +2325,88 @@ export default function AdminPortalPage() {
         )}
 
       </div>
+
+      {/* Password Confirmation Modal for Timer Sync Toggle */}
+      {syncAuthModal.open && syncAuthModal.targetMs !== null && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
+          onClick={() => {
+            if (!timerCtrlLoading) {
+              setSyncAuthModal({ open: false, targetMs: null });
+              setSyncPasswordInput("");
+              setSyncPasswordError("");
+            }
+          }}
+        >
+          <div
+            className="w-full max-w-sm bg-[#0b1120] border border-white/15 rounded-2xl p-6 shadow-2xl space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="space-y-1">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-cyan-400 font-bold">
+                Authorization Required
+              </span>
+              <h3 className="text-base font-bold text-white">
+                Confirm Timer Sync Change
+              </h3>
+              <p className="text-xs text-white/60 leading-relaxed">
+                Enter password to switch <code className="text-cyan-300 font-mono">/timer</code> sync interval to{" "}
+                <span className="font-mono font-bold text-white">
+                  {syncAuthModal.targetMs / 1000}s ({syncAuthModal.targetMs <= 2000 ? "FAST · LIVE" : "NORMAL"})
+                </span>
+                .
+              </p>
+            </div>
+
+            <form onSubmit={handleConfirmSyncChange} className="space-y-3">
+              <input
+                type="password"
+                inputMode="numeric"
+                autoFocus
+                value={syncPasswordInput}
+                onChange={(e) => {
+                  setSyncPasswordInput(e.target.value);
+                  if (syncPasswordError) setSyncPasswordError("");
+                }}
+                placeholder="Enter password"
+                disabled={timerCtrlLoading}
+                className="w-full bg-black/60 border border-white/15 focus:border-cyan-400 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white outline-none tracking-widest"
+              />
+
+              {syncPasswordError && (
+                <p className="text-xs font-mono text-red-400 bg-red-500/10 border border-red-500/25 rounded-lg px-3 py-2">
+                  {syncPasswordError}
+                </p>
+              )}
+
+              <div className="flex items-center justify-end gap-2 pt-1">
+                <button
+                  type="button"
+                  disabled={timerCtrlLoading}
+                  onClick={() => {
+                    setSyncAuthModal({ open: false, targetMs: null });
+                    setSyncPasswordInput("");
+                    setSyncPasswordError("");
+                  }}
+                  className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white/80 text-xs font-mono cursor-pointer disabled:opacity-40"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={timerCtrlLoading}
+                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-black font-bold text-xs font-mono cursor-pointer disabled:opacity-40 flex items-center gap-1.5"
+                >
+                  {timerCtrlLoading && (
+                    <span className="w-3 h-3 border-2 border-black/40 border-t-black rounded-full animate-spin"></span>
+                  )}
+                  <span>Confirm</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

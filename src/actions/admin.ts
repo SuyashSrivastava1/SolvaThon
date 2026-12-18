@@ -1,6 +1,7 @@
 "use server";
 
 import prisma, { getDatabaseUrl } from "@/lib/prisma";
+import { createHash, timingSafeEqual } from "crypto";
 import { isAdminEmail, isSuperAdminEmail } from "@/config/admin";
 import { cookies, headers } from "next/headers";
 import { verifyFirebaseIdToken } from "@/lib/firebase/admin";
@@ -758,6 +759,7 @@ export async function controlHackathonTimer(
     phaseLabel?: string;
     title?: string;
     syncIntervalMs?: number;
+    syncPassword?: string;
   }
 ) {
   const caller = await resolveAdminCaller(adminEmailOrToken);
@@ -854,6 +856,16 @@ export async function controlHackathonTimer(
       }
 
       case "SET_SYNC_INTERVAL": {
+        const expectedPassword = (process.env.TIMER_SYNC_PASSWORD || "1522").trim();
+        const providedPassword = (payload.syncPassword || "").trim();
+        const expectedDigest = createHash("sha256").update(expectedPassword).digest();
+        const providedDigest = createHash("sha256").update(providedPassword).digest();
+        if (!providedPassword || !timingSafeEqual(expectedDigest, providedDigest)) {
+          return {
+            success: false,
+            error: "Incorrect password. Sync interval was not changed.",
+          };
+        }
         state.syncIntervalMs = normalizeSyncIntervalMs(payload.syncIntervalMs);
         break;
       }
