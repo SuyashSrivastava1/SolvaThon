@@ -60,6 +60,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     } catch (e) {
       console.warn("Logout error:", e);
     }
+
+    if (reason === "sign_out" && typeof window !== "undefined") {
+      window.location.replace("/");
+      return;
+    }
+
     setUser(null);
     setIsAdmin(false);
     setSessionToken(null);

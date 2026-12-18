@@ -13,7 +13,12 @@ import {
   getTimerState,
   type TimerControlAction,
 } from "@/actions/admin";
-import type { HackathonTimerState } from "@/lib/timer";
+import {
+  FAST_SYNC_INTERVAL_MS,
+  NORMAL_SYNC_INTERVAL_MS,
+  normalizeSyncIntervalMs,
+  type HackathonTimerState,
+} from "@/lib/timer";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
@@ -271,6 +276,7 @@ export default function AdminPortalPage() {
       deltaSeconds?: number;
       phaseLabel?: string;
       title?: string;
+      syncIntervalMs?: number;
     } = {}
   ) => {
     if (!isCurrentUserSuperAdmin) {
@@ -1579,6 +1585,100 @@ export default function AdminPortalPage() {
                     Set Banner
                   </button>
                 </div>
+
+                {/* Timer Sync Speed Toggle Switch */}
+                {(() => {
+                  const currentSyncMs = normalizeSyncIntervalMs(hackathonTimer?.syncIntervalMs);
+                  const isFastSync = currentSyncMs <= 2000;
+                  const syncSecondsLabel = `${currentSyncMs / 1000}s`;
+                  const presetOptions = [
+                    { label: "1s", ms: 1000 },
+                    { label: "3s", ms: 3000 },
+                    { label: "5s", ms: 5000 },
+                    { label: "10s", ms: 10000 },
+                    { label: "30s", ms: 30000 },
+                  ];
+
+                  return (
+                    <div className="mt-2 p-3.5 bg-black/50 border border-white/10 rounded-xl space-y-2.5">
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="text-xs font-bold text-white">
+                              Fast Sync Mode (/timer)
+                            </span>
+                            <span
+                              className={`px-2 py-0.5 text-[10px] font-mono font-bold rounded border ${
+                                isFastSync
+                                  ? "bg-emerald-500/20 border-emerald-500/40 text-emerald-300"
+                                  : "bg-white/5 border-white/15 text-white/60"
+                              }`}
+                            >
+                              {isFastSync ? `LIVE · ${syncSecondsLabel}` : `NORMAL · ${syncSecondsLabel}`}
+                            </span>
+                          </div>
+                          <p className="text-[11px] text-white/50 mt-0.5 leading-snug">
+                            {isFastSync
+                              ? "Instant sync active — bypasses cache so /timer reflects starts, pauses & edits within 1s."
+                              : "Eco sync active — lower server load during the 24h run. Toggle ON right before launch for 1s sync."}
+                          </p>
+                        </div>
+
+                        <button
+                          type="button"
+                          role="switch"
+                          aria-checked={isFastSync}
+                          aria-label="Toggle Timer Fast Sync Mode"
+                          disabled={timerCtrlLoading || !isCurrentUserSuperAdmin}
+                          onClick={() =>
+                            handleTimerControl("SET_SYNC_INTERVAL", {
+                              syncIntervalMs: isFastSync ? NORMAL_SYNC_INTERVAL_MS : FAST_SYNC_INTERVAL_MS,
+                            })
+                          }
+                          style={{ borderRadius: "9999px" }}
+                          className={`relative inline-flex h-7 w-12 shrink-0 items-center transition-colors duration-200 cursor-pointer disabled:opacity-40 border ${
+                            isFastSync
+                              ? "bg-emerald-500/80 border-emerald-400 shadow-lg shadow-emerald-500/25"
+                              : "bg-white/10 border-white/20"
+                          }`}
+                        >
+                          <span
+                            style={{ borderRadius: "50%" }}
+                            className={`inline-block h-5 w-5 bg-white shadow-md transform transition-transform duration-200 ${
+                              isFastSync ? "translate-x-6" : "translate-x-1"
+                            }`}
+                          />
+                        </button>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-white/5">
+                        <span className="text-[10px] font-mono text-white/40 uppercase mr-1">
+                          Sync Interval:
+                        </span>
+                        {presetOptions.map((opt) => {
+                          const active = currentSyncMs === opt.ms;
+                          return (
+                            <button
+                              key={opt.ms}
+                              type="button"
+                              disabled={timerCtrlLoading || !isCurrentUserSuperAdmin}
+                              onClick={() =>
+                                handleTimerControl("SET_SYNC_INTERVAL", { syncIntervalMs: opt.ms })
+                              }
+                              className={`px-2 py-0.5 rounded-lg text-[11px] font-mono transition-colors cursor-pointer disabled:opacity-40 border ${
+                                active
+                                  ? "bg-cyan-500/25 border-cyan-400/60 text-cyan-200 font-bold"
+                                  : "bg-white/5 hover:bg-white/10 border-white/10 text-white/60 hover:text-white"
+                              }`}
+                            >
+                              {opt.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  );
+                })()}
               </div>
 
               {timerCtrlMsg && (

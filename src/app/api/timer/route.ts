@@ -6,10 +6,10 @@ import {
   calculateCurrentRemaining,
   getFallbackTimerState,
   setFallbackTimerState,
+  normalizeSyncIntervalMs,
 } from "@/lib/timer";
 
 export const dynamic = "force-dynamic";
-export const revalidate = 3;
 
 export async function GET() {
   try {
@@ -27,10 +27,12 @@ export async function GET() {
       }
     }
 
+    state.syncIntervalMs = normalizeSyncIntervalMs(state.syncIntervalMs);
     setFallbackTimerState(state);
 
     const currentRemainingSeconds = calculateCurrentRemaining(state);
     const isCompleted = state.status === "RUNNING" && currentRemainingSeconds <= 0;
+    const isFastSync = state.syncIntervalMs <= 2000;
 
     return NextResponse.json(
       {
@@ -40,10 +42,16 @@ export async function GET() {
         serverTime: Date.now(),
       },
       {
-        headers: {
-          "Cache-Control": "public, max-age=1, s-maxage=3, stale-while-revalidate=5",
-          "CDN-Cache-Control": "public, s-maxage=3, stale-while-revalidate=5",
-        },
+        headers: isFastSync
+          ? {
+              "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+              "CDN-Cache-Control": "no-store",
+              "Cloudflare-CDN-Cache-Control": "no-store",
+            }
+          : {
+              "Cache-Control": "public, max-age=0, s-maxage=2",
+              "CDN-Cache-Control": "public, s-maxage=2",
+            },
       }
     );
   } catch (error: any) {

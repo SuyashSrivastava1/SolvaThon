@@ -207,18 +207,30 @@ export default function ThemePage({ params }: PageProps) {
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="flex items-start sm:items-center justify-between gap-3 sm:gap-4 pb-3 border-b border-white/10 shrink-0">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pb-3 border-b border-white/10 shrink-0">
               <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-xs font-bold text-cyan-400">
-                    {previewPoster.id}
-                  </span>
-                  <span className="text-white/30">•</span>
-                  <span className="text-xs font-mono text-slate-400">
-                    Infographic Poster Preview
-                  </span>
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                    <span className="font-mono text-xs font-bold text-cyan-400 shrink-0">
+                      {previewPoster.id}
+                    </span>
+                    <span className="text-white/30 shrink-0">•</span>
+                    <span className="text-[11px] sm:text-xs font-mono text-slate-400 truncate">
+                      Infographic Poster Preview
+                    </span>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setPreviewPoster(null)}
+                    aria-label="Close preview"
+                    className="sm:hidden w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer inline-flex items-center justify-center shrink-0"
+                  >
+                    <span className="material-symbols-outlined text-base leading-none">close</span>
+                  </button>
                 </div>
-                <h3 className="font-bold text-sm sm:text-base text-white mt-1 leading-snug break-words">
+
+                <h3 className="font-bold text-sm sm:text-base text-white mt-1.5 leading-snug break-words">
                   {previewPoster.title}
                 </h3>
               </div>
@@ -227,7 +239,7 @@ export default function ThemePage({ params }: PageProps) {
                 <a
                   href={previewPoster.posterUrl}
                   download={`Solve-A-Thon-2027-${previewPoster.id}-Poster.${previewPoster.fileName.split('.').pop()}`}
-                  className="h-9 px-3 sm:px-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-mono text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
+                  className="flex-1 sm:flex-initial h-9 px-3 sm:px-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-mono text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <span className="material-symbols-outlined text-sm leading-none">download</span>
                   <span>Download Poster</span>
@@ -237,7 +249,7 @@ export default function ThemePage({ params }: PageProps) {
                   type="button"
                   onClick={() => setPreviewPoster(null)}
                   aria-label="Close preview"
-                  className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer inline-flex items-center justify-center shrink-0"
+                  className="hidden sm:inline-flex w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer items-center justify-center shrink-0"
                 >
                   <span className="material-symbols-outlined text-base leading-none">close</span>
                 </button>

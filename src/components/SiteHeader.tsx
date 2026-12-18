@@ -24,8 +24,10 @@ export default function SiteHeader() {
   const [isMinimalSubdomain, setIsMinimalSubdomain] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  const isProfilePage = pathname === "/profile" || pathname?.startsWith("/profile/");
+
   const handleSignOut = async () => {
-    await logout();
+    await logout(isProfilePage ? "sign_out" : undefined);
   };
 
   useEffect(() => {
@@ -199,7 +201,7 @@ export default function SiteHeader() {
             </nav>
           )}
 
-          {/* Right Action: CTA + Mobile Menu on Landing Page, Plain-Text Sign Out on Signed-In Register Page */}
+          {/* Right Action: CTA + Mobile Menu on Landing Page, Sign Out on Signed-In Register/Profile Pages */}
           {isHomePage ? (
             <div className="flex items-center gap-2 sm:gap-3 shrink-0">
               <Link
@@ -234,6 +236,14 @@ export default function SiteHeader() {
                 </svg>
               </button>
             </div>
+          ) : isProfilePage && user ? (
+            <button
+              type="button"
+              onClick={handleSignOut}
+              className="px-4 py-2 bg-white/10 hover:bg-red-500/20 hover:text-red-300 text-white/80 rounded-xl text-xs font-semibold transition-all border border-transparent hover:border-red-500/30 cursor-pointer whitespace-nowrap shrink-0"
+            >
+              Sign Out
+            </button>
           ) : pathname === "/register" && user ? (
             <button
               type="button"

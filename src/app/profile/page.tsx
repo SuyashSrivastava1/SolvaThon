@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
 import {
@@ -12,17 +12,14 @@ import {
   kickTeamMember,
   leaveTeam
 } from "@/actions/team";
-import { auth } from "@/lib/firebase/config";
-import { signOut } from "firebase/auth";
 import Link from "next/link";
 import { allProblemStatements } from "@/data/themes";
-import { clearParticipantSession, saveParticipantSession } from "@/lib/authSession";
+import { saveParticipantSession } from "@/lib/authSession";
 
 export default function ProfilePage() {
   const { user, loading, isAdmin } = useAuth();
   const router = useRouter();
 
-  const isLoggingOut = useRef(false);
   const [copiedCode, setCopiedCode] = useState(false);
   const [leaveNotice, setLeaveNotice] = useState("");
 
@@ -76,17 +73,6 @@ export default function ProfilePage() {
     }
   }, [currentPS]);
 
-  const handleSignOut = async () => {
-    isLoggingOut.current = true;
-    clearParticipantSession();
-    try {
-      await signOut(auth);
-    } catch (err) {
-      console.error("Signout error:", err);
-    }
-    window.location.replace("/");
-  };
-
   const isImplementationAllowed =
     currentPS?.mode === "software"
       ? implementationType === "Software"
@@ -114,7 +100,6 @@ export default function ProfilePage() {
   const isPhase2UnlockedByAdmin = Boolean(isPhase2Submitted && teamData?.team?.phase2Unlocked === true);
 
   useEffect(() => {
-    if (isLoggingOut.current) return;
     if (!loading && !user) {
       router.push("/register");
     } else if (user) {
@@ -356,21 +341,6 @@ export default function ProfilePage() {
   return (
     <div className="min-h-[calc(100vh-3.5rem)] sm:min-h-[calc(100vh-4rem)] bg-[#030712] text-white font-sans selection:bg-cyan-500/30 py-8 sm:py-12 px-4 sm:px-6 lg:px-8 overflow-x-hidden">
       <div className="max-w-[1400px] mx-auto space-y-10">
-
-        {/* Navigation & Header */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6">
-          <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-cyan-400 hover:text-cyan-300 transition-colors">
-            ← Back to Portal
-          </Link>
-          <div className="flex items-center gap-3">
-            <button
-              onClick={handleSignOut}
-              className="px-4 py-2 bg-white/10 hover:bg-red-500/20 hover:text-red-300 text-white/80 rounded-xl text-xs font-semibold transition-all border border-transparent hover:border-red-500/30 cursor-pointer"
-            >
-              Sign Out
-            </button>
-          </div>
-        </div>
 
         {/* Global Phase Notification Banner */}
         {isFinalActive && (

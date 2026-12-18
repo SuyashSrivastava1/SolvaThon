@@ -1,7 +1,11 @@
 "use client";
 
 import { useEffect, useState, useRef, useCallback } from "react";
-import { HackathonTimerState, DEFAULT_TIMER_STATE } from "@/lib/timer";
+import {
+  HackathonTimerState,
+  DEFAULT_TIMER_STATE,
+  normalizeSyncIntervalMs,
+} from "@/lib/timer";
 
 interface LiveTimerData extends HackathonTimerState {
   currentRemainingSeconds: number;
@@ -19,6 +23,7 @@ export default function HackathonTimerPage() {
 
   const [remaining, setRemaining] = useState<number>(DEFAULT_TIMER_STATE.remainingSeconds);
   const [timerReady, setTimerReady] = useState(false);
+  const [syncIntervalMs, setSyncIntervalMs] = useState<number>(DEFAULT_TIMER_STATE.syncIntervalMs);
 
   const [isFullscreen, setIsFullscreen] = useState(false);
 
@@ -26,6 +31,8 @@ export default function HackathonTimerPage() {
   const localStatusRef = useRef<string>(DEFAULT_TIMER_STATE.status);
   const localRemainingRef = useRef<number>(DEFAULT_TIMER_STATE.remainingSeconds);
   const serverOffsetRef = useRef<number>(0);
+  const syncIntervalRef = useRef<number>(DEFAULT_TIMER_STATE.syncIntervalMs);
+  const timerReadyRef = useRef<boolean>(false);
 
   // Hydrate immediately from localStorage cache on mount for instant transition from /launch
   useEffect(() => {
@@ -47,17 +54,24 @@ export default function HackathonTimerPage() {
           if (parsed.serverTime) {
             serverOffsetRef.current = offset;
           }
+          if (typeof parsed.syncIntervalMs === "number") {
+            const normalizedSync = normalizeSyncIntervalMs(parsed.syncIntervalMs);
+            syncIntervalRef.current = normalizedSync;
+            setSyncIntervalMs(normalizedSync);
+          }
           setRemaining(computedRemaining);
+          timerReadyRef.current = true;
           setTimerReady(true);
         }
       }
     } catch {}
   }, []);
 
-  // Fetch live state from server API (served via Cloudflare edge cache)
+  // Fetch live state from server API
   const fetchTimerState = useCallback(async () => {
     try {
-      const res = await fetch("/api/timer");
+      const url = syncIntervalRef.current <= 2000 ? `/api/timer?_=${Date.now()}` : "/api/timer";
+      const res = await fetch(url, { cache: "no-store" });
 
       if (!res.ok) return;
 
@@ -88,6 +102,9 @@ export default function HackathonTimerPage() {
         }
       } catch {}
 
+      const nextSyncMs = normalizeSyncIntervalMs(chosenData.syncIntervalMs);
+      chosenData = { ...chosenData, syncIntervalMs: nextSyncMs };
+
       try {
         localStorage.setItem("solvathon_timer_state_cache", JSON.stringify(chosenData));
       } catch {}
@@ -101,10 +118,16 @@ export default function HackathonTimerPage() {
         serverOffsetRef.current = Date.now() - chosenData.serverTime;
       }
 
+      if (syncIntervalRef.current !== nextSyncMs) {
+        syncIntervalRef.current = nextSyncMs;
+        setSyncIntervalMs(nextSyncMs);
+      }
+
+      timerReadyRef.current = true;
       setTimerReady(true);
     } catch {
       // On error, try to fall back to cached state
-      if (!timerReady && typeof window !== "undefined") {
+      if (!timerReadyRef.current && typeof window !== "undefined") {
         try {
           const cached = localStorage.getItem("solvathon_timer_state_cache");
           if (cached) {
@@ -118,16 +141,30 @@ export default function HackathonTimerPage() {
           }
         } catch {}
       }
+      timerReadyRef.current = true;
       setTimerReady(true);
     }
-  }, [timerReady]);
+  }, []);
 
-  // Initial fetch and 4-second background poll (optimized for edge cache)
+  // Adaptive background sync loop (dynamically follows admin-configured syncIntervalMs)
   useEffect(() => {
-    fetchTimerState();
-    const pollInterval = setInterval(fetchTimerState, 4000);
-    return () => clearInterval(pollInterval);
-  }, [fetchTimerState]);
+    let cancelled = false;
+    let timeoutId: ReturnType<typeof setTimeout> | null = null;
+
+    const poll = async () => {
+      await fetchTimerState();
+      if (!cancelled) {
+        timeoutId = setTimeout(poll, syncIntervalRef.current);
+      }
+    };
+
+    poll();
+
+    return () => {
+      cancelled = true;
+      if (timeoutId) clearTimeout(timeoutId);
+    };
+  }, [syncIntervalMs, fetchTimerState]);
 
   // Smooth client-side 100ms tick loop
   useEffect(() => {

@@ -43,10 +43,11 @@ export default function ThemesCatalogPage() {
                 </div>
               </div>
 
-              <div className="pt-3.5 border-t border-white/5 flex items-center justify-between text-sm font-mono">
-                <span className="text-white/50">{theme.problemStatements.length} Problem Statements</span>
-                <span className="text-slate-200 font-bold group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
-                  View Statements →
+              <div className="pt-3.5 border-t border-white/5 flex items-center justify-between gap-2 text-xs sm:text-sm font-mono">
+                <span className="text-white/50 whitespace-nowrap">{theme.problemStatements.length} Problem Statements</span>
+                <span className="text-slate-200 font-bold group-hover:translate-x-1 transition-transform inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+                  <span>View Statements</span>
+                  <span aria-hidden="true">→</span>
                 </span>
               </div>
             </Link>

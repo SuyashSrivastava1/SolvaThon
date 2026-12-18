@@ -735,11 +735,19 @@ export async function getTimerState(adminEmailOrToken: string) {
   }
 }
 
-export type TimerControlAction = "START" | "PAUSE" | "RESUME" | "RESET" | "SET_TIME" | "ADJUST_TIME" | "SET_LABEL";
+export type TimerControlAction =
+  | "START"
+  | "PAUSE"
+  | "RESUME"
+  | "RESET"
+  | "SET_TIME"
+  | "ADJUST_TIME"
+  | "SET_LABEL"
+  | "SET_SYNC_INTERVAL";
 
 /**
  * Super Admin Exclusive: Control Hackathon Timer
- * Supports Start, Pause, Resume, Reset, Custom Time Setting, and Adding/Subtracting Time.
+ * Supports Start, Pause, Resume, Reset, Custom Time Setting, Adding/Subtracting Time, and Sync Interval Toggle.
  */
 export async function controlHackathonTimer(
   adminEmailOrToken: string,
@@ -749,6 +757,7 @@ export async function controlHackathonTimer(
     deltaSeconds?: number;
     phaseLabel?: string;
     title?: string;
+    syncIntervalMs?: number;
   }
 ) {
   const caller = await resolveAdminCaller(adminEmailOrToken);
@@ -760,7 +769,7 @@ export async function controlHackathonTimer(
   }
 
   try {
-    const { DEFAULT_TIMER_STATE, calculateCurrentRemaining, setFallbackTimerState } = await import("@/lib/timer");
+    const { DEFAULT_TIMER_STATE, calculateCurrentRemaining, setFallbackTimerState, normalizeSyncIntervalMs } = await import("@/lib/timer");
 
     const config = await prisma.systemConfig.findUnique({
       where: { key: "hackathon_timer" },
@@ -843,8 +852,14 @@ export async function controlHackathonTimer(
         if (payload.title !== undefined) state.title = payload.title.trim();
         break;
       }
+
+      case "SET_SYNC_INTERVAL": {
+        state.syncIntervalMs = normalizeSyncIntervalMs(payload.syncIntervalMs);
+        break;
+      }
     }
 
+    state.syncIntervalMs = normalizeSyncIntervalMs(state.syncIntervalMs);
     state.updatedAt = now;
     if (payload.phaseLabel !== undefined) state.phaseLabel = payload.phaseLabel.trim();
     if (payload.title !== undefined) state.title = payload.title.trim();
@@ -865,13 +880,17 @@ export async function controlHackathonTimer(
 
     const currentRemainingSeconds = calculateCurrentRemaining(state);
 
+    const syncLabel = `${state.syncIntervalMs / 1000}s`;
     return {
       success: true,
       state: {
         ...state,
         currentRemainingSeconds,
       },
-      message: `Timer successfully updated (${payload.action}).`,
+      message:
+        payload.action === "SET_SYNC_INTERVAL"
+          ? `Timer sync interval updated to ${syncLabel}.`
+          : `Timer successfully updated (${payload.action}).`,
     };
   } catch (error: any) {
     console.error("controlHackathonTimer error:", error);
