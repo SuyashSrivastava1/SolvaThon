@@ -559,13 +559,58 @@ export default function HomeClient({
                   <Link href="/themes" className="text-inherit no-underline">Themes</Link> &amp; Problem Statements
                 </motion.h2>
                 <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 16, color: '#94a3b8', maxWidth: 640 }} className="mt-1">
-                  Hover to preview each theme, and click through to inspect its dedicated problem statements, technical requirements, and official dossier.
+                  <span className="md:hidden">Tap any theme card below to inspect its dedicated problem statements, technical requirements, and official dossier.</span>
+                  <span className="hidden md:inline">Hover to preview each theme, and click through to inspect its dedicated problem statements, technical requirements, and official dossier.</span>
                 </p>
               </div>
             </div>
 
-            {/* Continuous Marquee Track */}
-            <motion.div variants={fadeItem} className="relative w-full overflow-hidden py-4">
+            {/* Mobile UI Only: Static Vertical Theme Cards Stacked One Below Another */}
+            <motion.div variants={fadeItem} className="md:hidden max-w-[1400px] mx-auto px-4 flex flex-col gap-4">
+              {themes.map((theme) => (
+                <Link
+                  key={`mobile-${theme.id}`}
+                  href={`/themes/${theme.slug}`}
+                  className="w-full rounded-[1.15rem] p-5 flex flex-col items-center text-center gap-2.5 transition-colors active:scale-[0.99] backdrop-blur-md"
+                  style={{
+                    background: 'rgba(10, 15, 26, 0.75)',
+                    border: '1px solid rgba(255, 255, 255, 0.08)',
+                    boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 32px rgba(0, 0, 0, 0.5)',
+                  }}
+                >
+                  <span className="text-[11px] font-mono font-bold tracking-[0.2em] uppercase text-slate-400">
+                    Theme 0{theme.number}
+                  </span>
+                  <h3
+                    style={{
+                      fontFamily: "'Plus Jakarta Sans', sans-serif",
+                      fontWeight: 800,
+                      lineHeight: 1.32,
+                      color: '#f1f5f9',
+                    }}
+                    className="text-[16px]"
+                  >
+                    {theme.title}
+                  </h3>
+                  <p
+                    style={{
+                      fontFamily: "'Inter', sans-serif",
+                      fontSize: 13.5,
+                      lineHeight: 1.55,
+                      color: '#cbd5e1',
+                    }}
+                  >
+                    {theme.description}
+                  </p>
+                  <span className="pt-0.5 text-[12px] font-mono font-bold text-slate-200 inline-flex items-center gap-1">
+                    View Problem Statements →
+                  </span>
+                </Link>
+              ))}
+            </motion.div>
+
+            {/* Continuous Marquee Track (Laptop / Desktop UI) */}
+            <motion.div variants={fadeItem} className="hidden md:block relative w-full overflow-hidden py-4">
               <div className="absolute left-0 top-0 bottom-0 w-10 sm:w-24 md:w-48 z-10 pointer-events-none" style={{ background: 'linear-gradient(90deg, #030712, transparent)' }} />
               <div className="absolute right-0 top-0 bottom-0 w-10 sm:w-24 md:w-48 z-10 pointer-events-none" style={{ background: 'linear-gradient(270deg, #030712, transparent)' }} />
 
