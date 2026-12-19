@@ -188,8 +188,8 @@ const CATERERS_BY_BLOCK: Record<string, string[]> = {
   "Men's Block D": ["CRCL", "Fusion", "Proodle", "Sri Rajalakshmi Food Products"],
   "Men's Block E": ["CRCL", "Fusion", "Proodle", "Sri Rajalakshmi Food Products"],
   "Men's Block F": ["SRRC", "J Sathya PR"],
-  "Ladies' Block B": ["Zenith", "Food Exo", "Sakti"],
-  "Ladies' Block C": ["Zenith", "Food Exo", "Sakti"],
+  "Ladies' Block B": ["Zenith", "Food Exo", "Shakti"],
+  "Ladies' Block C": ["Zenith", "Food Exo", "Shakti"],
 };
 
 const MESS_TYPES_BY_CATERER: Record<string, string[]> = {
@@ -201,7 +201,6 @@ const MESS_TYPES_BY_CATERER: Record<string, string[]> = {
   "J Sathya PR": ["Veg", "Non-Veg", "Special"],
   "Zenith": ["Veg", "Non-Veg", "Food Park"],
   "Food Exo": ["Veg", "Non-Veg", "Special"],
-  "Sakti": ["Veg", "Non-Veg"],
   "Shakthi": ["Veg", "Non-Veg"],
   "Shakti": ["Veg", "Non-Veg"],
 };
